@@ -11,12 +11,9 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
 
-      - name: Install Netlify CLI
-        run: npm install -g netlify-cli
-
-      - name: Build and deploy to Netlify
-        run: |
-          netlify login --auth ${{ secrets.NETLIFY_ACCESS_TOKEN }}
-          netlify deploy
+      - uses: jsmrcaga/action-netlify-deploy@master
+        with:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_ACCESS_TOKEN }}
+          NETLIFY_DEPLOY_TO_PROD: true
