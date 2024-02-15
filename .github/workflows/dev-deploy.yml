@@ -20,6 +20,8 @@ jobs:
         run: npm i
       - name: Build app
         run: npm run build
+      - name: See the location of the path next output
+        run: ls -l
       - name: Deploy to Netlify
         uses: nwtgck/actions-netlify@v2.0
         with:
