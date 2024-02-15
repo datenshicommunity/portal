@@ -10,8 +10,55 @@ const config: Config = {
     extend: {
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      },
+      colors: {
+        primary: {
+          50: "#FEF0FF",
+          100: "#F7C7F9",
+          200: "#E992F4",
+          300: "#C759DE",
+          400: "#9C2FBE",
+          500: "#5F0387",
+        },
+        secondary: {
+          50: "#FDF5FF",
+          100: "#F9D6FB",
+          200: "#EEAEF8",
+          300: "#D682EA",
+          400: "#B65ED5",
+          500: "#8D30B9",
+        },
+        teritary: {
+          50: "#F3F0FF",
+          100: "#DCD3FA",
+          200: "#B9A8F5",
+          300: "#8C78E2",
+          400: "#6651C5",
+          500: "#37239F",
+        },
+        neutral: {
+          light: "#F4F4F4",
+          mid: "#8C8282",
+          dark: "#423838",
+        },
+        success: "#4F9731",
+        info: "#336FDA",
+        warning: "#F6C944",
+        danger: "#CA414C",
+      },
+      fontSize: {
+        //heading
+        h0: "74px",
+        h1: "49px",
+        h2: "39px",
+        h3: "31px",
+        h4: "25px",
+        //body
+        b1: "20px",
+        b2: "16px",
+        b3: "13px",
+        b4: "10px",
       },
     },
   },
