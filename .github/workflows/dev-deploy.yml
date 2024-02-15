@@ -20,11 +20,17 @@ jobs:
         run: npm i
       - name: Build app
         run: npm run build
-      - name: See the location of the path next output
-        run: ls -la
-      - uses: veloii/action-netlify-deploy@v2.2.1
+      - name: Deploy
+        uses: veloii/action-netlify-deploy@v2.2.1
         with:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_ACCESS_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           NETLIFY_DEPLOY_MESSAGE: "Prod deploy v${{ github.ref }}"
           NETLIFY_DEPLOY_TO_PROD: true
+      - name: Status check
+        uses: Sibz/github-status-action@v1.1.1
+        with:
+          authToken: ${{ secrets.GITHUB_TOKEN }}
+          context: Netlify live
+          state: success
+          target_url: ${{ env.NETLIFY_LIVE_URL }}
