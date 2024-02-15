@@ -9,16 +9,13 @@ jobs:
   deploy-to-netlify:
     name: Deploy to Netlify
     runs-on: ubuntu-latest
-    defaults:
-       run:
-         working-directory: ..
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3.5.3
       - name: Setup node
         uses: actions/setup-node@v3.8.1
         with:
-          node-version: 18.12.1
+          node-version: 20.11.1
       - name: Install dependencies
         run: npm i
       - name: Build app
