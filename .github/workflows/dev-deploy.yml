@@ -9,6 +9,9 @@ jobs:
   deploy-to-netlify:
     name: Deploy to Netlify
     runs-on: ubuntu-latest
+    defaults:
+       run:
+         working-directory: ./portal/
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3.5.3
