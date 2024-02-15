@@ -27,8 +27,7 @@ jobs:
           deploy-message: "Dev deploy ${{ github.sha }}"
           enable-commit-comment: false
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          production-deploy: true
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_ACCESS_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_DEV }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         timeout-minutes: 1
