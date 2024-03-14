@@ -1,11 +1,11 @@
 import React from "react";
 
-export const Footer = () => {
+const Footer = () => {
   return (
     <nav className="bg-neutral-800">
       <div className="max-w-7xl mx-auto h-full flex flex-col gap-10 py-10">
         <div className="grid grid-cols-7 gap-8">
-          <div className="aspect-square w-full bg-gray-500"></div>
+          <div className="aspect-square w-full bg-gray-500" />
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
             <p className="text-b2">osu-website</p>
@@ -27,22 +27,26 @@ export const Footer = () => {
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
             <div className="flex gap-2">
-              <div className="aspect-square bg-gray-500 w-8"></div>
-              <div className="aspect-square bg-gray-500 w-8"></div>
-              <div className="aspect-square bg-gray-500 w-8"></div>
-              <div className="aspect-square bg-gray-500 w-8"></div>
+              <div className="aspect-square bg-gray-500 w-8" />
+              <div className="aspect-square bg-gray-500 w-8" />
+              <div className="aspect-square bg-gray-500 w-8" />
+              <div className="aspect-square bg-gray-500 w-8" />
             </div>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Support us</h4>
             <div className="flex gap-2">
-              <div className="aspect-square bg-gray-500 w-8"></div>
-              <div className="aspect-square bg-gray-500 w-8"></div>
+              <div className="aspect-square bg-gray-500 w-8" />
+              <div className="aspect-square bg-gray-500 w-8" />
             </div>
           </div>
         </div>
-        <p className="text-center text-b1">© 2024 PT Datenshi Games Indonesia </p>
+        <p className="text-center text-b1">
+          © 2024 PT Datenshi Games Indonesia{" "}
+        </p>
       </div>
     </nav>
   );
 };
+
+export default Footer;

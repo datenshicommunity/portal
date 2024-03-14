@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { Titillium_Web } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import Footer from "@/components/layout/footer";
 
-const font = Titillium_Web({ weight: ["300", "400", "600"], subsets: ["latin"] });
+const font = Titillium_Web({
+  weight: ["300", "400", "600"],
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
