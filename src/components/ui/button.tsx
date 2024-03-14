@@ -1,14 +1,15 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+import { type VariantProps, cva } from "class-variance-authority";
+import * as React from "react";
 
-import { cn } from "@/lib/uiUtils"
+import { cn } from "@/lib/uiUtils";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center rounded-xl font-bold transition-colors disabled:opacity-50 disabled:pointer-events-none",
   {
     variants: {
       variant: {
-        default: "bg-primary-500 text-neutral-light hover:bg-secondary-400 active:bg-primary-400 disabled:bg-neutral-mid",
+        default:
+          "bg-primary-500 text-neutral-light hover:bg-secondary-400 active:bg-primary-400 disabled:bg-neutral-mid",
         outline:
           "border border-primary-50 text-neutral-light hover:bg-primary-50 hover:text-primary-500 disabled:border-neutral-mid disabled:text-neutral-mid",
         ghost: "text-neutral-light hover:text-primary-200 disabled:text-neutral-mid",
@@ -19,7 +20,7 @@ const buttonVariants = cva(
         lg: "py-4 px-10 rounded-[20px] text-b2",
         icon: "h-10 w-10 rounded-xl",
         smIcon: "h-8 w-8 rounded-xl",
-        lgIcon: "h-14 w-14 rounded-[20px]"
+        lgIcon: "h-14 w-14 rounded-[20px]",
       },
     },
     defaultVariants: {
@@ -27,26 +28,22 @@ const buttonVariants = cva(
       size: "default",
     },
   }
-)
+);
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
-  as?: React.ElementType<any>
+  as?: React.ElementType<any>;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, as, ...props }, ref) => {
-    const Comp = as || "button"
+    const Comp = as || "button";
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    )
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+    );
   }
-)
-Button.displayName = "Button"
+);
+Button.displayName = "Button";
 
-export { Button, buttonVariants }
+export { Button, buttonVariants };
