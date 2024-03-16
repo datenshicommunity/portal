@@ -3,6 +3,7 @@ import { Titillium_Web } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
+import SpotlightSearch from "@/components/layout/searchModal";
 
 const font = Titillium_Web({
   weight: ["300", "400", "600"],
@@ -21,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={font.className}>
+      <body className={font.className}>        
         <Navbar />
         {children}
         <Footer />
