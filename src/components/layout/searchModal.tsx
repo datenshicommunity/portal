@@ -31,7 +31,7 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
           onClick={handleClose}
         >
           <motion.div
-            className="mt-[20vh] rounded-lg py-6 px-9 flex gap-6 items-center bg-[#18191A] h-24"
+            className="mt-[20vh] rounded-lg py-6 px-9 flex gap-6 items-center bg-[#18191A] h-24 drop-shadow-lg"
             onClick={(e) => e.stopPropagation()}
             initial={{ translateY: 20, opacity: 0 }}
             animate={{ translateY: 0, opacity: 1 }}
