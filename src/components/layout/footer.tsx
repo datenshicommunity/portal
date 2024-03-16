@@ -1,11 +1,19 @@
+import Link from "next/link";
 import React from "react";
 
 const Footer = () => {
   return (
     <nav className="bg-neutral-800">
-      <div className="max-w-7xl mx-auto h-full flex flex-col gap-10 py-10">
+      <div className="max-w-7xl mx-auto h-full flex flex-col gap-40 py-10">
         <div className="grid grid-cols-7 gap-8">
           <div className="aspect-square w-full bg-gray-500" />
+          <div className="ml-8 flex flex-col gap-2">
+            <h4 className="text-h4 font-bold">Company</h4>
+            <Link href="#" className="text-b2">About</Link>
+            <Link href="#" className="text-b2">Contact</Link>
+            <Link href="#" className="text-b2">Careers</Link>
+            <Link href="#" className="text-b2">Terms of service</Link>
+          </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
             <p className="text-b2">osu-website</p>
@@ -17,12 +25,6 @@ const Footer = () => {
             <p className="text-b2">OSU!</p>
             <p className="text-b2">MC</p>
             <p className="text-b2">Events</p>
-          </div>
-          <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">About</h4>
-          </div>
-          <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Contact Us</h4>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>

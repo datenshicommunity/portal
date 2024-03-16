@@ -54,15 +54,13 @@ export default async function Home() {
             <Button>Events</Button>
             <Button>Blogs</Button>
           </div>
-          <div className="grid grid-cols-3 gap-4 w-full">
-            {/* <div className="bg-gray-500 h-[30rem]" />
-            <div className="bg-gray-500 h-[30rem]" />
-            <div className="bg-gray-500 h-[30rem]" /> */}
+          <div className="grid grid-cols-3 gap-4 w-full">            
             <Card
               date={new Date()}
               title="Datenshi 2nd Anniversary Map Voting"
               description="2nd Anniversary Event"
               tags={["anniversary", "osu", "standard","knockout","polls"]}
+              type="event"
               />
             <Card
               date={new Date()}
