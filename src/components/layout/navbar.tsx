@@ -29,7 +29,7 @@ const Navbar = () => {
             Community
           </Link>
           <Link
-            href="#"
+            href="blog"
             className="hover:bg-white/25 px-4 rounded-full h-10 grid place-items-center transition-colors"
           >
             Blog
