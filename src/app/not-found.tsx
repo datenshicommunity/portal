@@ -38,8 +38,9 @@ const Custom404: React.FC = () => {
           src="/static/images/yohane-nyasar.gif"
           height={0}
           width={0}
-          className="h-full w-auto"
+          className="h-full w-auto"          
           alt="yohane nyasar"
+          unoptimized
           priority
         />
       </div>
