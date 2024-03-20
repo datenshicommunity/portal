@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { getAllPosts, getPost } from "@/lib/getPosts";
-import SocialSection from "@/app/blog/components/socialSection";
+import SocialSection from "@/components/layout/blog/socialSection";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
