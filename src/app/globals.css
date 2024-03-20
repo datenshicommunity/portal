@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-    html {
-        color-scheme: dark !important;
-    }
-    body {
-        @apply bg-background;
-    }
+  html {
+    color-scheme: dark !important;
+  }
+  body {
+    @apply bg-background;
+  }
+
+  #disqus_thread > iframe {
+    color-scheme: light;
+  }
 }
