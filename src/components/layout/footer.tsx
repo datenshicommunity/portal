@@ -4,10 +4,10 @@ import React from "react";
 const Footer = () => {
   return (
     <nav className="bg-neutral-800">
-      <div className="max-w-7xl mx-auto h-full flex flex-col gap-40 py-10">
+      <div className="lg:px-10 xl:max-w-7xl 2xl:max-w-max 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-40 py-10">
         <div className="grid grid-cols-7 gap-8">
           <div className="aspect-square w-full bg-gray-500" />
-          <div className="ml-8 flex flex-col gap-2">
+          <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Company</h4>
             <Link href="#" className="text-b2">About</Link>
             <Link href="#" className="text-b2">Contact</Link>
@@ -35,7 +35,7 @@ const Footer = () => {
               <div className="aspect-square bg-gray-500 w-8" />
             </div>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
             <h4 className="text-h4 font-bold">Support us</h4>
             <div className="flex gap-2">
               <div className="aspect-square bg-gray-500 w-8" />
