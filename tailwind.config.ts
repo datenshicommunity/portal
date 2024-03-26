@@ -34,7 +34,7 @@ const config: Config = {
           400: "#B65ED5",
           500: "#8D30B9",
         },
-        teritary: {
+        tertiary: {
           50: "#F3F0FF",
           100: "#DCD3FA",
           200: "#B9A8F5",
