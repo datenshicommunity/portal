@@ -11,7 +11,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-#Stage 3, menjalankan nextjs yang sudah di copy ke dalam nginx
+#Stage 3, menjalankan nextjs
 FROM node:20-alpine as runner-nextjs
 WORKDIR /app
 
