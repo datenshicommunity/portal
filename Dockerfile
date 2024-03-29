@@ -1,10 +1,35 @@
-FROM node:alpine
-WORKDIR /usr/src/app
-COPY . /usr/src/app
-RUN npm install && npm run build
+#Stage 1, dependensi
+FROM node:20-alpine as deps
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm install
 
-FROM flashspys/nginx-static
-RUN apk update && apk upgrade
-COPY --from=0 /usr/src/app/dist /static
-COPY --from=0 /usr/src/app/nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
+#Stage 2, build aplikasi
+FROM node:20-alpine as builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+#Stage 3, menjalankan nextjs
+FROM node:20-alpine as runner-nextjs
+WORKDIR /app
+
+RUN addgroup --system --gid 1001 nodejs \
+    && adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+
+RUN mkdir .next \
+    && chown nextjs:nodejs .next
+
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
+
+RUN chown -R nextjs:nodejs ./.next
+
+EXPOSE 3000
+
+CMD ["node", "./server.js"]
