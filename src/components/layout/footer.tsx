@@ -1,12 +1,18 @@
 import Link from "next/link";
 import React from "react";
+import Image from "next/image";
 
 const Footer = () => {
   return (
     <nav className="bg-neutral-800">
       <div className="lg:px-10 xl:max-w-7xl 2xl:max-w-max 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-40 py-10">
         <div className="grid grid-cols-7 gap-8">
-          <div className="aspect-square w-full bg-gray-500" />
+          <Image
+            alt="Logo"
+            src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+            width={120}
+            height={120}
+          />
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Company</h4>
             <Link href="#" className="text-b2">About</Link>
