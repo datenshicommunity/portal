@@ -6,8 +6,11 @@ import SpotlightSearch from "./searchModal";
 const Navbar = () => {
   const [isOpenModalSearch, setIsOpenModalSearch] = useState<boolean>(false);
   return (
-    <div className="bg-primary-500 h-16 sticky top-0 left-0">
-      <SpotlightSearch isOpen={isOpenModalSearch} handleClose={() => setIsOpenModalSearch(false)} />
+    <div className="bg-primary-500 h-16 sticky top-0 left-0 z-[50]">
+      <SpotlightSearch
+        isOpen={isOpenModalSearch}
+        handleClose={() => setIsOpenModalSearch(false)}
+      />
       <div className="w-screen md:max-w-7xl mx-auto px-8 flex justify-between items-center h-full">
         <div className="hidden md:flex gap-2 items-center h-full">
           <Link
