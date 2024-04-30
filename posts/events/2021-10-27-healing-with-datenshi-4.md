@@ -10,7 +10,7 @@ author: fajar13k
 paginate: false
 ---
 
-<p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/902697348856156230/Copy_of_halloween2021.png"></p>
+<p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/902697348856156230/Copy_of_halloween2021.png"></img></p>
 
 # Healing with Datenshi #4
 

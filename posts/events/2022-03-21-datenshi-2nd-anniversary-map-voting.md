@@ -36,5 +36,5 @@ To celebrating our 2nd Anniversary, we are going to make video that all players 
 
 ## Vote
 
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScJVsXdV9wQa3lh1OC2v__qO9otA9gWdF8v9VdUzMMonTA9QQ/viewform?embedded=true" width="640" height="613" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScJVsXdV9wQa3lh1OC2v__qO9otA9gWdF8v9VdUzMMonTA9QQ/viewform?embedded=true" width="640" height="613" marginheight="0" marginwidth="0">Loading…</iframe>
 

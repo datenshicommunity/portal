@@ -9,7 +9,7 @@ category: osu
 author: troke12
 paginate: false
 ---
-<p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/892966751065751622/halloween2021.png"></p>
+<p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/892966751065751622/halloween2021.png"></img></p>
 
 # Languages
 
@@ -60,7 +60,7 @@ Disclaimer: this event is exist to avoid devs put nsfw background 😁
 
 # Link Submission
 
-<https://forms.gle/3JRPXNxnQ3fvxzjU9>
+`[<https://forms.gle/3JRPXNxnQ3fvxzjU9>]`
 
 # Rewards
 

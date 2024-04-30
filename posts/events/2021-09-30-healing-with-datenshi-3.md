@@ -10,7 +10,7 @@ author: troke12
 paginate: false
 ---
 
-<p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/893148519928569866/Copy_of_osumini.png"></p>
+<p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/893148519928569866/Copy_of_osumini.png"></img></p>
 
 # Healing with Datenshi #3
 

@@ -19,7 +19,7 @@ Our system scales PP gain based on map's drain length. It decreases PP gain for 
 
 ### PP Penalty Graph
 
-<iframe src="https://www.desmos.com/calculator/qhnxmnor3p?embed" width="500" height="500" style="border: 1px solid #ccc" frameborder=0></iframe>
+<iframe src="https://www.desmos.com/calculator/qhnxmnor3p?embed" width="500" height="500" style="border: 1px solid #ccc"></iframe>
 
 ### PP Penalty Formulas
 
@@ -39,7 +39,7 @@ Our system scales PP gain based on map's drain length. It decreases PP gain for 
 
 ### PP Buff Graph
 
-<iframe src="https://www.desmos.com/calculator/pnzwphb8y7?embed" width="500" height="500" style="border: 1px solid #ccc" frameborder=0></iframe>
+<iframe src="https://www.desmos.com/calculator/pnzwphb8y7?embed" width="500" height="500" style="border: 1px solid #ccc"></iframe>
 
 ### PP Buff Mapping Table
 
