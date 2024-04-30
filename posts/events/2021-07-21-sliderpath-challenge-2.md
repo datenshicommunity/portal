@@ -29,7 +29,7 @@ The rules are still same like before, for players who dont know about this chall
 ### Beatmap List
 
 * [MYTH & ROID - shadowgraph (TV Size)](https://osu.datenshi.pw/beatmapsets/1088539) \[kodoku ⭐ 5.91]
-* [Shiori Izawa - Tabi no Hidarite, Saihate no Migite {Nanachi ver.} ](https://osu.datenshi.pw/beatmaps/2811633) [the transformation memory ⭐ 5.31]
+* [Shiori Izawa - Tabi no Hidarite, Saihate no Migite {Nanachi \ver.} ](https://osu.datenshi.pw/beatmaps/2811633) \[the transformation memory ⭐ 5.31]
 * [onumi - uwu PLEASE ADOPT ME](https://osu.datenshi.pw/beatmapsets/1477843) \[hngh feat. Pause ⭐ 4.24]
 
-GLFH!!
+GLHF!!
