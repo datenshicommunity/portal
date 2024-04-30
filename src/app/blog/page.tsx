@@ -1,5 +1,5 @@
 import React from "react";
-import { getAllPosts } from "@/lib/getPosts";
+import { getAllPosts } from "@/lib/mdxUtils";
 import Link from "next/link";
 
 async function Page() {
