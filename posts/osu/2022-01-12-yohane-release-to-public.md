@@ -18,4 +18,4 @@ Use this link [invite bot](https://datenshi.pw/bot)
 
 You can check this link to see list Yohane [commands](https://github.com/osu-datenshi/yohane#general-commands) 
 
-Thank you! have a good day!
+Thank you! and have a good day!

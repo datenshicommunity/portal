@@ -41,4 +41,4 @@ The event are same as Yohane birthday event, so this is the criteria :
 **Badge** : "No.1 Smile Protector"\
 **For** : Every user who has been participated
 
-GLHF!!!
+Good Luck And Have Fun!!!
