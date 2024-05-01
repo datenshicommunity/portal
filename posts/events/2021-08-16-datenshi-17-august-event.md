@@ -15,7 +15,7 @@ paginate: false
 Tomorrow, we are celebrating 76th Indonesia Independence Day, in this moment there are some events are in progress, if you miss out you can check it on our official Twitch or website.
 
 ### osu!
-osu! server community currently starting mini tournament 1v1 with std mode, you can read more details [here](https://datenshi.pw datenshi-osu-standard-1v1-special-17-august/)
+osu! server community currently starting mini tournament 1v1 with std mode, you can read more details [here](https://datenshi.pw/datenshi-osu-standard-1v1-special-17-august/)
 
 ### minecraft
 minecraft server community also making mini competition there are strider race in netherworld, if you are interest you can read more details [here](https://mc.datenshi.pw/news/independence-day)

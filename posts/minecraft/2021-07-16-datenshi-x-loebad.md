@@ -20,4 +20,3 @@ If you don't know about her, she is known as Indie Vtuber who also being Brand A
 For more information about minecraft server changes : [Maintenanced Ended - Datenshi X Loebad](https://mc.datenshi.pw/news/maintenance-july-16)
 
 Welcome and Happy Mining!!
-Good Luck And Have Fun!
