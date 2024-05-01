@@ -96,4 +96,4 @@ Mods nya apa saja boleh dan tidak berpengaruh sama sekali
 
 - - -
 
-# Goodluck Have fun!
+# Good Luck Have fun!

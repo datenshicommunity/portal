@@ -24,7 +24,7 @@ Tanggal-tanggal yang harus diperhatikan:
 - 1 - 5 Oktober: Periode pengumpulan
 - 6 - 10 Oktober: Voting dari pihak staff
 - 11 Oktober: Pengumuman pemenang
-2021-06-04-performance-points
+
 Berikut adalah rules" yang harus di perhatikan sebelum submit pekerjaan kalian: 
 
 1. No NSFW
