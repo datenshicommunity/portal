@@ -1,10 +1,10 @@
 import React, { Suspense } from "react";
 import { getAllPosts, getPost } from "@/lib/mdxUtils";
 import SocialSection from "@/components/layout/blog/socialSection";
+import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
-
   return posts.map((post) => ({
     slug: post.name,
   }));
@@ -12,6 +12,9 @@ export async function generateStaticParams() {
 
 async function Page({ params }: { params: { slug: string } }) {
   const post = await getPost(params.slug);
+  if (!post) {
+    return notFound();
+  }
   const PostDate = new Date(post.frontmatter.date).toLocaleDateString(
     Intl.NumberFormat().resolvedOptions().locale,
     {
