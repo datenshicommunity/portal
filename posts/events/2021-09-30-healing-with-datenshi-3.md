@@ -42,5 +42,4 @@ Notes :
 - Mohon bantuan Nambah Fav kalo suka sama BM nya, dan Mohon juga Partisipasi nya yaaa 
 
 HAPPY FARMING !
-
-GOOD LUCK HAVE FUN
+GOOD LUCK AND HAVE FUN
