@@ -17,8 +17,7 @@ async function Page({ params }: { params: { page: string } }) {
   }
   return (
     <Suspense fallback={<>Loading...</>}>
-      <div className="flex flex-col my-6"></div>
-      <article className="max-w-7xl mx-auto px-8 py-4 prose prose-zinc prose-invert [&_:is(iframe,img,video)]:rounded-xl [&_:is(iframe,img,video)]:w-full [&_:is(iframe)]:aspect-video [&_:is(iframe,img,video)]:h-full [&_:is(iframe,img,video)]:mb-6">
+      <article className="max-w-7xl mx-auto px-8 py-8 prose prose-zinc prose-invert [&_:is(iframe,img,video)]:rounded-xl [&_:is(iframe,img,video)]:w-full [&_:is(iframe)]:aspect-video [&_:is(iframe,img,video)]:h-full [&_:is(iframe,img,video)]:mb-6">
         {page.content}
       </article>
     </Suspense>
