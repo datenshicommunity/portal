@@ -1,19 +1,20 @@
 import fs from "node:fs/promises";
 import { compileMDX } from "next-mdx-remote/rsc";
-import type { JSXElementConstructor, ReactElement } from "react";
 import remarkGfm from "remark-gfm";
+import path from "node:path";
 
-export type TFrontmatter = {
+export type TPostFrontmatter = {
   date: Date;
-  layout: string;
   title: string;
-  subtitle: string;
   description: string;
   image: string;
+  optimized_image: string;
   category: string;
   author: string;
-  paginate: boolean;
+  tag: string;
 };
+
+export type TPageFrontmatter = {};
 
 export async function getOrganizedPosts() {
   let posts = [];
@@ -24,7 +25,7 @@ export async function getOrganizedPosts() {
       name: string;
       data: {
         name: string;
-        frontmatter: TFrontmatter;
+        frontmatter: TPostFrontmatter;
       }[];
     } = {
       name: folder,
@@ -40,7 +41,7 @@ export async function getOrganizedPosts() {
       });
       category.data.push({
         name: file.split(".")[0],
-        frontmatter: markdown.frontmatter as unknown as TFrontmatter,
+        frontmatter: markdown.frontmatter as unknown as TPostFrontmatter,
       });
     }
     posts.push(category);
@@ -53,17 +54,6 @@ export async function getAllPosts() {
   const folders = await fs.readdir(`posts/`);
   for (const folder of folders) {
     const files = await fs.readdir(`posts/${folder}`);
-    const category: {
-      name: string;
-      data: {
-        name: string;
-        content: ReactElement<any, string | JSXElementConstructor<any>>;
-        frontmatter: TFrontmatter;
-      }[];
-    } = {
-      name: folder,
-      data: [],
-    };
     for (const file of files) {
       const post = await fs.readFile(`posts/${folder}/${file}`);
       const markdown = await compileMDX({
@@ -79,7 +69,7 @@ export async function getAllPosts() {
         name: file.split(".")[0],
         category: folder,
         content: markdown.content,
-        frontmatter: markdown.frontmatter as unknown as TFrontmatter,
+        frontmatter: markdown.frontmatter as unknown as TPostFrontmatter,
       });
     }
   }
@@ -88,5 +78,36 @@ export async function getAllPosts() {
 
 export async function getPost(name: string) {
   const files = await getAllPosts();
+  return files.filter((file) => file.name === name)[0];
+}
+
+export async function getAllPages() {
+  let pages = [];
+  const files = await fs.readdir(`src/app/`, { withFileTypes: true });
+  const mdFiles = files.filter(
+    (file) => path.extname(file.name).toLowerCase() === ".md",
+  );
+  for (const file of mdFiles) {
+    const page = await fs.readFile(`src/app/${file.name}`);
+    const markdown = await compileMDX({
+      source: page,
+      options: {
+        parseFrontmatter: true,
+        mdxOptions: {
+          remarkPlugins: [remarkGfm],
+        },
+      },
+    });
+    pages.push({
+      name: file.name.split(".")[0],
+      content: markdown.content,
+      frontmatter: markdown.frontmatter as unknown as TPageFrontmatter,
+    });
+  }
+  return pages;
+}
+
+export async function getPage(name: string) {
+  const files = await getAllPages();
   return files.filter((file) => file.name === name)[0];
 }

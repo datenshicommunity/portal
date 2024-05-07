@@ -46,7 +46,7 @@ const Navbar = () => {
             Blog
           </Link>
           <Link
-            href="/"
+            href="/about"
             className="hover:bg-white/25 px-4 rounded-full h-10 grid place-items-center transition-colors"
           >
             About
