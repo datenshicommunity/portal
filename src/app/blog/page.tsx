@@ -1,24 +1,20 @@
 import React from "react";
 import { getAllPosts } from "@/lib/mdxUtils";
-import Link from "next/link";
+import BlogLists from "@/components/layout/blog/blogLists";
+import HeaderImage from "@/components/ui/headerImage";
 
 async function Page() {
   const posts = await getAllPosts();
   return (
-    <div className="">
-      <div>
-        <h1>Blog</h1>
+    <div className="max-w-7xl mx-auto px-8 py-4">
+      <HeaderImage />
+      <div className="my-16">
+        <h1 className="text-center font-bold text-h0">Blog</h1>
+        <p className="text-center text-b1">
+          Discover our blog collections here!
+        </p>
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        {posts.map((post) => (
-          <div key={post.name}>
-            <Link href={`/blog/${post.name}`}>
-              <img alt={post.name} src={post.frontmatter.image} />
-              <p>{post.frontmatter.title}</p>
-            </Link>
-          </div>
-        ))}
-      </div>
+      <BlogLists posts={posts} />
     </div>
   );
 }
