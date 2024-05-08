@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import { getAllPosts, getPost } from "@/lib/mdxUtils";
 import SocialSection from "@/components/layout/blog/socialSection";
 import { notFound } from "next/navigation";
+import { MdCalendarMonth } from "react-icons/md";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
@@ -18,19 +19,19 @@ async function Page({ params }: { params: { slug: string } }) {
   const PostDate = new Date(post.frontmatter.date).toLocaleDateString(
     Intl.NumberFormat().resolvedOptions().locale,
     {
-      weekday: "long",
       year: "numeric",
-      month: "short",
+      month: "long",
       day: "numeric",
     },
   );
   return (
     <Suspense fallback={<>Loading...</>}>
-      <div className="flex flex-col my-6">
-        <h1 className="text-4xl font-bold">{post.frontmatter.title}</h1>
-        <p className="text-sm">
+      <div className="flex flex-col my-3">
+        <p className="text-b3">
+          <MdCalendarMonth className="inline text-b2 mr-1" />{" "}
           <span>{PostDate}</span> <span>by {post.frontmatter.author}</span>
         </p>
+        <h1 className="text-h1 font-bold">{post.frontmatter.title}</h1>
       </div>
       <article className="max-w-full prose prose-zinc prose-invert [&_:is(iframe,img,video)]:rounded-xl [&_:is(iframe,img,video)]:w-full [&_:is(iframe)]:aspect-video [&_:is(iframe,img,video)]:h-full [&_:is(iframe,img,video)]:mb-6">
         {post.content}

@@ -56,7 +56,7 @@ const config: Config = {
       },
       fontSize: {
         //heading
-        h0: "74px",
+        h0: "60px",
         h1: "49px",
         h2: "39px",
         h3: "31px",
@@ -66,6 +66,31 @@ const config: Config = {
         b2: "16px",
         b3: "13px",
         b4: "10px",
+      },
+      typography: {
+        DEFAULT: {
+          css: {
+            h1: {
+              fontSize: 60,
+              marginBlock: 24,
+            },
+            h2: {
+              fontSize: 49,
+              marginBlock: 24,
+            },
+            h3: {
+              fontSize: 39,
+              marginBlock: 18,
+            },
+            h4: {
+              fontSize: 31,
+              marginBlock: 18,
+            },
+            p: {
+              fontSize: 20,
+            },
+          },
+        },
       },
     },
   },
