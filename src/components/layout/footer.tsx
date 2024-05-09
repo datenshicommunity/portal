@@ -1,6 +1,13 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
+import { FaGithub } from "react-icons/fa6";
+import { FaFacebook } from "react-icons/fa6";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaYoutube } from "react-icons/fa6";
+import kofii from "../../assets/icons/kofii.png"
+import trakteer from "../../assets/icons/trakteer.png"
+
 
 const Footer = () => {
   return (
@@ -37,17 +44,31 @@ const Footer = () => {
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
             <div className="flex gap-2">
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
+              <div className="aspect-square w-9 fa6">
+              <FaFacebook size={30}/>
+                </div>
+              <div className="aspect-square w-9">
+              <FaXTwitter size={30}/>
+                </div>
+              <div className="aspect-square w-9">
+              <FaYoutube  size={30}/>
+                </div>
+              <div className="aspect-square  w-9">
+                <FaGithub size={30} />
+                </div>
+                
+              
             </div>
           </div>
           <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
             <h4 className="text-h4 font-bold">Support us here!</h4>
             <div className="flex gap-2">
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
+              <div className="aspect-square w-9">
+              <Image src={trakteer} alt="Trakteer" width={30} height={30} />
+                </div>
+              <div className="aspect-square w-9">
+              <Image src={kofii} alt="Kofii" width={30} height={30} />
+                </div>
             </div>
           </div>
         </div>
