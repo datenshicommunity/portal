@@ -18,19 +18,21 @@ const Footer = () => {
             <Link href="#" className="text-b2">About</Link>
             <Link href="#" className="text-b2">Contact</Link>
             <Link href="#" className="text-b2">Careers</Link>
-            <Link href="#" className="text-b2">Terms of service</Link>
+            <Link href="#" className="text-b2">Terms of Service</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
-            <p className="text-b2">osu-website</p>
-            <p className="text-b2">mc-website</p>
+            <p className="text-b2">Osu!</p>
+            <p className="text-b2">Minecraft</p>
             <p className="text-b2">Documentation</p>
+            <p className="text-b2">Discord</p>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Blogs</h4>
-            <p className="text-b2">OSU!</p>
-            <p className="text-b2">MC</p>
+            <h4 className="text-h4 font-bold">Blog</h4>
+            <p className="text-b2">Osu!</p>
+            <p className="text-b2">Minecraft</p>
             <p className="text-b2">Events</p>
+            <p className="text-b2">Feed</p>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
@@ -42,7 +44,7 @@ const Footer = () => {
             </div>
           </div>
           <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
-            <h4 className="text-h4 font-bold">Support us</h4>
+            <h4 className="text-h4 font-bold">Support us here!</h4>
             <div className="flex gap-2">
               <div className="aspect-square bg-gray-500 w-8" />
               <div className="aspect-square bg-gray-500 w-8" />
