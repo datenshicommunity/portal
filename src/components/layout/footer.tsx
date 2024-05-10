@@ -1,6 +1,13 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
+import { FaGithub } from "react-icons/fa6";
+import { FaFacebook } from "react-icons/fa6";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaYoutube } from "react-icons/fa6";
+import kofii from "../../assets/icons/kofii.png"
+import trakteer from "../../assets/icons/trakteer.png"
+
 
 const Footer = () => {
   return (
@@ -18,34 +25,48 @@ const Footer = () => {
             <Link href="#" className="text-b2">About</Link>
             <Link href="#" className="text-b2">Contact</Link>
             <Link href="#" className="text-b2">Careers</Link>
-            <Link href="#" className="text-b2">Terms of service</Link>
+            <Link href="#" className="text-b2">Terms of Service</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
-            <p className="text-b2">osu-website</p>
-            <p className="text-b2">mc-website</p>
-            <p className="text-b2">Documentation</p>
+            <Link href="#" className="text-b2">Osu!</Link>
+            <Link href="#" className="text-b2">Minecraft</Link>
+            <Link href="#" className="text-b2">Documentation</Link>
+            <Link href="#" className="text-b2">Discord</Link>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Blogs</h4>
-            <p className="text-b2">OSU!</p>
-            <p className="text-b2">MC</p>
-            <p className="text-b2">Events</p>
+            <h4 className="text-h4 font-bold">Blog</h4>
+            <Link href="#" className="text-b2">Osu!</Link>
+            <Link href="#" className="text-b2">Minecraft</Link>
+            <Link href="#" className="text-b2">Events</Link>
+            <Link href="#" className="text-b2">Feed</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
             <div className="flex gap-2">
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
+              <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-9 fa6">
+              <FaFacebook size={30}/>
+                </Link>
+              <Link href="https://twitter.com" className="aspect-square w-9">
+              <FaXTwitter size={30}/>
+                </Link>
+              <Link href="https://www.youtube.com/@datenshicommunity"className="aspect-square w-9">
+              <FaYoutube  size={30}/>
+                </Link>
+              <Link href="https://github.com/datenshicommunity" className="aspect-square  w-9">
+                <FaGithub size={30} />
+                </Link>
             </div>
           </div>
           <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
-            <h4 className="text-h4 font-bold">Support us</h4>
+            <h4 className="text-h4 font-bold">Support us here!</h4>
             <div className="flex gap-2">
-              <div className="aspect-square bg-gray-500 w-8" />
-              <div className="aspect-square bg-gray-500 w-8" />
+              <Link href="https://trakteer.id/datenshi" className="aspect-square w-9">
+              <Image src={trakteer} alt="Trakteer" width={30} height={30} />
+                </Link>
+              <Link href="https://ko-fi.com/datenshicommunity" className="aspect-square w-9">
+              <Image src={kofii} alt="Kofii" width={30} height={30} />
+                </Link>
             </div>
           </div>
         </div>
