@@ -29,46 +29,44 @@ const Footer = () => {
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
-            <p className="text-b2">Osu!</p>
-            <p className="text-b2">Minecraft</p>
-            <p className="text-b2">Documentation</p>
-            <p className="text-b2">Discord</p>
+            <Link href="#" className="text-b2">Osu!</Link>
+            <Link href="#" className="text-b2">Minecraft</Link>
+            <Link href="#" className="text-b2">Documentation</Link>
+            <Link href="#" className="text-b2">Discord</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Blog</h4>
-            <p className="text-b2">Osu!</p>
-            <p className="text-b2">Minecraft</p>
-            <p className="text-b2">Events</p>
-            <p className="text-b2">Feed</p>
+            <Link href="#" className="text-b2">Osu!</Link>
+            <Link href="#" className="text-b2">Minecraft</Link>
+            <Link href="#" className="text-b2">Events</Link>
+            <Link href="#" className="text-b2">Feed</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
             <div className="flex gap-2">
-              <div className="aspect-square w-9 fa6">
+              <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-9 fa6">
               <FaFacebook size={30}/>
-                </div>
-              <div className="aspect-square w-9">
+                </Link>
+              <Link href="https://twitter.com" className="aspect-square w-9">
               <FaXTwitter size={30}/>
-                </div>
-              <div className="aspect-square w-9">
+                </Link>
+              <Link href="https://www.youtube.com/@datenshicommunity"className="aspect-square w-9">
               <FaYoutube  size={30}/>
-                </div>
-              <div className="aspect-square  w-9">
+                </Link>
+              <Link href="https://github.com/datenshicommunity" className="aspect-square  w-9">
                 <FaGithub size={30} />
-                </div>
-                
-              
+                </Link>
             </div>
           </div>
           <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
             <h4 className="text-h4 font-bold">Support us here!</h4>
             <div className="flex gap-2">
-              <div className="aspect-square w-9">
+              <Link href="https://trakteer.id/datenshi" className="aspect-square w-9">
               <Image src={trakteer} alt="Trakteer" width={30} height={30} />
-                </div>
-              <div className="aspect-square w-9">
+                </Link>
+              <Link href="https://ko-fi.com/datenshicommunity" className="aspect-square w-9">
               <Image src={kofii} alt="Kofii" width={30} height={30} />
-                </div>
+                </Link>
             </div>
           </div>
         </div>
