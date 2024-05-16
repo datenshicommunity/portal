@@ -16,9 +16,9 @@ function BlogLists({
   }[];
 }) {
   const [category, setCategory] = React.useState("all");
-  const filteredPosts = posts.filter(
-    (post) => category === "all" || post.category === category,
-  );
+  const filteredPosts = posts
+    .filter((post) => category === "all" || post.category === category)
+    .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1));
   return (
     <>
       <div className="flex justify-center gap-2 mb-10">
@@ -52,22 +52,25 @@ function BlogLists({
         </Button>
       </div>
       <div className="grid grid-cols-12 gap-4">
-        {filteredPosts.map((post, e) => (
-          <div key={post.name} className={e > 1 ? "col-span-4" : "col-span-6"}>
+        {filteredPosts.map((post, index) => (
+          <div
+            key={post.name}
+            className={index > 1 ? "col-span-4" : "col-span-6"}
+          >
             <Link href={`/blog/${post.name}`}>
               <div className="flex flex-col gap-2 mb-10 group">
                 <div className="rounded-xl overflow-hidden">
                   <Image
-                    className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform"
+                    className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform duration-300 ease-out"
                     alt={post.name}
                     src={post.frontmatter.image}
-                    width={e > 1 ? 400 : 600}
-                    height={240}
+                    width={index > 1 ? 400 : 600}
+                    height={index > 1 ? 250 : 375}
                   />
                 </div>
                 <div>
                   <p className="text-b2">
-                    {new Date(post.frontmatter.date).toLocaleDateString(
+                    {post.frontmatter.date.toLocaleDateString(
                       Intl.NumberFormat().resolvedOptions().locale,
                       {
                         year: "numeric",
