@@ -1,5 +1,5 @@
 ---
-date: 2021-05-05 07:14
+date: 2021-05-05 07:14:00
 layout: post
 title: How to claim land
 description: This is how to claim land
