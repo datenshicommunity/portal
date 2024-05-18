@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa6";
 import { FaFacebook } from "react-icons/fa6";
-import { FaXTwitter } from "react-icons/fa6";
+import { FaTwitter } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa6";
 import kofii from "../../assets/icons/kofii.png"
 import trakteer from "../../assets/icons/trakteer.png"
@@ -48,7 +48,7 @@ const Footer = () => {
               <FaFacebook size={30}/>
                 </Link>
               <Link href="https://twitter.com" className="aspect-square w-9">
-              <FaXTwitter size={30}/>
+              <FaTwitter size={30}/>
                 </Link>
               <Link href="https://www.youtube.com/@datenshicommunity"className="aspect-square w-9">
               <FaYoutube  size={30}/>
