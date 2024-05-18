@@ -47,7 +47,7 @@ const Footer = () => {
               <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-9 fa6">
               <FaFacebook size={30}/>
                 </Link>
-              <Link href="https://twitter.com" className="aspect-square w-9">
+              <Link href="https://x.com/datenshi_org" className="aspect-square w-9">
               <FaTwitter size={30}/>
                 </Link>
               <Link href="https://www.youtube.com/@datenshicommunity"className="aspect-square w-9">
