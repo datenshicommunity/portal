@@ -70,7 +70,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <p className="text-center text-b1 hover:text-fuchsia-600">
+        <p className="text-center text-b1">
           © 2024 PT Datenshi Games Indonesia{" "}
         </p>
       </div>
