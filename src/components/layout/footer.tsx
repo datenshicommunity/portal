@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa6";
 import { FaFacebook } from "react-icons/fa6";
-import { FaTwitter } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { FaYoutube } from "react-icons/fa6";
 import kofii from "../../assets/icons/kofii.png"
 import trakteer from "../../assets/icons/trakteer.png"
@@ -29,7 +29,7 @@ const Footer = () => {
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">osu!</Link>
+            <Link href="#" className="text-b2 hover:text-fuchsia-500">os u!</Link>
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Minecraft</Link>
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Documentation</Link>
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Discord</Link>
@@ -44,16 +44,16 @@ const Footer = () => {
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
             <div className="flex gap-2">
-              <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-9 fa6 hover:text-fuchsia-600">
+              <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-8 fa6 hover:text-fuchsia-600">
               <FaFacebook size={30}/>
                 </Link>
-              <Link href="https://x.com/datenshi_org" className="aspect-square w-9 hover:text-fuchsia-600">
-              <FaTwitter size={30}/>
+              <Link href="https://x.com/datenshi_org" className="aspect-square w-8 hover:text-fuchsia-600">
+              <FaXTwitter size={30}/>
                 </Link>
-              <Link href="https://www.youtube.com/@datenshicommunity"className="aspect-square w-9 hover:text-fuchsia-600">
+              <Link href="https://www.youtube.com/@datenshicommunity"className="aspect-square w-8 hover:text-fuchsia-600">
               <FaYoutube  size={30}/>
                 </Link>
-              <Link href="https://github.com/datenshicommunity" className="aspect-square  w-9 hover:text-fuchsia-600">
+              <Link href="https://github.com/datenshicommunity" className="aspect-square  w-8 hover:text-fuchsia-600">
                 <FaGithub size={30} />
                 </Link>
             </div>
@@ -61,10 +61,10 @@ const Footer = () => {
           <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
             <h4 className="text-h4 font-bold">Support us here!</h4>
             <div className="flex gap-2">
-              <Link href="https://trakteer.id/datenshi" className="aspect-square w-9 hover:text-fuchsia-600">
+              <Link href="https://trakteer.id/datenshi" className="aspect-square w-8 hover:text-fuchsia-600">
               <Image src={trakteer} alt="Trakteer" width={30} height={30} />
                 </Link>
-              <Link href="https://ko-fi.com/datenshicommunity" className="aspect-square w-9 hover:text-fuchsia-600">
+              <Link href="https://ko-fi.com/datenshicommunity" className="aspect-square w-8 hover:text-fuchsia-600">
               <Image src={kofii} alt="Kofii" width={30} height={30} />
                 </Link>
             </div>
