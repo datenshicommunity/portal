@@ -11,9 +11,9 @@ import trakteer from "../../assets/icons/trakteer.png"
 
 const Footer = () => {
   return (
-    <nav className="bg-neutral-800">
-      <div className="lg:px-10 xl:max-w-7xl 2xl:max-w-max 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-32 py-10 pb-2">
-        <div className="grid grid-cols-7 gap-6">
+    <nav className="bg-neutral-800 flex-justify-center">
+      <div className="lg:px-10 xl:max-w-7xl 2xl:max-w-max 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-32 py-10 pb-2 ">
+        <div className="grid grid-cols-6 gap-6">
           <Image
             alt="Logo"
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
