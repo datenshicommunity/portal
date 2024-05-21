@@ -29,7 +29,7 @@ const Footer = () => {
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">os u!</Link>
+            <Link href="#" className="text-b2 hover:text-fuchsia-500">osu!</Link>
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Minecraft</Link>
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Documentation</Link>
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Discord</Link>
