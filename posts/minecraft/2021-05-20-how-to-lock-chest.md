@@ -1,12 +1,11 @@
 ---
 date: 2021-05-20 07:14:00
-layout: post
 title: How to lock your chest
 description: This is how to lock your chest
 image: https://imgassets.datenshi.pw/kurosawa/844879687536738304/tutorial-lock-chest.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/844879687536738304/tutorial-lock-chest.png
 category: minecraft
 author: troke12
+tag: minecraft
 ---
 
 # Lock Chest

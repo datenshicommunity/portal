@@ -1,12 +1,11 @@
 ---
 date: 2021-05-20 13:24:49
-layout: post
 title: Tutorial Gacha
 description: Mau dapetin barang-barang keren? yuk simak caranya!
 image: https://imgassets.datenshi.pw/kurosawa/844967343444590623/gacha-crate.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/844967343444590623/gacha-crate.png
-category: minecraft
 author: troke12
+category: minecraft
+tag: minecraft
 ---
 ## Items Rewards
 

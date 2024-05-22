@@ -1,13 +1,11 @@
 ---
 date: 2021-12-06 12:30:26
-layout: post
 title: Datenshi Seasonal Christmas Submissions
-subtitle: Another event for datenshi seasonal background with christmas theme
 description: Another event for datenshi seasonal background with christmas theme
 image: https://imgassets.datenshi.pw/kurosawa/917632417798451220/christmas.png
 category: events
 author: troke12
-paginate: false
+tag: events
 ---
 Hello tenshi tachi! 
 

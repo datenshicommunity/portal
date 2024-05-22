@@ -1,13 +1,11 @@
 ---
 date: 2021-06-04 01:00:00
-layout: post
 title: Performance Points
-subtitle: Datenshi Performance Points tables
 description: This is our formulas for the pp calculations
 image: https://imgassets.datenshi.pw/kurosawa/850180235093606450/datenshi_pp.png
 category: osu
 author: troke12
-paginate: false
+tag: osu
 ---
 ## Explanation
 

@@ -1,21 +1,18 @@
 ---
 date: 2021-08-27 15:25:40
-layout: post
 title: "Healing with Datenshi #2"
-subtitle: osu!mania challenge 2nd
 description: osu!mania challenge 2nd
 image: https://imgassets.datenshi.pw/kurosawa/881003057385730058/Copy_of_osumini_1.png
 category: events
-tags:
-  - osu
-  - mania
 author: troke12
-paginate: false
+tag: events
 ---
+
 ![img](https://imgassets.datenshi.pw/kurosawa/881003057385730058/Copy_of_osumini_1.png)
 
 
-Halo Semuanya ! Bertemu lagi dengan Saya, God of Horny. Saya Mengadakan Event Rutin yang Rencana nya akan Berjalan setiap Pergantian Bulan.
+Halo Semuanya ! Bertemu lagi dengan Saya, God of Horny.
+ Saya Mengadakan Event Rutin yang Rencana nya akan Berjalan setiap Pergantian Bulan.
 
 
 
@@ -39,7 +36,8 @@ Halo Semuanya ! Bertemu lagi dengan Saya, God of Horny. Saya Mengadakan Event R
 
 
 ### Winning Conditions :
-- Mendapatkan Rank 1 - 3 diurutkan berdasarkan Global Rank.
+- Mendapatkan Rank 1 - 3
+ diurutkan berdasarkan Global Rank.
 
 
 ### Batas Score Submission :

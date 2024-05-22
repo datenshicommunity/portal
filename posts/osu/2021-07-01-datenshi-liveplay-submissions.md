@@ -1,14 +1,11 @@
 ---
 date: 2021-06-30 01:12:13
-layout: post
 title: Datenshi Liveplay Submissions
-subtitle: We are opening new submissions for foreigner!
 description: We are opening new submissions for foreigner!
 image: https://imgassets.datenshi.pw/kurosawa/860040380463841290/liveplay.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/860040380463841290/liveplay.png
 category: osu
 author: troke12
-paginate: false
+tag: osu
 ---
 As you know, we are opening new liveplay submissions for foreigner, before that we are locked to Indonesia only.
 

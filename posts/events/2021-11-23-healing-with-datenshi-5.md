@@ -1,19 +1,11 @@
 ---
 date: 2021-11-22 18:11:46
-layout: post
 title: "Healing with Datenshi #5"
-subtitle: Monthly event for osu!mania players
 description: Monthly event for osu!mania players
 image: https://imgassets.datenshi.pw/kurosawa/912615745765142558/HealWDatenshi.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/912615745765142558/HealWDatenshi.png
 category: events
-tags:
-  - osu
-  - mania
-  - osu!mania
-  - god_of_horny's
 author: troke12
-paginate: false
+tag: events
 ---
 ![](https://imgassets.datenshi.pw/kurosawa/912615745765142558/HealWDatenshi.png)
 

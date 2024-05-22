@@ -1,14 +1,11 @@
 ---
 date: 2022-02-15 16:31:37
-layout: post
 title: "Healing with Datenshi #6"
-subtitle: Healing with Datenshi special Valentine
 description: Healing with Datenshi special Valentine
 image: https://imgassets.datenshi.pw/kurosawa/943412794953449472/HWD-Valentine.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/943412794953449472/HWD-Valentine.png
 category: events
 author: troke12
-paginate: false
+tag: events
 ---
 ![gambar](https://imgassets.datenshi.pw/kurosawa/943412794953449472/HWD-Valentine.png)
 ## Healing with Datenshi #6 Special Valentine's Event

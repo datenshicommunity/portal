@@ -1,14 +1,13 @@
 ---
 date: 2021-07-21 02:12:47
-layout: post
 title: "Sliderpath Challenge #2 "
-subtitle: osu!std event by Alan
 description: osu!std event by Alan
 image: https://imgassets.datenshi.pw/kurosawa/867408180586086420/Sliderpath_Challenge_2.png
 category: events
 author: troke12
-paginate: false
+tag: events
 ---
+
 Hello tenshi-tachi!
 
 ◉ Sliderpath Challenge #2 ◉ by @araran is back again!

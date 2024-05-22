@@ -1,14 +1,11 @@
 ---
 date: 2021-06-27 13:36:20
-layout: post
 title: Minecraft Update ke 1.17
-subtitle: Server Minecraft sudah di update ke versi 1.17
 description: Server Minecraft sudah di update ke versi 1.17
 image: https://imgassets.datenshi.pw/kurosawa/860031441579802664/minecraft-update.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/860031441579802664/minecraft-update.png
 category: minecraft
 author: troke12
-paginate: false
+tag: osu
 ---
 **Server sudah menggunakan versi 1.17!** 
 
