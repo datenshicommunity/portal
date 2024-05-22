@@ -1,12 +1,11 @@
 ---
 date: 2021-07-20 09:02:14
-layout: post
 title: Selamat Hari Raya Idul Adha 1442 H
 description: Selamat menunaikan ibadah
 image: https://imgassets.datenshi.pw/kurosawa/Datenshi_Idul_Adha.jpg
 category: blog
 author: troke12
-paginate: false
+tag: blog
 ---
 ## SELAMAT HARI RAYA IDUL ADHA 1442 H
 
