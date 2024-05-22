@@ -3,9 +3,9 @@ date: 2022-01-10 00:45:05
 title: New Staff Announcement!
 description: New Staff!
 image: https://imgassets.datenshi.pw/kurosawa/929879694243950642/new_staff.png
-category: blog
+category: other
 author: troke12
-tag: blog
+tag: other
 ---
 Good morning tenshi-tachi! so we want to announce new staff that has been qualified and already in trial mode, but today it's officialy they joined as datenshi staff, here are some of our new staff list!
 

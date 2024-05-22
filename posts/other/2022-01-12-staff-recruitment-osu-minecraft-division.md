@@ -3,9 +3,9 @@ date: 2021-12-26 00:32:11
 title: Staff Recruitment (osu! & minecraft division)
 description: osu! and minecraft division recruitment
 image: https://imgassets.datenshi.pw/kurosawa/staff_recruitment.jpg
-category: blog
+category: other
 author: troke12
-tag: blog
+tag: other
 ---
 # osu! Recruitment
 🇮🇩 | Selamat malam Tenshi-tachi✨
