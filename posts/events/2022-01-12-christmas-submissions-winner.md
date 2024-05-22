@@ -3,7 +3,6 @@ date: 2021-12-23 00:25:40
 title: Christmas Submissions Winner!
 description: Datenshi Seasonal Submission
 image: https://imgassets.datenshi.pw/kurosawa/923383621002354698/christmas_event.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/923383621002354698/christmas_event.png
 category: events
 author: troke12
 tag: events

@@ -1,10 +1,8 @@
 ---
 date: 2021-08-04 23:51:06
 title: Datenshi osu!standard 1v1 (Special 17 August)
-subtitle: The mini tournament for osu!standard
 description: The mini tournament for osu!standard
 image: https://imgassets.datenshi.pw/kurosawa/17_Agustus_Osu.jpg
-optimized_image: https://imgassets.datenshi.pw/kurosawa/17_Agustus_Osu.jpg
 category: osu
 author: troke12
 tag: osu
