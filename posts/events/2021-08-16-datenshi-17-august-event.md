@@ -5,7 +5,7 @@ description: Special Event for Independence Day
 image: https://imgassets.datenshi.pw/kurosawa/876632429648023612/All_Event_Update_Banner_2.jpg
 category: events
 author: troke12
-tag: events
+tag: events, osu, std
 ---
 
 ![img](https://imgassets.datenshi.pw/kurosawa/876632431124414495/All_Event_Update_Banner_2-02.jpg)

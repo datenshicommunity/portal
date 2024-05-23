@@ -5,7 +5,7 @@ description: Another event for datenshi seasonal background with christmas theme
 image: https://imgassets.datenshi.pw/kurosawa/917632417798451220/christmas.png
 category: events
 author: troke12
-tag: events
+tag: events, christmas, submission
 ---
 Hello tenshi tachi! 
 

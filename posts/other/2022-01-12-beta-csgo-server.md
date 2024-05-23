@@ -5,7 +5,7 @@ description: Datenshi CSGO Server beta testing
 image: https://imgassets.datenshi.pw/kurosawa/922519711076462662/csgo.png
 category: other
 author: troke12
-tag: other
+tag: other, csgo
 ---
 Hello tenshi-tachi, i'm here and it's been a long time that i was talking about csgo server, and today i finally launching a CSGO server that basically running with DEATHMATCH mode and still under development, if you guys interested, here the description about the server :
 

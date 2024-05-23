@@ -5,7 +5,7 @@ description: Monthly event from god of horny for mania
 image: https://imgassets.datenshi.pw/kurosawa/893148519928569866/Copy_of_osumini.png
 category: events
 author: troke12
-tag: events
+tag: events, mania, osu
 ---
 
 <p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/893148519928569866/Copy_of_osumini.png"></img></p>

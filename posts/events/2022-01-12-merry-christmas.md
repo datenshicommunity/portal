@@ -5,6 +5,6 @@ description: Merry Christmas!
 image: https://imgassets.datenshi.pw/kurosawa/selamat_natal.jpg
 category: events
 author: troke12
-tag: events
+tag: events, christmas
 ---
 Merry Christmas from Datenshi! check #giveaway discord

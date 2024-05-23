@@ -5,7 +5,7 @@ description: an event for appreciate our waifu nico
 image: https://imgassets.datenshi.pw/kurosawa/867462649633701899/nico_1.png
 category: events
 author: troke12
-tag: events
+tag: events, osu, waifu
 ---
 
 HELLO EVERYONE! WE HAVE ONE MORE EVENT FOR ALL MODE!!!!

@@ -5,7 +5,7 @@ description: osu!mania challenge 2nd
 image: https://imgassets.datenshi.pw/kurosawa/881003057385730058/Copy_of_osumini_1.png
 category: events
 author: troke12
-tag: events
+tag: events, mania, osu
 ---
 
 ![img](https://imgassets.datenshi.pw/kurosawa/881003057385730058/Copy_of_osumini_1.png)

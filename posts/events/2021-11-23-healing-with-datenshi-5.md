@@ -5,7 +5,7 @@ description: Monthly event for osu!mania players
 image: https://imgassets.datenshi.pw/kurosawa/912615745765142558/HealWDatenshi.png
 category: events
 author: troke12
-tag: events
+tag: events, mania, osu
 ---
 ![](https://imgassets.datenshi.pw/kurosawa/912615745765142558/HealWDatenshi.png)
 

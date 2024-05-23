@@ -5,7 +5,7 @@ description: Challenge Mingguan std mania ctb taiko
 image: https://imgassets.datenshi.pw/kurosawa/822803606331326464/1weekly.png
 category: osu
 author: troke12
-tag: osu
+tag: osu, mania
 ---
 Halo para tenshi-tachi! Kalian bosan ga ngapa-ngapain? Ya benar! saya juga, karena `Beatmap Nominator` sedang mengganggur, kami hadir dan memberikan solusi bagi kalian yang suka tantangan, disini kami akan memberikan kalian beberapa challenge yang terdiri dari beberapa mode tertentu yang harus kalian selesaikan, eitsss jangan lupa kita juga memberikan sebuah reward bagi pemenang. Ini adalah percobaan pertama, jika banyak yang minat Next Challenge kemungkinan syarat dan ketentuan akan berubah dan reward juga semakin banyak, jadi tetap stay tune dan jangan lupa cek discord untuk pengumuman dan pertanyaan lebih lanjut!
 

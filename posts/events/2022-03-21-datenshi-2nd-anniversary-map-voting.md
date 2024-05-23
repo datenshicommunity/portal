@@ -5,7 +5,7 @@ description: 2nd Anniversary Event
 image: https://imgassets.datenshi.pw/kurosawa/956038215373062214/Copy_of_DATENXLOEBAD.png
 category: events
 author: troke12
-tag: events
+tag: events, anniversary, mania, osu
 ---
 Hello tenshi-tachi!
 

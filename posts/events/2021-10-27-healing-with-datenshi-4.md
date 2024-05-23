@@ -5,7 +5,7 @@ description: Monthly event from god of horny for mania
 image: https://imgassets.datenshi.pw/kurosawa/902697348856156230/Copy_of_halloween2021.png
 category: events
 author: fajar13k
-tag: events
+tag: events, mania osu
 ---
 
 <p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/902697348856156230/Copy_of_halloween2021.png"></img></p>
