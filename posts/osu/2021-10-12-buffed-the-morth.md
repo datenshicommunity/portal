@@ -1,20 +1,11 @@
 ---
 date: 2021-10-12 21:00:33
-layout: post
 title: Buffed the Morth
-subtitle: Who can't wait Loopy PP as well?
 description: morth pls buff by star rating. except you quit.
 image: https://imgassets.datenshi.pw/kurosawa/897478740517458000/unknown.png
 category: osu
-tags:
-  - pp
-  - osu
-  - osutaiko
-  - taiko
-  - osu!
-  - osu!taiko
 author: Momoka
-paginate: false
+tag: osu
 ---
 Hello, we are introducing some extra measurement for Taiko PP in here, while waiting for the long-awaited non morth-esque PP.
 

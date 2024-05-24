@@ -1,14 +1,13 @@
 ---
 date: 2021-07-21 02:19:43
-layout: post
 title: Nico Birthday Event! (Waifu Appreciation)
-subtitle: an event for appreciate our waifu nico
 description: an event for appreciate our waifu nico
 image: https://imgassets.datenshi.pw/kurosawa/867462649633701899/nico_1.png
 category: events
 author: troke12
-paginate: false
+tag: events, osu, waifu
 ---
+
 HELLO EVERYONE! WE HAVE ONE MORE EVENT FOR ALL MODE!!!!
 
 **YAZAWA NICO BIRTHDAY EVENT!**

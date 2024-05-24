@@ -1,13 +1,11 @@
 ---
 date: 2021-03-31 17:00:00
-layout: post
 title: "Datenshi Anniversary #1 Collaboration"
-subtitle: osu! collab std for our anniversary
 description: osu! collab std for our anniversary
 image: https://imgassets.datenshi.pw/kurosawa/BJ9WvUItd.jpg
 category: osu
 author: troke12
-paginate: false
+tag: osu, mania, anniversary
 ---
 <iframe width="560" height="315" src="https://www.youtube.com/embed/34efWv34It8" title="YouTube video player" ></iframe>
 

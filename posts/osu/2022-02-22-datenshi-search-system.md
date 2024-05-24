@@ -1,16 +1,10 @@
 ---
 date: 2022-02-21 20:20:00
-layout: post
 title: Datenshi Search System
-description: Welcome to Datenshi isolated search system!
 image: https://imgassets.datenshi.pw/kurosawa/945567112754249739/unknown.png
 category: osu
-tags:
-  - osu!direct
-  - search-system
-  - datenshi
 author: Momoka
-paginate: false
+tag: osu
 ---
 Good Afternoon, Little Demons!
 

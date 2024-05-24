@@ -1,13 +1,11 @@
 ---
 date: 2021-09-30 00:00:00
-layout: post
 title: "Healing with Datenshi #3"
-subtitle: Monthly event from god of horny for mania
 description: Monthly event from god of horny for mania
 image: https://imgassets.datenshi.pw/kurosawa/893148519928569866/Copy_of_osumini.png
 category: events
 author: troke12
-paginate: false
+tag: events, mania, osu
 ---
 
 <p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/893148519928569866/Copy_of_osumini.png"></img></p>

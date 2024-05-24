@@ -1,14 +1,11 @@
 ---
 date: 2021-07-03 17:10:09
-layout: post
 title: Feature Update & Top Voter
-subtitle: Update baru untuk minecraft dan pengumuman top voter bulan juni
 description: Update baru untuk minecraft dan pengumuman top voter bulan juni
 image: https://imgassets.datenshi.pw/kurosawa/861172807219150848/Update_fitur.png
-optimized_image: https://imgassets.datenshi.pw/kurosawa/861172807219150848/Update_fitur.png
 category: minecraft
 author: mciicrw
-paginate: false
+tag: minecraft
 ---
 ### **\[Clans, Warp, Legacy Support]** 
 

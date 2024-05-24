@@ -1,20 +1,11 @@
 ---
 date: 2022-03-21 08:36:59
-layout: post
 title: Datenshi 2nd Anniversary Map Voting
-subtitle: 2nd Anniversary Event
 description: 2nd Anniversary Event
 image: https://imgassets.datenshi.pw/kurosawa/956038215373062214/Copy_of_DATENXLOEBAD.png
-optimized_image: null
 category: events
-tags:
-  - anniversary
-  - osu
-  - standard
-  - knockout
-  - polls
 author: troke12
-paginate: false
+tag: events, anniversary, mania, osu
 ---
 Hello tenshi-tachi!
 

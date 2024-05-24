@@ -1,13 +1,11 @@
 ---
 date: 2021-09-30 00:00:00
-layout: post
 title: Datenshi Seasonal Halloween 2021 Submissions
-subtitle: Halloween event for seasonal background
 description: Halloween event for seasonal background
 image: https://imgassets.datenshi.pw/kurosawa/892966751065751622/halloween2021.png
 category: osu
 author: troke12
-paginate: false
+tag: osu
 ---
 <p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/892966751065751622/halloween2021.png"></img></p>
 
