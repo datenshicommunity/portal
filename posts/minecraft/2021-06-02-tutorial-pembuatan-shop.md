@@ -5,7 +5,7 @@ description: tata cara membuat sebuah shop untuk item yang akan mau dijual
 image: https://imgassets.datenshi.pw/kurosawa/849604483238723634/datenshi_shop.png
 category: minecraft
 author: troke12
-tag: minecraft
+tag: minecraft, tutorial
 ---
 Disini akan menjelaskan bagaimana cara membuat sebuah shop untuk menjual item kalian kepada player.
 

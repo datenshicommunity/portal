@@ -5,7 +5,7 @@ description: Rebranding minecraft server
 image: https://imgassets.datenshi.pw/kurosawa/865472489365831680/DATENXLOEBAD.png
 category: minecraft
 author: troke12
-tag: minecraft
+tag: minecraft, rebranding, collaboration
 ---
 
 

@@ -5,7 +5,7 @@ description: Small events for our waifu.
 image: https://imgassets.datenshi.pw/kurosawa/863978379203837962/yohane_1.png
 category: osu
 author: troke12
-tag: osu
+tag: waifu
 ---
 ## Yohane Birthday Event!!
 

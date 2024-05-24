@@ -5,7 +5,7 @@ description: This is how to claim land
 image: https://imgassets.datenshi.pw/kurosawa/844879687649722378/tutorial-claim-land.png
 category: minecraft
 author: troke12
-tag: minecraft
+tag: minecraft, tutorial
 ---
 
 # Claim Land

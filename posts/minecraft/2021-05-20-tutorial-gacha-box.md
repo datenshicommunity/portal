@@ -5,7 +5,7 @@ description: Mau dapetin barang-barang keren? yuk simak caranya!
 image: https://imgassets.datenshi.pw/kurosawa/844967343444590623/gacha-crate.png
 author: troke12
 category: minecraft
-tag: minecraft
+tag: minecraft, tutorial
 ---
 ## Items Rewards
 
