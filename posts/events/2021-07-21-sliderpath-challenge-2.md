@@ -5,7 +5,7 @@ description: osu!std event by Alan
 image: https://imgassets.datenshi.pw/kurosawa/867408180586086420/Sliderpath_Challenge_2.png
 category: events
 author: troke12
-tag: events, osu challenges
+tag: events, osu, challenges
 ---
 
 Hello tenshi-tachi!
