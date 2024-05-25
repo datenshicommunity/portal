@@ -5,7 +5,7 @@ description: osu! and minecraft division recruitment
 image: https://imgassets.datenshi.pw/kurosawa/staff_recruitment.jpg
 category: other
 author: troke12
-tag: other
+tag: other, registration, staff
 ---
 # osu! Recruitment
 🇮🇩 | Selamat malam Tenshi-tachi✨

@@ -5,7 +5,7 @@ description: morth pls buff by star rating. except you quit.
 image: https://imgassets.datenshi.pw/kurosawa/897478740517458000/unknown.png
 category: osu
 author: Momoka
-tag: osu
+tag: osu, taiko, pp
 ---
 Hello, we are introducing some extra measurement for Taiko PP in here, while waiting for the long-awaited non morth-esque PP.
 

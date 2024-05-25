@@ -5,7 +5,7 @@ description: We are opening new submissions for foreigner!
 image: https://imgassets.datenshi.pw/kurosawa/860040380463841290/liveplay.png
 category: osu
 author: troke12
-tag: osu
+tag: osu, submissions
 ---
 As you know, we are opening new liveplay submissions for foreigner, before that we are locked to Indonesia only.
 

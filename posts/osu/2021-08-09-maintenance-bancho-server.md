@@ -6,7 +6,7 @@ description: tonight we will do some live testing of Bancho server around 18.00
 image: https://imgassets.datenshi.pw/kurosawa/874251910624972800/229958147_677421896508962_8511576767945961180_n.png
 category: osu
 author: troke12
-tag: osu
+tag: osu, maintenance
 ---
 Things are changed from this update:
 - Multiple login from IRC/mixed login IRC and Bancho support attempt.

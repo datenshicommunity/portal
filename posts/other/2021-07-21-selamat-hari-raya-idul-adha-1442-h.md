@@ -5,7 +5,7 @@ description: Selamat menunaikan ibadah
 image: https://imgassets.datenshi.pw/kurosawa/Datenshi_Idul_Adha.jpg
 category: other
 author: troke12
-tag: other
+tag: other, eid
 ---
 ## SELAMAT HARI RAYA IDUL ADHA 1442 H
 

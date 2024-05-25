@@ -5,7 +5,7 @@ description: Server Minecraft sudah di update ke versi 1.17
 image: https://imgassets.datenshi.pw/kurosawa/860031441579802664/minecraft-update.png
 category: minecraft
 author: troke12
-tag: minecraft
+tag: minecraft, update
 ---
 **Server sudah menggunakan versi 1.17!** 
 
