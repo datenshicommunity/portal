@@ -5,8 +5,6 @@ import { FaGithub } from "react-icons/fa6";
 import { FaFacebook } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaYoutube } from "react-icons/fa6";
-import kofii from "../../assets/icons/kofii.png"
-import trakteer from "../../assets/icons/trakteer.png"
 
 
 const Footer = () => {
@@ -43,8 +41,8 @@ const Footer = () => {
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Support us here!</h4>
-            <Link href="https://trakteer.id/datenshi" className="text-b2 hover:text-fuchsia-500">Trakteer!</Link>
-            <Link href="https://ko-fi.com/datenshicommunity" className="text-b2 hover:text-fuchsia-500">SiKo-fii</Link>
+            <Link href="https://trakteer.id/datenshi" className="text-b2 hover:text-fuchsia-500">Trakteer</Link>
+            <Link href="https://ko-fi.com/datenshicommunity" className="text-b2 hover:text-fuchsia-500">Ko-fi</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
