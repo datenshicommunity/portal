@@ -5,7 +5,7 @@ description: This is our formulas for the pp calculations
 image: https://imgassets.datenshi.pw/kurosawa/850180235093606450/datenshi_pp.png
 category: osu
 author: troke12
-tag: osu
+tag: osu, pp
 ---
 ## Explanation
 

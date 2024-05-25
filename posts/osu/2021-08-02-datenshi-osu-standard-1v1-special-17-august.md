@@ -5,7 +5,7 @@ description: The mini tournament for osu!standard
 image: https://imgassets.datenshi.pw/kurosawa/17_Agustus_Osu.jpg
 category: osu
 author: troke12
-tag: osu
+tag: osu, standard
 ---
 ![logoZ](https://imgassets.datenshi.pw/kurosawa/17_Agustus_Osu.jpg)
 

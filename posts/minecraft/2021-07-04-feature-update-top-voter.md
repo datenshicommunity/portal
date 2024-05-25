@@ -5,7 +5,7 @@ description: Update baru untuk minecraft dan pengumuman top voter bulan juni
 image: https://imgassets.datenshi.pw/kurosawa/861172807219150848/Update_fitur.png
 category: minecraft
 author: mciicrw
-tag: minecraft
+tag: minecraft, update
 ---
 ### **\[Clans, Warp, Legacy Support]** 
 

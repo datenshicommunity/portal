@@ -42,6 +42,11 @@ const Footer = () => {
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Feed</Link>
           </div>
           <div className="flex flex-col gap-2">
+            <h4 className="text-h4 font-bold">Support us here!</h4>
+            <Link href="https://trakteer.id/datenshi" className="text-b2 hover:text-fuchsia-500">Trakteer!</Link>
+            <Link href="https://ko-fi.com/datenshicommunity" className="text-b2 hover:text-fuchsia-500">SiKo-fii</Link>
+          </div>
+          <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Follow us</h4>
             <div className="flex gap-2">
               <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-8 fa6 hover:text-fuchsia-600">
@@ -55,17 +60,6 @@ const Footer = () => {
                 </Link>
               <Link href="https://github.com/datenshicommunity" className="aspect-square  w-8 hover:text-fuchsia-600">
                 <FaGithub size={30} />
-                </Link>
-            </div>
-          </div>
-          <div className="flex flex-col gap-2 lg:col-span-2 xl:col-span-1">
-            <h4 className="text-h4 font-bold">Support us here!</h4>
-            <div className="flex gap-2">
-              <Link href="https://trakteer.id/datenshi" className="aspect-square w-8 hover:text-fuchsia-600">
-              <Image src={trakteer} alt="Trakteer" width={30} height={30} />
-                </Link>
-              <Link href="https://ko-fi.com/datenshicommunity" className="aspect-square w-8 hover:text-fuchsia-600">
-              <Image src={kofii} alt="Kofii" width={30} height={30} />
                 </Link>
             </div>
           </div>

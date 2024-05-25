@@ -5,7 +5,7 @@ description: Halloween event for seasonal background
 image: https://imgassets.datenshi.pw/kurosawa/892966751065751622/halloween2021.png
 category: osu
 author: troke12
-tag: osu
+tag: osu, halloween, submissions
 ---
 <p align="center"><img src="https://imgassets.datenshi.pw/kurosawa/892966751065751622/halloween2021.png"></img></p>
 
