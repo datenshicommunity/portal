@@ -97,6 +97,3 @@ Requirements:
    * Have Canva account.
    * Have minimalist design thinking.
    * Have flexible time to design what we need.
-
-   </div>
-   </div>

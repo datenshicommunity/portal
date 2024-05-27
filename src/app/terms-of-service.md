@@ -49,5 +49,3 @@ By playing on our minecraft server, you are agree to follow the guidelines. plea
 - By purchasing from Datenshi, does not mean that you are immune from the rules.
 - We are not responsible for donations that is not done on platform we support.
 
-</div>
-</div>
