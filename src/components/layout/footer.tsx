@@ -10,7 +10,7 @@ import { FaYoutube } from "react-icons/fa6";
 const Footer = () => {
   return (
     <nav className="bg-neutral-800 flex-justify-center">
-      <div className="lg:px-10 xl:max-w-7xl 2xl:max-w-max 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-32 py-10 pb-2 ">
+      <div className="lg:px-10 xl:max-w-7xl xl:max-w-5xl 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-32 py-10 pb-2 ">
         <div className="grid grid-cols-6 gap-6">
           <Image
             alt="Logo"
@@ -40,12 +40,12 @@ const Footer = () => {
             <Link href="#" className="text-b2 hover:text-fuchsia-500">Feed</Link>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Support us here!</h4>
+            <h4 className="text-h4 font-bold">Support us!</h4>
             <Link href="https://trakteer.id/datenshi" className="text-b2 hover:text-fuchsia-500">Trakteer</Link>
             <Link href="https://ko-fi.com/datenshicommunity" className="text-b2 hover:text-fuchsia-500">Ko-fi</Link>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Follow us</h4>
+            <h4 className="text-h4 font-bold">Follow us!</h4>
             <div className="flex gap-2">
               <Link href="https://www.facebook.com/datenshigamesid" className="aspect-square w-8 fa6 hover:text-fuchsia-600">
               <FaFacebook size={30}/>
