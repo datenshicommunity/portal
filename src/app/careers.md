@@ -1,8 +1,5 @@
 # <div className="text-center my-16">Career</div>
 
-<div className="grid grid-cols-3 gap-8">
-<div className="col-span-2">
-
 ## **Come to build home for all gamers**
 
 > Explore your creativity with us! Datenshi is open and fun community based production, we aim for our crews to reach their fullest potential without ignoring their feedback for improvements.

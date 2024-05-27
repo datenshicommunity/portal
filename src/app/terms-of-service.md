@@ -1,8 +1,5 @@
 # <div className="text-center my-16">Terms of Service</div>
 
-<div className="grid grid-cols-3 gap-8">
-<div className="col-span-2">
-
 By accessing this Website, accessible from datenshi.pw, osu.datenshi.pw and mc.datenshi.pw, you are agreed to be bound by these Website Terms and Conditions of Use and agree that you are responsible for the agreement with any applicable local laws. If you disagree with any of these terms, you are prohibited from accessing this site. The materials contained in this Website are protected by copyright and trade mark law.
 
 ### General
