@@ -9,8 +9,13 @@ import {
 } from "react-icons/md";
 import BlogLists from "@/components/layout/blog/blogLists";
 import { getAllPosts } from "@/lib/mdxUtils";
+import Link from "next/link";
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: { [key: string]: string };
+}) {
   const posts = await getAllPosts();
   return (
     <main className="">
@@ -129,8 +134,10 @@ export default async function Home() {
             limit={3}
             infiniteScroll={false}
           />
-          <Button size="lg" variant="outline">
-            See more posts
+          <Button asChild size="lg" variant="outline">
+            <Link href={`/blog?c=${searchParams?.c || "all"}`}>
+              See more posts
+            </Link>
           </Button>
         </div>
       </section>

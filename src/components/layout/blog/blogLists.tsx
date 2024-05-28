@@ -4,6 +4,7 @@ import { Loading } from "@/components/ui/loading";
 import { type TPostFrontmatter } from "@/lib/mdxUtils";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
 function BlogLists({
@@ -31,6 +32,17 @@ function BlogLists({
   const [loading, setLoading] = React.useState(false);
   const observerTarget = React.useRef(null);
 
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const currentPath = usePathname();
+
+  const categoryParams = searchParams.get("c");
+  React.useEffect(() => {
+    if (categoryParams) {
+      setCategory(categoryParams);
+    }
+  }, [categoryParams]);
+
   const filteredPosts = posts
     .filter(
       (post) => category === "all" || post.frontmatter.category === category,
@@ -42,7 +54,15 @@ function BlogLists({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          if (limitPosts >= posts.length) return;
+
+          if (
+            limitPosts >=
+            posts.filter(
+              (post) =>
+                category === "all" || post.frontmatter.category === category,
+            ).length
+          )
+            return;
           setLoading(true);
           const timer = setTimeout(() => {
             setLimitPosts(limitPosts + 6);
@@ -60,40 +80,45 @@ function BlogLists({
     }
 
     return () => {
-      
       if (observerTarget.current) {
         observer.unobserve(observerTarget.current);
       }
     };
-  }, [observerTarget, limitPosts]);
+  }, [observerTarget, limitPosts, category]);
+
+  const handleCategoryChange = (category: string) => {
+    setLimitPosts(limit);
+    setCategory(category);
+    router.replace(`${currentPath}?c=${category}`, { scroll: false });
+  };
 
   return (
     <>
       {showFilter && (
         <div className="flex justify-center gap-2 mb-10">
           <Button
-            onClick={() => setCategory("all")}
+            onClick={() => handleCategoryChange("all")}
             variant={category === "all" ? "default" : "ghost"}
             size="sm"
           >
             ALL
           </Button>
           <Button
-            onClick={() => setCategory("osu")}
+            onClick={() => handleCategoryChange("osu")}
             variant={category === "osu" ? "default" : "ghost"}
             size="sm"
           >
             OSU!
           </Button>
           <Button
-            onClick={() => setCategory("minecraft")}
+            onClick={() => handleCategoryChange("minecraft")}
             variant={category === "minecraft" ? "default" : "ghost"}
             size="sm"
           >
             MINECRAFT
           </Button>
           <Button
-            onClick={() => setCategory("other")}
+            onClick={() => handleCategoryChange("other")}
             variant={category === "other" ? "default" : "ghost"}
             size="sm"
           >
