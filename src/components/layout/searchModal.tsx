@@ -15,7 +15,6 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
 }) => {
   const searchRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
-  const currentPath = usePathname();
   const [error, setError] = React.useState(false);
   useEffect(() => {
     if (isOpen) {
@@ -28,8 +27,6 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
   const handleSubmit = (e: any) => {
     e.preventDefault();
     const searchValue = searchRef.current?.value;
-    const checkSearchParam = currentPath?.includes("search") ? "" : "/search";
-
     const pattern = /^[a-zA-Z0-9#]+$/;
 
     if (!pattern.test(searchValue!)) {
@@ -38,7 +35,7 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
 
     const escapedString = searchValue!.replace(/#/g, "%23");
     handleClose();
-    return router.push(`${currentPath}${checkSearchParam}?q=${escapedString}`);
+    return router.push(`/blog/search?q=${escapedString}`);
   };
   return (
     <form onSubmit={handleSubmit}>
