@@ -14,7 +14,7 @@ async function Page() {
           Discover our blog collections here!
         </p>
       </div>
-      <BlogLists posts={posts} />
+      <BlogLists posts={posts!} />
     </div>
   );
 }

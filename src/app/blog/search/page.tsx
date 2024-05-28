@@ -15,7 +15,7 @@ async function Page({
     return <NotFound searchValue={searchValue}></NotFound>;
   }
 
-  const filteredPosts = posts.filter((post) => {
+  const filteredPosts = posts!.filter((post) => {
     if (searchValue.startsWith("#")) {
       return post.frontmatter.tag.includes(searchValue.slice(1));
     }
