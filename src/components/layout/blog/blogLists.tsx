@@ -7,7 +7,7 @@ import React from "react";
 
 function BlogLists({
   posts,
-  showFilter,
+  showFilter = true,
   firstColumn = 2,
 }: {
   showFilter?: boolean;
@@ -25,7 +25,6 @@ function BlogLists({
     .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1));
   return (
     <>
-      {" "}
       {showFilter && (
         <div className="flex justify-center gap-2 mb-10">
           <>
