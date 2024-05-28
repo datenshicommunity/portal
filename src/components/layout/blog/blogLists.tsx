@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import type { TPostFrontmatter } from "@/lib/mdxUtils";
+import { Loading } from "@/components/ui/loading";
+import { type TPostFrontmatter } from "@/lib/mdxUtils";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -9,9 +10,15 @@ function BlogLists({
   posts,
   showFilter = true,
   firstColumn = 2,
+  selectCategory = "all",
+  limit = 8,
+  infiniteScroll = true,
 }: {
   showFilter?: boolean;
   firstColumn?: number;
+  selectCategory?: string;
+  limit?: number;
+  infiniteScroll?: boolean;
   posts: {
     name: string;
     path: string;
@@ -19,52 +26,85 @@ function BlogLists({
     frontmatter: TPostFrontmatter;
   }[];
 }) {
-  const [category, setCategory] = React.useState("all");
+  const [category, setCategory] = React.useState(selectCategory);
+  const [limitPosts, setLimitPosts] = React.useState(limit);
+  const [loading, setLoading] = React.useState(false);
+  const observerTarget = React.useRef(null);
+
   const filteredPosts = posts
     .filter(
       (post) => category === "all" || post.frontmatter.category === category,
     )
-    .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1));
+    .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1))
+    .splice(0, limitPosts);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          if (limitPosts >= posts.length) return;
+          setLoading(true);
+          const timer = setTimeout(() => {
+            setLimitPosts(limitPosts + 6);
+            setLoading(false);
+          }, 1000);
+
+          return () => clearTimeout(timer);
+        }
+      },
+      { threshold: 1 },
+    );
+
+    if (observerTarget.current) {
+      observer.observe(observerTarget.current);
+    }
+
+    return () => {
+      
+      if (observerTarget.current) {
+        observer.unobserve(observerTarget.current);
+      }
+    };
+  }, [observerTarget, limitPosts]);
+
   return (
     <>
       {showFilter && (
         <div className="flex justify-center gap-2 mb-10">
-          <>
-            <Button
-              onClick={() => setCategory("all")}
-              variant={category === "all" ? "default" : "ghost"}
-              size="sm"
-            >
-              ALL
-            </Button>
-            <Button
-              onClick={() => setCategory("osu")}
-              variant={category === "osu" ? "default" : "ghost"}
-              size="sm"
-            >
-              OSU!
-            </Button>
-            <Button
-              onClick={() => setCategory("minecraft")}
-              variant={category === "minecraft" ? "default" : "ghost"}
-              size="sm"
-            >
-              MINECRAFT
-            </Button>
-            <Button
-              onClick={() => setCategory("other")}
-              variant={category === "other" ? "default" : "ghost"}
-              size="sm"
-            >
-              OTHER
-            </Button>
-          </>
+          <Button
+            onClick={() => setCategory("all")}
+            variant={category === "all" ? "default" : "ghost"}
+            size="sm"
+          >
+            ALL
+          </Button>
+          <Button
+            onClick={() => setCategory("osu")}
+            variant={category === "osu" ? "default" : "ghost"}
+            size="sm"
+          >
+            OSU!
+          </Button>
+          <Button
+            onClick={() => setCategory("minecraft")}
+            variant={category === "minecraft" ? "default" : "ghost"}
+            size="sm"
+          >
+            MINECRAFT
+          </Button>
+          <Button
+            onClick={() => setCategory("other")}
+            variant={category === "other" ? "default" : "ghost"}
+            size="sm"
+          >
+            OTHER
+          </Button>
         </div>
       )}
       <div className="grid grid-cols-12 gap-4">
         {filteredPosts.map((post, index) => (
           <div
-            key={post.name}
+            key={index}
             className={
               index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
             }
@@ -74,6 +114,7 @@ function BlogLists({
                 <div className="rounded-xl overflow-hidden">
                   <Image
                     className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform duration-300 ease-out"
+                    key={index}
                     alt={post.name}
                     src={post.frontmatter.image}
                     width={index > 1 ? 400 : 600}
@@ -101,6 +142,13 @@ function BlogLists({
           </div>
         ))}
       </div>
+      {loading && (
+        <div className="w-full grid place-items-center -mb-4">
+          <Loading />
+        </div>
+      )}
+
+      {infiniteScroll && <span ref={observerTarget} />}
     </>
   );
 }
