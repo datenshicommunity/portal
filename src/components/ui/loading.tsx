@@ -8,8 +8,6 @@ const loadingVariants = cva("inline-block animate-bouncyy origin-bottom", {
   variants: {
     variant: {
       default: "",
-      ghost:
-        "text-neutral-light hover:text-primary-200 disabled:text-neutral-mid",
     },
   },
   defaultVariants: {
