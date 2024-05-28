@@ -43,6 +43,10 @@ function BlogLists({
     }
   }, [categoryParams]);
 
+  React.useEffect(() => {
+    setLimitPosts(limit)
+  }, [posts]);
+
   const filteredPosts = posts
     .filter(
       (post) => category === "all" || post.frontmatter.category === category,
