@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { Button } from "../ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
+import { MdSearch } from "react-icons/md";
 
 interface SpotlightSearchProps {
   isOpen: boolean;
@@ -12,6 +14,8 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
   handleClose,
 }) => {
   const searchRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  const [error, setError] = React.useState(false);
   useEffect(() => {
     if (isOpen) {
       if (searchRef.current !== null) {
@@ -19,37 +23,61 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
       }
     }
   }, [isOpen]);
+
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
+    const searchValue = searchRef.current?.value;
+    const pattern = /^[a-zA-Z0-9#]+$/;
+
+    if (!pattern.test(searchValue!)) {
+      return setError(true);
+    }
+
+    const escapedString = searchValue!.replace(/#/g, "%23");
+    handleClose();
+    return router.push(`/blog/search?q=${escapedString}`);
+  };
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="top-0 left-0 fixed bg-white/10 backdrop-blur-sm w-screen h-screen z-10 flex justify-center"
-          onClick={handleClose}
-        >
+    <form onSubmit={handleSubmit}>
+      <AnimatePresence>
+        {isOpen && (
           <motion.div
-            className="mt-[20vh] rounded-lg py-6 px-9 flex gap-6 items-center bg-[#18191A] h-24 drop-shadow-lg"
-            onClick={(e) => e.stopPropagation()}
-            initial={{ translateY: 20, opacity: 0 }}
-            animate={{ translateY: 0, opacity: 1 }}
-            exit={{ translateY: 20, opacity: 0 }}
-            transition={{ duration: 0.1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="top-0 left-0 fixed bg-white/10 backdrop-blur-sm w-screen h-screen z-10 flex justify-center"
+            onClick={handleClose}
           >
-            <div className="h-11 w-11 bg-white"></div>
-            <input
-              ref={searchRef}
-              className="h-full lg:w-[30vw] border-b border-white/80 focus:border-white bg-transparent focus:outline-none text-lg font-bold placeholder:font-bold"
-              placeholder="Type to search"
-              type="text"
-            />
-            <Button>Search</Button>
+            <motion.div
+              className="mt-[20vh] relative rounded-lg py-6 px-9 bg-[#18191A] h-fit drop-shadow-lg"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ translateY: 20, opacity: 0 }}
+              animate={{ translateY: 0, opacity: 1 }}
+              exit={{ translateY: 20, opacity: 0 }}
+              transition={{ duration: 0.1 }}
+            >
+              <div className="h-full flex gap-6 items-center">
+                <MdSearch size={32} />
+                <input
+                  ref={searchRef}
+                  className="h-10 lg:w-[30vw] border-b border-white/80 focus:border-white bg-transparent focus:outline-none text-b2 font-bold placeholder:font-bold"
+                  placeholder="Type to search"
+                  type="text"
+                  onChange={() => setError(false)}
+                />
+                <Button type="submit">Search</Button>
+              </div>
+              <p
+                className={`ml-14 mt-2 text-b3 text-red-500 overflow-hidden transition-all duration-300 ${!error ? "max-h-0" : "max-h-5"}`}
+              >
+                Only Alphanumeric characters and &apos;#&apos; are allowed
+              </p>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        )}
+      </AnimatePresence>
+    </form>
   );
 };
 

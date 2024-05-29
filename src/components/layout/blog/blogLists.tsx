@@ -7,7 +7,11 @@ import React from "react";
 
 function BlogLists({
   posts,
+  showFilter = true,
+  firstColumn = 2,
 }: {
+  showFilter?: boolean;
+  firstColumn?: number;
   posts: {
     name: string;
     category: string;
@@ -21,41 +25,47 @@ function BlogLists({
     .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1));
   return (
     <>
-      <div className="flex justify-center gap-2 mb-10">
-        <Button
-          onClick={() => setCategory("all")}
-          variant={category === "all" ? "default" : "ghost"}
-          size="sm"
-        >
-          ALL
-        </Button>
-        <Button
-          onClick={() => setCategory("osu")}
-          variant={category === "osu" ? "default" : "ghost"}
-          size="sm"
-        >
-          OSU!
-        </Button>
-        <Button
-          onClick={() => setCategory("minecraft")}
-          variant={category === "minecraft" ? "default" : "ghost"}
-          size="sm"
-        >
-          MINECRAFT
-        </Button>
-        <Button
-          onClick={() => setCategory("other")}
-          variant={category === "other" ? "default" : "ghost"}
-          size="sm"
-        >
-          OTHER
-        </Button>
-      </div>
+      {showFilter && (
+        <div className="flex justify-center gap-2 mb-10">
+          <>
+            <Button
+              onClick={() => setCategory("all")}
+              variant={category === "all" ? "default" : "ghost"}
+              size="sm"
+            >
+              ALL
+            </Button>
+            <Button
+              onClick={() => setCategory("osu")}
+              variant={category === "osu" ? "default" : "ghost"}
+              size="sm"
+            >
+              OSU!
+            </Button>
+            <Button
+              onClick={() => setCategory("minecraft")}
+              variant={category === "minecraft" ? "default" : "ghost"}
+              size="sm"
+            >
+              MINECRAFT
+            </Button>
+            <Button
+              onClick={() => setCategory("other")}
+              variant={category === "other" ? "default" : "ghost"}
+              size="sm"
+            >
+              OTHER
+            </Button>
+          </>
+        </div>
+      )}
       <div className="grid grid-cols-12 gap-4">
         {filteredPosts.map((post, index) => (
           <div
             key={post.name}
-            className={index > 1 ? "col-span-4" : "col-span-6"}
+            className={
+              index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
+            }
           >
             <Link href={`/blog/${post.name}`}>
               <div className="flex flex-col gap-2 mb-10 group">
