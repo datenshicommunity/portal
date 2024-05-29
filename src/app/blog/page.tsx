@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { getAllPosts } from "@/lib/mdxUtils";
 import BlogLists from "@/components/layout/blog/blogLists";
 import HeaderImage from "@/components/ui/headerImage";
@@ -14,7 +14,9 @@ async function Page() {
           Discover our blog collections here!
         </p>
       </div>
-      <BlogLists posts={posts!} />
+      <Suspense>
+        <BlogLists posts={posts!} />
+      </Suspense>
     </div>
   );
 }

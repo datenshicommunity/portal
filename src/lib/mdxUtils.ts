@@ -54,9 +54,11 @@ export async function getAllPosts() {
   return posts;
 }
 
-
 export async function getPost(path: string) {
-  const post = await fs.readFile(`posts/${path}.md`, "utf8");
+  const post = await fs.readFile(
+    `posts/${path.replace("%5C", "\\")}.md`,
+    "utf8",
+  );
   const markdown = await compileMarkdown(post);
   return {
     name: path.split(".")[0],

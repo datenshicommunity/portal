@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { getAllPosts } from "@/lib/mdxUtils";
 import BlogLists from "@/components/layout/blog/blogLists";
 import NotFound from "@/components/layout/blog/notFound";
@@ -37,7 +37,9 @@ async function Page({
           <span className="text-primary-200">{searchValue}</span>
         </h1>
       </div>
-      <BlogLists showFilter={false} firstColumn={3} posts={filteredPosts} />
+      <Suspense>
+        <BlogLists showFilter={false} firstColumn={3} posts={filteredPosts} />
+      </Suspense>
     </div>
   );
 }
