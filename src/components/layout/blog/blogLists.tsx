@@ -36,6 +36,11 @@ function BlogLists({
   const searchParams = useSearchParams();
   const currentPath = usePathname();
 
+  const [hasMounted, setHasMounted] = React.useState(false);
+  React.useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
   const categoryParams = searchParams.get("c");
   React.useEffect(() => {
     if (categoryParams) {
@@ -130,47 +135,50 @@ function BlogLists({
         </div>
       )}
       <div className="grid grid-cols-12 gap-4">
-        {filteredPosts.map((post, index) => (
-          <div
-            key={index}
-            className={
-              index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
-            }
-          >
-            <Link
-              href={`/blog/${post.path.replace(/\\/, "%2F").replace(".md", "")}`}
+        {hasMounted &&
+          filteredPosts.map((post, index) => (
+            <div
+              key={index}
+              className={
+                index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
+              }
             >
-              <div className="flex flex-col gap-2 mb-10 group">
-                <div className="rounded-xl overflow-hidden">
-                  <Image
-                    className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform duration-300 ease-out"
-                    key={index}
-                    alt={post.name}
-                    src={post.frontmatter.image}
-                    width={index > 1 ? 400 : 600}
-                    height={index > 1 ? 250 : 375}
-                  />
+              <Link
+                href={`/blog/${post.path.replace("/", "%2F").replace(".md", "")}`}
+              >
+                <div className="flex flex-col gap-2 mb-10 group">
+                  <div className="rounded-xl overflow-hidden">
+                    <Image
+                      className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform duration-300 ease-out"
+                      key={index}
+                      alt={post.name}
+                      src={post.frontmatter.image}
+                      width={index > 1 ? 400 : 600}
+                      height={index > 1 ? 250 : 375}
+                    />
+                  </div>
+                  <div>
+                    <p className="text-b2">
+                      {post.frontmatter.date.toLocaleDateString(
+                        Intl.NumberFormat().resolvedOptions().locale,
+                        {
+                          year: "numeric",
+                          month: "long",
+                          day: "numeric",
+                        },
+                      )}
+                      <span className="ml-2 text-primary-200">
+                        {post.frontmatter.category.toLocaleUpperCase()}
+                      </span>
+                    </p>
+                    <p className="text-h4 font-bold">
+                      {post.frontmatter.title}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-b2">
-                    {post.frontmatter.date.toLocaleDateString(
-                      Intl.NumberFormat().resolvedOptions().locale,
-                      {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      },
-                    )}
-                    <span className="ml-2 text-primary-200">
-                      {post.frontmatter.category.toLocaleUpperCase()}
-                    </span>
-                  </p>
-                  <p className="text-h4 font-bold">{post.frontmatter.title}</p>
-                </div>
-              </div>
-            </Link>
-          </div>
-        ))}
+              </Link>
+            </div>
+          ))}
       </div>
       {loading && (
         <div className="w-full grid place-items-center -mb-4">

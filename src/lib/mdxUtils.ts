@@ -21,7 +21,11 @@ export type TPageFrontmatter = {
 async function readPostsDirectory() {
   const files = await fs.readdir(`posts/`, { recursive: true });
   const mdFiles = files.filter((file) => path.extname(file) === ".md");
-  return mdFiles;
+  let mds = [];
+  for (const file of mdFiles) {
+    mds.push(file.replace(/[\\]/, "/"));
+  }
+  return mds;
 }
 
 async function compileMarkdown(source: string) {
@@ -45,7 +49,7 @@ export async function getAllPosts() {
     const post = await fs.readFile(`posts/${file}`, "utf8");
     const markdown = await compileMarkdown(post);
     posts.push({
-      name: file.split(/[\/\\]/)[1].split(".")[0],
+      name: file.split("/")[1].split(".")[0],
       content: markdown.content,
       path: file,
       frontmatter: markdown.frontmatter as unknown as TPostFrontmatter,
@@ -56,7 +60,7 @@ export async function getAllPosts() {
 
 export async function getPost(path: string) {
   const post = await fs.readFile(
-    `posts/${path.replace("%5C", "\\").replace("%2F", "/")}.md`,
+    `posts/${path.replace("%2F", "/")}.md`,
     "utf8",
   );
   const markdown = await compileMarkdown(post);
