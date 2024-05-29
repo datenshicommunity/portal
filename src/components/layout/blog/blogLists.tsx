@@ -14,14 +14,16 @@ function BlogLists({
   firstColumn?: number;
   posts: {
     name: string;
-    category: string;
+    path: string;
     content: React.ReactElement<any, string | React.JSXElementConstructor<any>>;
     frontmatter: TPostFrontmatter;
   }[];
 }) {
   const [category, setCategory] = React.useState("all");
   const filteredPosts = posts
-    .filter((post) => category === "all" || post.category === category)
+    .filter(
+      (post) => category === "all" || post.frontmatter.category === category,
+    )
     .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1));
   return (
     <>
@@ -67,7 +69,7 @@ function BlogLists({
               index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
             }
           >
-            <Link href={`/blog/${post.name}`}>
+            <Link href={`/blog/${post.frontmatter.category}-${post.name}`}>
               <div className="flex flex-col gap-2 mb-10 group">
                 <div className="rounded-xl overflow-hidden">
                   <Image

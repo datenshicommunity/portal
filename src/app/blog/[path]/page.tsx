@@ -7,13 +7,13 @@ import HeaderImage from "@/components/ui/headerImage";
 
 export async function generateStaticParams() {
   const posts = await getAllPosts();
-  return posts.map((post) => ({
-    slug: post.name,
+  return posts!.map((post) => ({
+    path: post.frontmatter.category + "-" + post.path,
   }));
 }
 
-async function Page({ params }: { params: { slug: string } }) {
-  const post = await getPost(params.slug);
+async function Page({ params }: { params: { path: string } }) {
+  const post = await getPost(params.path.replace("-", "/"));
   if (!post) {
     return notFound();
   }
@@ -39,7 +39,7 @@ async function Page({ params }: { params: { slug: string } }) {
         <article className="max-w-full prose prose-zinc prose-invert [&_:is(iframe,img,video)]:rounded-xl [&_:is(iframe,img,video)]:w-full [&_:is(iframe)]:aspect-video [&_:is(iframe,img,video)]:h-full [&_:is(iframe,img,video)]:mb-6">
           {post.content}
         </article>
-        <SocialSection title={post.name} slug={params.slug} />
+        <SocialSection title={post.name} slug={post.name} />
       </Suspense>
     </div>
   );
