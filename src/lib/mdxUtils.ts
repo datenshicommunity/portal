@@ -42,10 +42,10 @@ export async function getAllPosts() {
 
   let posts = [];
   for (const file of files) {
-    const post = await fs.readFile(`posts/${file.trim()}`, "utf8");
+    const post = await fs.readFile(`posts/${file}`, "utf8");
     const markdown = await compileMarkdown(post);
     posts.push({
-      name: file!.trim().split(/\\/)[1]!.split(".")[0],
+      name: file.split(/[\/\\]/)[1].split(".")[0],
       content: markdown.content,
       path: file,
       frontmatter: markdown.frontmatter as unknown as TPostFrontmatter,
@@ -56,7 +56,7 @@ export async function getAllPosts() {
 
 export async function getPost(path: string) {
   const post = await fs.readFile(
-    `posts/${path.replace("%5C", "\\")}.md`,
+    `posts/${path.replace("%5C", "\\").replace("%2F", "/")}.md`,
     "utf8",
   );
   const markdown = await compileMarkdown(post);
@@ -79,10 +79,10 @@ export async function getAllPages() {
 
   let pages = [];
   for (const file of files) {
-    const post = await fs.readFile(`src/app/${file.trim()}`, "utf8");
+    const post = await fs.readFile(`src/app/${file}`, "utf8");
     const markdown = await compileMarkdown(post);
     pages.push({
-      name: file!.trim().split(".")[0],
+      name: file.split(".")[0],
       content: markdown.content,
       path: file,
       frontmatter: markdown.frontmatter as unknown as TPageFrontmatter,
