@@ -8,12 +8,12 @@ import HeaderImage from "@/components/ui/headerImage";
 export async function generateStaticParams() {
   const posts = await getAllPosts();
   return posts!.map((post) => ({
-    path: post.frontmatter.category + "-" + post.path,
+    path: post.path.replace("%2F", "/").replace(".md", ""),
   }));
 }
 
 async function Page({ params }: { params: { path: string } }) {
-  const post = await getPost(params.path.replace("-", "/"));
+  const post = await getPost(params.path.replace("%2F", "/"));
   if (!post) {
     return notFound();
   }

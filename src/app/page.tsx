@@ -10,6 +10,7 @@ import {
 import BlogLists from "@/components/layout/blog/blogLists";
 import { getAllPosts } from "@/lib/mdxUtils";
 import Link from "next/link";
+import { Suspense } from "react";
 
 export default async function Home({
   searchParams,
@@ -128,12 +129,14 @@ export default async function Home({
             <h1 className="text-h1 font-bold">Check out our news update!</h1>
             <p className="text-b1">Don’t miss the beat and our news!</p>
           </div>
-          <BlogLists
-            posts={posts!}
-            firstColumn={3}
-            limit={3}
-            infiniteScroll={false}
-          />
+          <Suspense>
+            <BlogLists
+              posts={posts!}
+              firstColumn={3}
+              limit={3}
+              infiniteScroll={false}
+            />
+          </Suspense>
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog?c=${searchParams?.c || "all"}`}>
               See more posts

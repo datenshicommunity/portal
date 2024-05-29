@@ -5,7 +5,7 @@ import { type TPostFrontmatter } from "@/lib/mdxUtils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React from "react";
+import React, { Suspense } from "react";
 
 function BlogLists({
   posts,
@@ -44,7 +44,7 @@ function BlogLists({
   }, [categoryParams]);
 
   React.useEffect(() => {
-    setLimitPosts(limit)
+    setLimitPosts(limit);
   }, [posts]);
 
   const filteredPosts = posts
@@ -58,7 +58,6 @@ function BlogLists({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-
           if (
             limitPosts >=
             posts.filter(
@@ -138,7 +137,9 @@ function BlogLists({
               index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
             }
           >
-            <Link href={`/blog/${post.frontmatter.category}-${post.name}`}>
+            <Link
+              href={`/blog/${post.path.replace(/\\/, "%2F").replace(".md", "")}`}
+            >
               <div className="flex flex-col gap-2 mb-10 group">
                 <div className="rounded-xl overflow-hidden">
                   <Image
