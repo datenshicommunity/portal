@@ -92,6 +92,15 @@ const config: Config = {
           },
         },
       },
+      animation: {
+        bouncyy: "bouncyy 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite",
+      },
+      keyframes: {
+        bouncyy: {
+          "0%, 100%": { transform: "scaleY(1) scaleX(1)" },
+          "50%": { transform: "scaleY(0.85) scale(0.9)" },
+        },
+      },
     },
   },
   plugins: [require("@tailwindcss/typography")],

@@ -54,32 +54,6 @@ export async function getAllPosts() {
   return posts;
 }
 
-function limitArr(arr: Array<any>, count: number) {
-  if (count > arr.length) {
-    arr.length = 0;
-  } else {
-    arr.splice(-count, count);
-  }
-  return arr;
-}
-
-export async function getPosts(limit: number) {
-  const files = await readPostsDirectory();
-  const limitedFiles = limitArr(files, limit);
-
-  let posts = [];
-  for (const file of limitedFiles) {
-    const post = await fs.readFile(`posts/${file.trim()}`, "utf8");
-    const markdown = await compileMarkdown(post);
-    posts.push({
-      name: file.trim().split(/\\/)[1].split(".")[0],
-      content: markdown.content,
-      path: file,
-      frontmatter: markdown.frontmatter as unknown as TPostFrontmatter,
-    });
-  }
-  return posts;
-}
 
 export async function getPost(path: string) {
   const post = await fs.readFile(`posts/${path}.md`, "utf8");

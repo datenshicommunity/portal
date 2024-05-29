@@ -7,8 +7,16 @@ import {
   MdOutlineGroup,
   MdOutlineSportsEsports,
 } from "react-icons/md";
+import BlogLists from "@/components/layout/blog/blogLists";
+import { getAllPosts } from "@/lib/mdxUtils";
+import Link from "next/link";
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: { [key: string]: string };
+}) {
+  const posts = await getAllPosts();
   return (
     <main className="">
       <section className="h-[40rem] relative">
@@ -120,34 +128,16 @@ export default async function Home() {
             <h1 className="text-h1 font-bold">Check out our news update!</h1>
             <p className="text-b1">Don’t miss the beat and our news!</p>
           </div>
-          <div className="flex gap-2">
-            <Button>OSU!</Button>
-            <Button>Events</Button>
-            <Button>Blogs</Button>
-          </div>
-          <div className="grid grid-cols-3 gap-4 w-full">
-            <Card
-              date={new Date()}
-              title="Datenshi 2nd Anniversary Map Voting"
-              description="2nd Anniversary Event"
-              tags={["anniversary", "osu", "standard", "knockout", "polls"]}
-              type="event"
-            />
-            <Card
-              date={new Date()}
-              title="Datenshi 2nd Anniversary Map Voting"
-              description="2nd Anniversary Event"
-              tags={["anniversary", "osu", "standard", "knockout", "polls"]}
-            />
-            <Card
-              date={new Date()}
-              title="Datenshi 2nd Anniversary Map Voting"
-              description="2nd Anniversary Event"
-              tags={["anniversary", "osu", "standard", "knockout", "polls"]}
-            />
-          </div>
-          <Button size="lg" variant="outline">
-            See more posts
+          <BlogLists
+            posts={posts!}
+            firstColumn={3}
+            limit={3}
+            infiniteScroll={false}
+          />
+          <Button asChild size="lg" variant="outline">
+            <Link href={`/blog?c=${searchParams?.c || "all"}`}>
+              See more posts
+            </Link>
           </Button>
         </div>
       </section>
