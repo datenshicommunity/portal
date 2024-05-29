@@ -45,7 +45,7 @@ export async function getAllPosts() {
     const post = await fs.readFile(`posts/${file.trim()}`, "utf8");
     const markdown = await compileMarkdown(post);
     posts.push({
-      name: file.trim().split(/\\/)[1].split(".")[0],
+      name: file!.trim().split(/\\/)[1]!.split(".")[0],
       content: markdown.content,
       path: file,
       frontmatter: markdown.frontmatter as unknown as TPostFrontmatter,
@@ -82,7 +82,7 @@ export async function getAllPages() {
     const post = await fs.readFile(`src/app/${file.trim()}`, "utf8");
     const markdown = await compileMarkdown(post);
     pages.push({
-      name: file.trim().split(".")[0],
+      name: file!.trim().split(".")[0],
       content: markdown.content,
       path: file,
       frontmatter: markdown.frontmatter as unknown as TPageFrontmatter,
