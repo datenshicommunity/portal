@@ -12,11 +12,7 @@ import { getAllPosts } from "@/lib/mdxUtils";
 import Link from "next/link";
 import { Suspense } from "react";
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: { [key: string]: string };
-}) {
+export default async function Home() {
   const posts = await getAllPosts();
   return (
     <main className="">
@@ -138,9 +134,7 @@ export default async function Home({
             />
           </Suspense>
           <Button asChild size="lg" variant="outline">
-            <Link href={`/blog?c=${searchParams?.c || "all"}`}>
-              See more posts
-            </Link>
+            <Link href={`/blog`}>See more posts</Link>
           </Button>
         </div>
       </section>
