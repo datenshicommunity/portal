@@ -42,9 +42,9 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, hastag}) => {
       <div className="">
         <h2 className="text-h2 font-bold mb-6 mt-10">Comments</h2>
         <DiscussionEmbed
-          shortname="floemizu"
+          shortname="datenshicommunity"
           config={{
-            url: "https://floemizu.vercel.app/blog/" + slug,
+            url: "https://datenshidev.netlify.app/blog/" + slug,
             identifier: slug,
             title: title,
           }}
