@@ -1,4 +1,4 @@
-# <div className="text-center my-16">Career</div>
+# <div className="text-center my-16">Careers</div>
 
 ## **Come to build home for all gamers**
 
@@ -11,7 +11,7 @@ Please send your CV or portfolio to our email [volunteer@datenshi.pw](mailto:vol
 List of current open positions :
 
 1. **Community Manager**
-Requirements:
+<br/>Requirements:
 
    * You are a persuasive speaker and love communicating and connecting with others.
    * Have a strong interest or experience in the games like osu! and minecraft.
@@ -22,7 +22,7 @@ Requirements:
    * Required language(s) : English and Bahasa Indonesia.
 
 2. **Backend Developers** 
-Requirements:
+<br/>Requirements:
 
    * Strong in problem solving skill.
    * Experience in Git, Github, Gitlab or any software version controls.
@@ -31,7 +31,7 @@ Requirements:
    * Able to work with minimal supervision.
 
 3. **Frontend Developers** 
-Requirements:
+<br/>Requirements:
 
    * Have a strong interest in UI/UX.
    * Experience in Git, Github, Gitlab or any software version controls.
@@ -39,7 +39,7 @@ Requirements:
    * Be able to work collaboratively with Backend Developers to make our products.
 
 4. **Full-stack Developers** 
-Requirements:
+<br/>Requirements:
 
    * Manage all backend and frontend tasks.
    * Experience in Linux, SSH
@@ -48,14 +48,14 @@ Requirements:
    * Experience in PHP Native or Laravel
 
 5. **Minecraft Developers** 
-Requirements:
+<br/>Requirements:
 
    * Experience using Pterodactyl Panel
    * Experience in Java it's a plus
    * Experience in many plugins
 
 6. **Administrator (osu!)** 
-Requirements:
+<br/>Requirements:
 
    * Have a strong experienced in osu! for any aspect.
    * Experience in osu! private server.
@@ -64,7 +64,7 @@ Requirements:
    * Required Language(s) : English and Bahasa Indonesia
 
 7. **Administrator (Minecraft)** 
-Requirements:
+<br/>Requirements:
 
    * Have a strong experienced in Minecraft for any aspect.
    * Knowing the guidelines for the server.
@@ -76,7 +76,7 @@ Requirements:
    * Required Language(s): English and Bahasa Indonesia.
 
 8. **Beatmap Nominators** 
-Requirements:
+<br/>Requirements:
 
    * Knowing about our current beatmaps ranking procedure.
    * Have at least 5 beatmaps in Bancho.
@@ -85,14 +85,14 @@ Requirements:
    * 1 Month of your osu!Datenshi Account.
    
 9. **Whitelist Staff (osu!)** 
-Requirements:
+<br/>Requirements:
 
    * Working in time that has been scheduled (#osu-support) in Discord.
    * Handle tickets for unlocking limit players.
    * Required Language(s): English
-   
+
 10. **Designer** 
-Requirements:
+<br/>Requirements:
 
    * Have Canva account.
    * Have minimalist design thinking.
