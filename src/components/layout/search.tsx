@@ -23,7 +23,7 @@ const Search = ({ posts }: {
     }
 
     const filteredPosts = posts!.filter((post) => {
-        if (searchValue.startsWith("#")) {
+        if (searchValue.startsWith("%23")) {
             return post.frontmatter.tag.includes(searchValue.slice(1));
         }
 

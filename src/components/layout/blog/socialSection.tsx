@@ -4,26 +4,27 @@ import { DiscussionEmbed } from "disqus-react";
 import { FaFacebook } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
 import { FacebookShareButton,  TwitterShareButton } from "react-share";
+import Link from "next/link";
 
 interface DisqusProps {
   title: string;
   slug: string;
-  hastag?: string;
-
+  tags: string;
 }
 
-const SocialSection: React.FC<DisqusProps> = ({ title, slug, hastag}) => {
+const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
   return (
     <>
       <h2 className="text-h2 mt-6 font-bold">Tags</h2>
       <div className="mt-2 flex flex-wrap gap-3">
-        {["osu!direct", "search-system", "datenshi"].map((el) => (
-          <div
+        {tags.split(',').map((el) => (
+          <Link
             className="text-white/80 hover:text-white px-4 py-1 text-b3 font-bold rounded-full border-2 border-white hover:bg-primary-500 cursor-pointer transition-colors"
             key={el}
+            href={'/blog/search?q=%23'+ el.trim()}
           >
-            {el}
-          </div>
+            #{el.trim()}
+          </Link>
         ))}
       </div>
       <div className="mt-6 flex gap-6 items-center">

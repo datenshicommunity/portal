@@ -39,7 +39,7 @@ async function Page({ params }: { params: { path: string } }) {
         <article className="max-w-full prose prose-zinc prose-invert [&_:is(iframe,img,video)]:rounded-xl [&_:is(iframe,img,video)]:w-full [&_:is(iframe)]:aspect-video [&_:is(iframe,img,video)]:h-full [&_:is(iframe,img,video)]:mb-6">
           {post.content}
         </article>
-        <SocialSection title={post.name} slug={post.name} />
+        <SocialSection title={post.name} slug={post.name} tags={post.frontmatter.tag} />
       </Suspense>
     </div>
   );
