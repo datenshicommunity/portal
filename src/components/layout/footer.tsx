@@ -20,24 +20,24 @@ const Footer = () => {
           />
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Company</h4>
-            <Link href="about" className="text-b2 hover:text-fuchsia-500">About</Link>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">Contact</Link>
-            <Link href="careers" className="text-b2 hover:text-fuchsia-500">Careers</Link>
-            <Link href="terms-of-service" className="text-b2 hover:text-fuchsia-500">Terms of Service</Link>
+            <Link href="/about" className="text-b2 hover:text-fuchsia-500">About</Link>
+            <Link href="/contact" className="text-b2 hover:text-fuchsia-500">Contact</Link>
+            <Link href="/careers" className="text-b2 hover:text-fuchsia-500">Careers</Link>
+            <Link href="/terms-of-service" className="text-b2 hover:text-fuchsia-500">Terms of Service</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">osu!</Link>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">Minecraft</Link>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">Documentation</Link>
-            <Link href="https://discord.gg/nZUgqn9Dvk" className="text-b2 hover:text-fuchsia-500">Discord</Link>
+            <Link href="https://osu.datenshi.pw" className="text-b2 hover:text-fuchsia-500">osu!</Link>
+            <Link href="https://mc.datenshi.pw" className="text-b2 hover:text-fuchsia-500">Minecraft</Link>
+            <Link href="https://docs.datenshi.pw" className="text-b2 hover:text-fuchsia-500">Documentation</Link>
+            <Link href="/discord" className="text-b2 hover:text-fuchsia-500">Discord</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Blog</h4>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">osu!</Link>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">Minecraft</Link>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">Events</Link>
-            <Link href="#" className="text-b2 hover:text-fuchsia-500">Feed</Link>
+            <Link href="/blog?c=osu" className="text-b2 hover:text-fuchsia-500">osu!</Link>
+            <Link href="/blog?c=minecraft" className="text-b2 hover:text-fuchsia-500">Minecraft</Link>
+            <Link href="/blog?c=other" className="text-b2 hover:text-fuchsia-500">Events</Link>
+            <Link href="/feed.xml" className="text-b2 hover:text-fuchsia-500">Feed</Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Support us!</h4>
