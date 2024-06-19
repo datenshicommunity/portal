@@ -8,7 +8,7 @@ import { FacebookShareButton,  TwitterShareButton } from "react-share";
 interface DisqusProps {
   title: string;
   slug: string;
-  hastag: string | undefined;
+  hastag?: string;
 
 }
 
