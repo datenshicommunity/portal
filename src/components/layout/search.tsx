@@ -17,13 +17,12 @@ const Search = ({ posts }: {
     const param = useSearchParams()
     const searchValue = param.get('q') as string;
 
-
     if (!searchValue) {
         return <NotFound searchValue={searchValue}></NotFound>;
     }
 
     const filteredPosts = posts!.filter((post) => {
-        if (searchValue.startsWith("%23")) {
+        if (searchValue.startsWith("#")) {
             return post.frontmatter.tag.includes(searchValue.slice(1));
         }
 
