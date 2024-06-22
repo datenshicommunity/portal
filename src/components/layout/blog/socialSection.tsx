@@ -28,7 +28,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         ))}
       </div>
       <div className="mt-6 flex gap-6 items-center">
-        <h2 className="text-h2 font-bold">Share</h2>
+        <h2 className="text-h4 font-bold">Share</h2>
         <div className="flex gap-4">
           <div className="h-8 w-8">
           <FaFacebook size={32}/>
@@ -41,7 +41,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         </div>
       </div>
       <div className="">
-        <h2 className="text-h2 font-bold mb-6 mt-10">Comments</h2>
+        <h2 className="text-h4 font-bold mb-6 mt-10">Comments</h2>
         <DiscussionEmbed
           shortname="datenshicommunity"
           config={{
