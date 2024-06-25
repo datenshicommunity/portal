@@ -86,7 +86,7 @@ export default async function Home() {
         </div>
       </section>
       <section>
-        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-2 items-center gap-8 py-16">
+        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-2 items-center gap-24 py-16">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/float-section3-l.png"
