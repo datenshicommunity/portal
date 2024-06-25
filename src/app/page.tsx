@@ -144,7 +144,7 @@ export default async function Home() {
           alt=""
           fill
           objectFit="cover"
-          className="-z-10 opacity-40"
+          className="-z-10 opacity-10"
         />
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6">
           <h1 className="text-h1 font-bold whitespace-nowrap leading-tight">
