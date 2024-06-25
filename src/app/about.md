@@ -1,4 +1,4 @@
-# <div className="text-center my-16">About Datenshi</div>
+# <div className="text-center my-16">Contact</div>
 
 <div className="grid grid-cols-3 gap-8">
 <div className="col-span-2">
