@@ -6,7 +6,7 @@
 ## **Have a question?**
 Reach us and we will get in touch with you as soon as possible.
 
-<button href="mailto:contact@datenshi.pw" class="inline-flex items-center px-4 py-2 bg-purple-700 text-white font-semibold rounded-full hover:bg-purple-800"><i class="fas fa-envelope mr-2"></i>contact&#8203;@datenshi.pw</button>
+<button href="mailto:contact@datenshi.pw" class="inline-flex items-center justify-center font-bold transition-colors disabled:opacity-50 disabled:pointer-events-none bg-primary-500 hover:bg-secondary-400 active:bg-primary-400 disabled:bg-neutral-mid py-4 px-10 rounded-[20px] text-b2 mt-4"><i class="fas fa-envelope mr-2"></i>contact&#8203;@datenshi.pw</button>
 
 </div>
 
