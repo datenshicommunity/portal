@@ -1,11 +1,12 @@
 # <div className="text-center my-12">Contact Us</div>
 
-<div className="grid grid-cols-3 gap-2">
-<div className="col-span-2 pt-40">
+
+<div className="grid grid-cols-[6fr_4fr] gap-2 px-12">
+<div className="pt-40">
 ## **Have a question?**
 Reach us and we will get in touch with you as soon as possible.
 
-<button href="mailto:contact@datenshi.pw" class="inline-flex items-center px-4 py-2 bg-purple-700 text-white font-semibold rounded-full hover:bg-purple-800">contact&#8203;@datenshi.pw</button>
+<button href="mailto:contact@datenshi.pw" class="inline-flex items-center px-4 py-2 bg-purple-700 text-white font-semibold rounded-full hover:bg-purple-800"><i class="fas fa-envelope mr-2"></i>contact&#8203;@datenshi.pw</button>
 
 </div>
 
@@ -14,3 +15,4 @@ Reach us and we will get in touch with you as soon as possible.
 
 </div>
 </div>
+
