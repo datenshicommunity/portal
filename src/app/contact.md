@@ -1,7 +1,7 @@
 # <div className="text-center my-12">Contact Us</div>
 
-<div className="grid grid-cols-3 gap-8">
-<div className="col-span-2 pt-28">
+<div className="grid grid-cols-3 gap-2">
+<div className="col-span-2 pt-40">
 ## **Have a question?**
 Reach us and we will get in touch with you as soon as possible.
 
