@@ -5,10 +5,7 @@
 ## **Have a question?**
 Reach us and we will get in touch with you as soon as possible.
 
-<a href="mailto:contact@datenshi.pw" class="inline-flex items-center px-4 py-2 bg-purple-700 text-white font-semibold rounded-full hover:bg-purple-800">
-    <i class="fas fa-envelope mr-2"></i>
-    contact@datenshi.pw
-</a>
+<a href="mailto:contact@datenshi.pw" class="inline-flex items-center px-4 py-2 bg-purple-700 text-white font-semibold rounded-full hover:bg-purple-800">contact&#8203;@datenshi.pw</a>
 
 </div>
 
