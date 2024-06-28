@@ -91,7 +91,7 @@ List of current open positions :
    * Handle tickets for unlocking limit players.
    * Required Language(s): English
 
-10. **Designer** 
+- **Designer** 
 <br/>Requirements:
 
    * Have Canva account.
