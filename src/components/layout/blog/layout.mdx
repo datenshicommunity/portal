@@ -1,0 +1,15 @@
+import HeaderImage from "@/components/ui/headerImage";
+import { MdCalendarMonth } from "react-icons/md";
+import SocialSection from "@/components/layout/blog/socialSection";
+
+
+<HeaderImage src={image} />
+  <div className="flex flex-col my-3">
+  <p className="text-b3">
+    <MdCalendarMonth className="inline text-b2 mr-1" />
+    <span>{date}</span>{" "}<span>by {author}</span>
+  </p>
+  <h1 className="text-h1 font-bold">{title}</h1>
+</div>
+  {children}
+<SocialSection title={title} slug={title} tags={tag} />

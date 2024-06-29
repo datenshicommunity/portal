@@ -13,6 +13,9 @@ const config: Config = {
       // screens: {
       //   "8xl": "1440px",
       // },
+      fontFamily: {
+        'exo': ['Exo Variable', 'sans-serif'],
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
