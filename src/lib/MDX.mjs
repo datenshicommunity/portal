@@ -3,17 +3,18 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import matter from "gray-matter";
 import { fileURLToPath } from "node:url";
+import convertHtmlToJsx from "./htmltojsx.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PostsDir = path.resolve(__dirname, "../../posts");
 const PagesDir = path.resolve(__dirname, "../pages/blog");
 const FrontmatterDir = path.resolve(__dirname, "../lib/MDXfm.json");
 const LayoutsDir = path.resolve(__dirname, "../components/layout/blog/layout.mdx");
 
 async function watchPosts() {
   try {
-    const watcher = fs.watch(`posts/`, { recursive: true });
-    const results = [];
+    const watcher = fs.watch(PostsDir, { recursive: true });
     for await (const event of watcher)
       if (event.eventType === "change") {
         const to = `${PagesDir}/${event.filename?.split("/")[1]}`.replace(".md", ".mdx");
@@ -27,6 +28,22 @@ async function watchPosts() {
   }
 }
 
+async function watchLayout() {
+  try {
+    const watcher = fs.watch(LayoutsDir);
+    for await (const event of watcher) {
+      if (event.eventType === "change") {
+        console.log("Layout changed");
+        await writeAllFiles();
+      }
+    }
+  } catch
+    (e) {
+    console.error(e);
+  }
+}
+
+
 async function checkDirectoryExist(dir) {
   if (existsSync(dir)) {
     return true;
@@ -36,8 +53,17 @@ async function checkDirectoryExist(dir) {
 }
 
 async function writeFile(from, to) {
-  const data = await fs.readFile(from, { encoding: "utf8" });
+  const data = convertHtmlToJsx(await fs.readFile(from, { encoding: "utf8" }));
   await fs.writeFile(to, await convertFrontmatter(data), { encoding: "utf-8", flag: "w+" });
+}
+
+async function writeAllFiles() {
+  const files = await fs.readdir(`posts/`, { recursive: true });
+  for (const file of files.filter((file) => path.extname(file) === ".md" || path.extname(file) === ".mdx")) {
+    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
+    await checkDirectoryExist(PagesDir);
+    await writeFile(`posts/${file}`, to);
+  }
 }
 
 async function convertFrontmatter(input) {
@@ -79,7 +105,7 @@ async function convertFrontmatter(input) {
 
   const length = result.join("\n").split("export const").length - 1;
 
-  result.splice(length, 0, top.replace(/@\//g, '../../'));
+  result.splice(length, 0, top.replace(/@\//g, "../../"));
   result.push(bottom.trim());
 
 
@@ -89,7 +115,7 @@ async function convertFrontmatter(input) {
 async function readFrontmatter() {
   const files = await fs.readdir(`posts/`, { recursive: true });
   const results = [];
-  for (const file of files.filter((file) => path.extname(file) === ".md")) {
+  for (const file of files.filter((file) => path.extname(file) === ".md" || path.extname(file) === ".mdx")) {
     const data = await fs.readFile(`posts/${file}`, { encoding: "utf8" });
     results.push({ ...matter(data).data, slug: `${file.split("/")[1].replace(".md", "")}` });
   }
@@ -104,35 +130,29 @@ async function deleteDir() {
   // await fs.rm(FrontmatterDir, { recursive: true, force: true });
 }
 
-export default async function init() {
+export default function init() {
   console.log("🔎 Watching Markdown...");
-  const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => path.extname(file) === ".md")) {
-    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
-    await checkDirectoryExist(PagesDir);
-    await writeFile(`posts/${file}`, to);
-    await readFrontmatter();
-  }
-  return await watchPosts();
+  writeAllFiles();
+  watchLayout();
+  readFrontmatter();
+  watchPosts();
 }
 
 if (process.argv[2] === "build") {
   console.log("🚚 Building Markdown...");
   await deleteDir();
-  const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => path.extname(file) === ".md")) {
-    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
-    await checkDirectoryExist(PagesDir);
-    await writeFile(`posts/${file}`, to);
-  }
+  await writeAllFiles();
   await readFrontmatter();
   console.log("✅  Done!");
 } else if (process.argv[2] === "clean") {
   console.log("🗑️ Cleaning Markdown...");
   await deleteDir();
   console.log("✅  Done!");
+} else {
+  init();
 }
 
-else {
-  await init();
-}
+process.on("SIGINT", async() => {
+  await deleteDir()
+  process.exit();
+});

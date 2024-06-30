@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function App({ Component, pageProps }: AppProps) {
   return <>
     <Navbar />
-    <div className='root markdown'>
+    <div className='markdown'>
       <Component {...pageProps} />
     </div>
     <Footer />

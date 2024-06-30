@@ -1,4 +1,3 @@
-import Card from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import CardBenefit from "@/components/ui/cardBenefit";

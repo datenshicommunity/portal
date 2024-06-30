@@ -7,7 +7,7 @@ function HeaderImage({
   src?: string;
 }) {
   return (
-    <div className="h-[30rem] top-16 left-0 absolute w-full -z-10">
+    <div className="h-[30rem] top-16 left-0 absolute w-full -z-10 not-prose">
       <Image
         alt="Background"
         src={src}

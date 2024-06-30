@@ -14,7 +14,7 @@ interface DisqusProps {
 
 const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
   return (
-    <>
+    <div className='not-prose'>
       <h2 className="text-h4 mt-6 font-bold">Tags</h2>
       <div className="mt-2 flex flex-wrap gap-3">
         {tags.split(',').map((el) => (
@@ -51,7 +51,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
           }}
         />
       </div>
-    </>
+    </div>
   );
 };
 
