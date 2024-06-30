@@ -25,8 +25,11 @@ seconds). On the other side, any long maps gain a permanent buff as well.
 
 ### PP Penalty Formulas
 
-$ a(x) = \left\{x<30 \space : 10, 30 \leq x \leq 60 \space : \frac{ \left ( \frac{ x-20^2 }{ 10 } \frac{ x-20 }{ 10 }
-\right ) }{0.2} , x>60 \space : 100\right\} $
+$ PPTimeRate = \begin{dcases}
+10 &  \ t \lt 30 \\
+5(y^2-y), y = \frac{x-20}{10} &  \ 30 \leq t \leq 60 \\
+100 & \ t \gt 60 \\
+\end{dcases} $
 
 ### PP Penalty Mapping Table
 
