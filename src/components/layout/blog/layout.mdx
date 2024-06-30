@@ -1,10 +1,13 @@
 import HeaderImage from "@/components/ui/headerImage";
 import { MdCalendarMonth } from "react-icons/md";
 import SocialSection from "@/components/layout/blog/socialSection";
+import { OGHead } from "@/components/layout/ogHead";
+
 
 
 <HeaderImage src={image} />
-  <div className="flex flex-col my-3">
+<OGHead title={title + " | Datenshi"} description={description} image={image} url={url} />
+<div className="flex flex-col my-3">
   <p className="text-b3">
     <MdCalendarMonth className="inline text-b2 mr-1" />
     <span>{date}</span>{" "}<span>by {author}</span>

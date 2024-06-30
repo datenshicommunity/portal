@@ -3,29 +3,47 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import matter from "gray-matter";
 import { fileURLToPath } from "node:url";
+import convertHtmlToJsx from "./htmltojsx.mjs";
+import chalk from "chalk";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PostsDir = path.resolve(__dirname, "../../posts");
 const PagesDir = path.resolve(__dirname, "../pages/blog");
 const FrontmatterDir = path.resolve(__dirname, "../lib/MDXfm.json");
 const LayoutsDir = path.resolve(__dirname, "../components/layout/blog/layout.mdx");
 
+const DatenshiURL = "https://datenshi.pw";
+
 async function watchPosts() {
   try {
-    const watcher = fs.watch(`posts/`, { recursive: true });
-    const results = [];
-    for await (const event of watcher)
-      if (event.eventType === "change") {
-        const to = `${PagesDir}/${event.filename?.split("/")[1]}`.replace(".md", ".mdx");
-        await checkDirectoryExist(PagesDir);
-        console.log("File changed: ", event.filename);
-        await writeFile(`posts/${event.filename}`, to);
-        await readFrontmatter();
-      }
+    const watcher = fs.watch(PostsDir, { recursive: true });
+    for await (const event of watcher) if (event.eventType === "change") {
+      const to = `${PagesDir}/${event.filename?.split("/")[1]}`.replace(".md", ".mdx");
+      await checkDirectoryExist(PagesDir);
+      console.log("⚙️ File changed: ", chalk.green(event.filename));
+      await writeFile(`posts/${event.filename}`, to);
+      await writeFrontmatter();
+    }
   } catch (e) {
     console.error(e);
   }
 }
+
+async function watchLayout() {
+  try {
+    const watcher = fs.watch(LayoutsDir);
+    for await (const event of watcher) {
+      if (event.eventType === "change") {
+        console.log("⚙️ Layout has been changed,", chalk.blue("Reloading..."));
+        await writeAllFiles();
+      }
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 
 async function checkDirectoryExist(dir) {
   if (existsSync(dir)) {
@@ -36,62 +54,49 @@ async function checkDirectoryExist(dir) {
 }
 
 async function writeFile(from, to) {
-  const data = await fs.readFile(from, { encoding: "utf8" });
-  await fs.writeFile(to, await convertFrontmatter(data), { encoding: "utf-8", flag: "w+" });
+  const data = convertHtmlToJsx(await fs.readFile(from, { encoding: "utf8" }));
+  await fs.writeFile(to, (await convertFrontmatter(data, from)).result, { encoding: "utf-8", flag: "w+" });
 }
 
-async function convertFrontmatter(input) {
-  const lines = input.split("\n");
-  const result = [];
-  let withinBorder = false;
+async function writeAllFiles() {
+  const files = await fs.readdir(`posts/`, { recursive: true });
+  for (const file of files.filter((file) => path.extname(file) === ".md" || path.extname(file) === ".mdx")) {
+    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
+    await checkDirectoryExist(PagesDir);
+    await writeFile(`posts/${file}`, to);
+  }
+}
+
+async function convertFrontmatter(input, path) {
   const layout = await fs.readFile(LayoutsDir, { encoding: "utf8" });
   const [top, bottom] = layout.split("{children}");
 
-
-  lines.forEach(line => {
-    if (line.trim() === "---") {
-      withinBorder = !withinBorder;
-    } else if (withinBorder) {
-      const [key, ...valueParts] = line.split(":");
-      let value = valueParts.join(":").trim();
-      if (value.startsWith("\"") && value.endsWith("\"")) {
-        value = value.slice(1, -1);
-      }
-      if (key && value) {
-        if (key.trim() === "date") {
-          const date = new Date(value).toLocaleDateString(
-            Intl.NumberFormat().resolvedOptions().locale,
-            {
-              year: "numeric",
-              month: "long",
-              day: "numeric"
-            }
-          );
-          result.push(`export const ${key.trim()} = "${date}";`);
-        } else {
-          result.push(`export const ${key.trim()} = "${value}";`);
-        }
-      }
+  const raw = matter(input);
+  const frontmatter = {
+    ...raw.data, slug: path.split("/")[2].replace(".md", ""), url: `${DatenshiURL}/blog/${path.replace(".md", "")}`
+  };
+  const head = [];
+  Object.keys(frontmatter).forEach((key, i) => {
+    if (key === "date") {
+      const date = new Date(raw.data[key]).toLocaleDateString(Intl.NumberFormat().resolvedOptions().locale, {
+        year: "numeric", month: "long", day: "numeric"
+      });
+      head.push(`export const ${key} = "${date}";`);
     } else {
-      result.push(line);
+      head.push(`export const ${key} = "${frontmatter[key]}";`);
     }
   });
 
-  const length = result.join("\n").split("export const").length - 1;
-
-  result.splice(length, 0, top.replace(/@\//g, '../../'));
-  result.push(bottom.trim());
-
-
-  return result.join("\n").replace(/(\n\s*\n)+/g, "\n\n");
+  const result = head.join("\n") + "\n" + top + raw.content + "\n" + bottom.trim();
+  return { result, frontmatter };
 }
 
-async function readFrontmatter() {
+async function writeFrontmatter() {
   const files = await fs.readdir(`posts/`, { recursive: true });
   const results = [];
-  for (const file of files.filter((file) => path.extname(file) === ".md")) {
+  for (const file of files.filter((file) => path.extname(file) === ".md" || path.extname(file) === ".mdx")) {
     const data = await fs.readFile(`posts/${file}`, { encoding: "utf8" });
-    results.push({ ...matter(data).data, slug: `${file.split("/")[1].replace(".md", "")}` });
+    results.push((await convertFrontmatter(data, `posts/${file}`)).frontmatter);
   }
   return await fs.writeFile(FrontmatterDir, JSON.stringify(results), { encoding: "utf8", flag: "w+" });
 }
@@ -104,35 +109,31 @@ async function deleteDir() {
   // await fs.rm(FrontmatterDir, { recursive: true, force: true });
 }
 
-export default async function init() {
-  console.log("🔎 Watching Markdown...");
-  const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => path.extname(file) === ".md")) {
-    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
-    await checkDirectoryExist(PagesDir);
-    await writeFile(`posts/${file}`, to);
-    await readFrontmatter();
-  }
-  return await watchPosts();
+export default function init() {
+  console.log("🔎 Watching Markdown from ", chalk.blue.bold(PostsDir));
+  console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
+  writeAllFiles();
+  watchLayout();
+  writeFrontmatter();
+  watchPosts();
 }
 
 if (process.argv[2] === "build") {
-  console.log("🚚 Building Markdown...");
+  console.log(chalk.blue("🚚 Building Markdown..."));
   await deleteDir();
-  const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => path.extname(file) === ".md")) {
-    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
-    await checkDirectoryExist(PagesDir);
-    await writeFile(`posts/${file}`, to);
-  }
-  await readFrontmatter();
-  console.log("✅  Done!");
+  await writeAllFiles();
+  await writeFrontmatter();
+  console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
+  console.log(chalk.green("✅  Build success!"));
 } else if (process.argv[2] === "clean") {
-  console.log("🗑️ Cleaning Markdown...");
+  console.log(chalk.red("🗑️ Cleaning Markdown..."));
   await deleteDir();
-  console.log("✅  Done!");
+  console.log(chalk.green("✅  Cleaned!"));
+} else {
+  init();
 }
 
-else {
-  await init();
-}
+process.on("SIGINT", async () => {
+  await deleteDir();
+  process.exit();
+});
