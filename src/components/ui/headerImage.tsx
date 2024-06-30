@@ -12,7 +12,7 @@ function HeaderImage({
         alt="Background"
         src={src}
         fill
-        className="opacity-15 object-cover"
+        className="opacity-15 object-cover ignore"
         quality={50}
       />
       <span className="bg-gradient-to-t from-background to-transparent z-10 absolute w-full h-full left-0 top-0" />

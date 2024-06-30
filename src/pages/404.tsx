@@ -4,7 +4,7 @@ import React from "react";
 
 const Custom404: React.FC = () => {
   return (
-    <div className="lg:py-28 lg:px-32 xl:px-48 2xl:px-96 grid grid-cols-12 gap-5 place-items-center">
+    <main className="lg:py-28 lg:px-32 xl:px-48 2xl:px-96 grid grid-cols-12 gap-5 place-items-center">
       <div className="flex flex-col gap-10 2xl:gap-20 col-span-6">
         <div className="flex items-center gap-3 pl-3">
           <div className="h-6 w-6 bg-white rounded-full"></div>
@@ -44,7 +44,7 @@ const Custom404: React.FC = () => {
           priority
         />
       </div>
-    </div>
+    </main>
   );
 };
 

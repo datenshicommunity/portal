@@ -8,14 +8,12 @@ import {
   MdOutlineSportsEsports,
 } from "react-icons/md";
 import BlogLists from "@/components/layout/blog/blogLists";
-import { getAllPosts } from "@/lib/mdxUtils";
+import Posts from "@/lib/MDXfm.json"
 import Link from "next/link";
-import { Suspense } from "react";
 
-export default async function Home() {
-  const posts = await getAllPosts();
+export default function Home() {
   return (
-    <main className="">
+    <main>
       <section className="h-[40rem] relative">
         <Image
           alt="Background"
@@ -125,14 +123,12 @@ export default async function Home() {
             <h1 className="text-h1 font-bold">Check out our news update!</h1>
             <p className="text-b1">Don’t miss the beat and our news!</p>
           </div>
-          <Suspense>
             <BlogLists
-              posts={posts!}
+              posts={Posts}
               firstColumn={3}
               limit={3}
               infiniteScroll={false}
             />
-          </Suspense>
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog`}>See more posts</Link>
           </Button>

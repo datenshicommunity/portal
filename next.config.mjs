@@ -1,6 +1,18 @@
+import MDX from '@next/mdx'
+import remarkGfm from "remark-gfm";
+
+const withMDX = MDX({
+  extension: /\.(md|mdx)$/,
+  options: {
+    jsx: true,
+    remarkPlugins: [remarkGfm],
+  }
+})
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  pageExtensions: ['js', 'jsx', 'mdx', 'md', 'ts', 'tsx'],
   images: {
     remotePatterns: [
       {
@@ -19,4 +31,5 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+
+export default withMDX(nextConfig);

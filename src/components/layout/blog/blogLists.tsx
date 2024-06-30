@@ -1,65 +1,67 @@
-"use client";
 import { Button } from "@/components/ui/button";
 import { Loading } from "@/components/ui/loading";
-import { type TPostFrontmatter } from "@/lib/mdxUtils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React, { Suspense } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 function BlogLists({
-  posts,
-  showFilter = true,
-  firstColumn = 2,
-  selectCategory = "all",
-  limit = 8,
-  infiniteScroll = true,
-}: {
+                     posts,
+                     showFilter = true,
+                     firstColumn = 2,
+                     selectCategory = "all",
+                     limit = 8,
+                     infiniteScroll = true
+                   }: {
   showFilter?: boolean;
   firstColumn?: number;
   selectCategory?: string;
   limit?: number;
   infiniteScroll?: boolean;
   posts: {
-    name: string;
-    path: string;
-    content: React.ReactElement<any, string | React.JSXElementConstructor<any>>;
-    frontmatter: TPostFrontmatter;
+    date: string,
+    title: string,
+    description?: string,
+    image: string,
+    category: string,
+    author: string,
+    tag: string,
+    slug: string
   }[];
 }) {
-  const [category, setCategory] = React.useState(selectCategory);
-  const [limitPosts, setLimitPosts] = React.useState(limit);
-  const [loading, setLoading] = React.useState(false);
-  const observerTarget = React.useRef(null);
+  const [category, setCategory] = useState(selectCategory);
+  const [limitPosts, setLimitPosts] = useState(limit);
+  const [loading, setLoading] = useState(false);
+  const observerTarget = useRef(null);
 
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentPath = usePathname();
 
-  const [hasMounted, setHasMounted] = React.useState(false);
-  React.useEffect(() => {
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
     setHasMounted(true);
   }, []);
 
-  const categoryParams = searchParams.get("c");
-  React.useEffect(() => {
+  const categoryParams = searchParams?.get("c");
+  useEffect(() => {
     if (categoryParams) {
       setCategory(categoryParams);
     }
   }, [categoryParams]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setLimitPosts(limit);
   }, [posts]);
 
   const filteredPosts = posts
     .filter(
-      (post) => category === "all" || post.frontmatter.category === category,
+      (post) => category === "all" || post.category === category
     )
-    .sort((a, b) => (+a.frontmatter.date < +b.frontmatter.date ? 1 : -1))
+    .sort((a, b) => (+a.date < +b.date ? 1 : -1))
     .splice(0, limitPosts);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -67,7 +69,7 @@ function BlogLists({
             limitPosts >=
             posts.filter(
               (post) =>
-                category === "all" || post.frontmatter.category === category,
+                category === "all" || post.category === category
             ).length
           )
             return;
@@ -80,7 +82,7 @@ function BlogLists({
           return () => clearTimeout(timer);
         }
       },
-      { threshold: 1 },
+      { threshold: 1 }
     );
 
     if (observerTarget.current) {
@@ -144,35 +146,35 @@ function BlogLists({
               }
             >
               <Link
-                href={`/blog/${post.path.replace("/", "%2F").replace(".md", "")}`}
+                href={`/blog/${post.slug}`}
               >
                 <div className="flex flex-col gap-2 mb-10 group">
                   <div className="rounded-xl overflow-hidden">
                     <Image
                       className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform duration-300 ease-out"
                       key={index}
-                      alt={post.name}
-                      src={post.frontmatter.image}
+                      alt={post.title}
+                      src={post.image}
                       width={index > 1 ? 400 : 600}
                       height={index > 1 ? 250 : 375}
                     />
                   </div>
                   <div>
                     <p className="text-b2">
-                      {post.frontmatter.date.toLocaleDateString(
+                      {new Date(post.date).toLocaleDateString(
                         Intl.NumberFormat().resolvedOptions().locale,
                         {
                           year: "numeric",
                           month: "long",
-                          day: "numeric",
-                        },
+                          day: "numeric"
+                        }
                       )}
                       <span className="ml-2 text-primary-200">
-                        {post.frontmatter.category.toLocaleUpperCase()}
+                        {post.category.toLocaleUpperCase()}
                       </span>
                     </p>
                     <p className="text-h4 font-bold">
-                      {post.frontmatter.title}
+                      {post.title}
                     </p>
                   </div>
                 </div>
