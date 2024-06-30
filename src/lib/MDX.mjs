@@ -13,6 +13,8 @@ const PagesDir = path.resolve(__dirname, "../pages/blog");
 const FrontmatterDir = path.resolve(__dirname, "../lib/MDXfm.json");
 const LayoutsDir = path.resolve(__dirname, "../components/layout/blog/layout.mdx");
 
+const requiredFrontmatter = ["date", "title", "description", "image", "category", "author", "tag", "slug", "url"]; // slug & url are auto generated *DO NOT ADD MANUALLY*
+
 const DatenshiURL = "https://datenshi.pw";
 
 async function watchPosts() {
@@ -75,6 +77,17 @@ async function convertFrontmatter(input, path) {
   const frontmatter = {
     ...raw.data, slug: path.split("/")[2].replace(".md", ""), url: `${DatenshiURL}/blog/${path.replace(".md", "")}`
   };
+
+  const missingFrontmatter = requiredFrontmatter.filter(prop => !frontmatter.hasOwnProperty(prop) || frontmatter[prop] === '' || frontmatter[prop] === null || frontmatter[prop] === undefined);
+
+  try {
+    if (missingFrontmatter.length > 0) {
+      throw new Error(`❌ Missing or has empty values for the following required frontmatter: ${chalk.red.bold(missingFrontmatter.join(", "))} at (file://${PostsDir}${path.replace("posts","")})`);
+    }
+  } catch (e) {
+    console.error(e);
+  }
+
   const head = [];
   Object.keys(frontmatter).forEach((key, i) => {
     if (key === "date") {

@@ -1,6 +1,7 @@
 ---
 date: 2022-02-21 20:20:00
 title: Datenshi Search System
+description: "Search System"
 image: https://imgassets.datenshi.pw/kurosawa/945567112754249739/unknown.png
 category: osu
 author: Momoka
