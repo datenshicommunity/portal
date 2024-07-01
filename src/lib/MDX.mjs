@@ -69,7 +69,7 @@ async function writeAllFiles() {
   for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
     const to = `${PagesDir}/${file?.split(nodepath.sep)[1]}`.replace(".md", ".mdx");
     await checkDirectoryExist(PagesDir);
-    await writeFile(`posts/${file}`, to);
+    await writeFile(`posts/${toUnix(file)}`, to);
   }
 }
 
@@ -115,7 +115,7 @@ async function writeFrontmatter() {
   const results = [];
   for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
     const data = await fs.readFile(`posts/${file}`, { encoding: "utf8" });
-    results.push((await convertFrontmatter(data, `posts/${file}`)).frontmatter);
+    results.push((await convertFrontmatter(data, `posts/${toUnix(file)}`)).frontmatter);
   }
   return await fs.writeFile(FrontmatterDir, JSON.stringify(results), { encoding: "utf8", flag: "w+" });
 }
@@ -184,3 +184,8 @@ process.on("SIGINT", async () => {
   await deleteDir();
   process.exit();
 });
+
+
+function toUnix(input) {
+  return input.split(nodepath.sep).join("/")
+}
