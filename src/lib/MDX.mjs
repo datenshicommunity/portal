@@ -187,5 +187,5 @@ process.on("SIGINT", async () => {
 
 
 function toUnix(input) {
-  return input.replace(nodepath.sep).join("/")
+  return input.replace(nodepath.sep, "/")
 }
