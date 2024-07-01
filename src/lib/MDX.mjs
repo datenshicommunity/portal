@@ -79,7 +79,7 @@ async function convertFrontmatter(input, path) {
 
   const raw = matter(input);
   const frontmatter = {
-    ...raw.data, slug: path.split("/")[2].replace(".md", ""), url: `${DatenshiURL}/blog/${path.replace(".md", "")}`
+    ...raw.data, slug: path.split("/")[2].replace(".md", ""), url: `${DatenshiURL}/blog/${path.split('/')[2].replace(".md", "")}`
   };
 
   const missingFrontmatter = requiredFrontmatter.filter(prop => !frontmatter.hasOwnProperty(prop) || frontmatter[prop] === '' || frontmatter[prop] === null || frontmatter[prop] === undefined);
@@ -133,6 +133,7 @@ async function generateRSS() {
     description: "Welcome to our community, we are based from Indonesia and growing community, we have multi gaming community server between osu! and Minecraft, the main community it was osu! private server who it’s the first one in our Country and the sub-community it’s Minecraft with Survival Gamemode, Come and Join Us!",
     site_url: "https://datenshi.pw/",
     pubDate: new Date(),
+    generator: "Yohane",
     copyright: `All rights reserved ${new Date().getFullYear()}`
   };
   const feed = new RSS(feedOptions);
