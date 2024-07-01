@@ -80,8 +80,8 @@ async function convertFrontmatter(input, path) {
   const raw = matter(input);
   const frontmatter = {
     ...raw.data,
-    slug: path.split(nodepath.sep)[2].replace(".md", ""),
-    url: `${DatenshiURL}/blog/${path.split(nodepath.sep)[2].replace(".md", "")}`
+    slug: path.split("/")[2].replace(".md", ""),
+    url: `${DatenshiURL}/blog/${path.split("/")[2].replace(".md", "")}`
   };
 
   const missingFrontmatter = requiredFrontmatter.filter(prop => !frontmatter.hasOwnProperty(prop) || frontmatter[prop] === "" || frontmatter[prop] === null || frontmatter[prop] === undefined);
@@ -187,5 +187,5 @@ process.on("SIGINT", async () => {
 
 
 function toUnix(input) {
-  return input.split(nodepath.sep).join("/")
+  return input.replace(nodepath.sep).join("/")
 }
