@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import rootpath from "node:path";
+import nodepath from "node:path";
 import { existsSync } from "node:fs";
 import matter from "gray-matter";
 import { fileURLToPath } from "node:url";
@@ -8,12 +8,12 @@ import chalk from "chalk";
 import RSS from "rss";
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = rootpath.dirname(__filename);
-const PostsDir = rootpath.resolve(__dirname, "../../posts");
-const PagesDir = rootpath.resolve(__dirname, "../pages/blog");
-const FrontmatterDir = rootpath.resolve(__dirname, "../lib/MDXfm.json");
-const LayoutsDir = rootpath.resolve(__dirname, "../components/layout/blog/layout.mdx");
-const FeedDir = rootpath.resolve(__dirname, "../../public/feed.xml");
+const __dirname = nodepath.dirname(__filename);
+const PostsDir = nodepath.resolve(__dirname, "../../posts");
+const PagesDir = nodepath.resolve(__dirname, "../pages/blog");
+const FrontmatterDir = nodepath.resolve(__dirname, "../lib/MDXfm.json");
+const LayoutsDir = nodepath.resolve(__dirname, "../components/layout/blog/layout.mdx");
+const FeedDir = nodepath.resolve(__dirname, "../../public/feed.xml");
 
 
 const requiredFrontmatter = ["date", "title", "description", "image", "category", "author", "tag", "slug", "url"]; // slug & url are auto generated *DO NOT ADD MANUALLY*
@@ -24,12 +24,12 @@ async function watchPosts() {
   try {
     const watcher = fs.watch(PostsDir, { recursive: true });
     for await (const event of watcher) if (event.eventType === "change") {
-      const to = `${PagesDir}/${event.filename?.split("/")[1]}`.replace(".md", ".mdx");
+      const to = `${PagesDir}/${event.filename?.split(nodepath.sep)[1]}`.replace(".md", ".mdx");
       await checkDirectoryExist(PagesDir);
       console.log("⚙️ File changed: ", chalk.green(event.filename));
       await writeFile(`posts/${event.filename}`, to);
       await writeFrontmatter();
-      await generateRSS()
+      await generateRSS();
     }
   } catch (e) {
     console.error(e);
@@ -66,10 +66,10 @@ async function writeFile(from, to) {
 
 async function writeAllFiles() {
   const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => rootpath.extname(file) === ".md" || rootpath.extname(file) === ".mdx")) {
-    const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
+  for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
+    const to = `${PagesDir}/${file?.split(nodepath.sep)[1]}`.replace(".md", ".mdx");
     await checkDirectoryExist(PagesDir);
-    await writeFile(`posts/${file}`, to);
+    await writeFile(`posts/${toUnix(file)}`, to);
   }
 }
 
@@ -79,14 +79,16 @@ async function convertFrontmatter(input, path) {
 
   const raw = matter(input);
   const frontmatter = {
-    ...raw.data, slug: path.split("/")[2].replace(".md", ""), url: `${DatenshiURL}/blog/${path.split('/')[2].replace(".md", "")}`
+    ...raw.data,
+    slug: path.split("/")[2].replace(".md", ""),
+    url: `${DatenshiURL}/blog/${path.split("/")[2].replace(".md", "")}`
   };
 
-  const missingFrontmatter = requiredFrontmatter.filter(prop => !frontmatter.hasOwnProperty(prop) || frontmatter[prop] === '' || frontmatter[prop] === null || frontmatter[prop] === undefined);
+  const missingFrontmatter = requiredFrontmatter.filter(prop => !frontmatter.hasOwnProperty(prop) || frontmatter[prop] === "" || frontmatter[prop] === null || frontmatter[prop] === undefined);
 
   try {
     if (missingFrontmatter.length > 0) {
-      throw new Error(`❌ Missing or has empty values for the following required frontmatter: ${chalk.red.bold(missingFrontmatter.join(", "))} at (file://${PostsDir}${path.replace("posts","")})`);
+      throw new Error(`❌ Missing or has empty values for the following required frontmatter: ${chalk.red.bold(missingFrontmatter.join(", "))} at (file://${PostsDir}${path.replace("posts", "")})`);
     }
   } catch (e) {
     console.error(e);
@@ -111,16 +113,16 @@ async function convertFrontmatter(input, path) {
 async function writeFrontmatter() {
   const files = await fs.readdir(`posts/`, { recursive: true });
   const results = [];
-  for (const file of files.filter((file) => rootpath.extname(file) === ".md" || rootpath.extname(file) === ".mdx")) {
+  for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
     const data = await fs.readFile(`posts/${file}`, { encoding: "utf8" });
-    results.push((await convertFrontmatter(data, `posts/${file}`)).frontmatter);
+    results.push((await convertFrontmatter(data, `posts/${toUnix(file)}`)).frontmatter);
   }
   return await fs.writeFile(FrontmatterDir, JSON.stringify(results), { encoding: "utf8", flag: "w+" });
 }
 
 async function deleteDir() {
   const files = await fs.readdir(PagesDir, { recursive: true });
-  for (const file of files.filter((file) => rootpath.extname(file) === ".mdx")) {
+  for (const file of files.filter((file) => nodepath.extname(file) === ".mdx")) {
     await fs.rm(`${PagesDir}/${file}`, { recursive: true, force: true });
   }
   await fs.rm(FeedDir, { recursive: true, force: true });
@@ -148,7 +150,7 @@ async function generateRSS() {
       date: new Date(post.date)
     });
   });
-  const result = feed.xml(true).replace(/&/g, '&amp;').replaceAll(/<!\[CDATA\[|\]\]>/g, "")
+  const result = feed.xml(true).replace(/&/g, "&amp;").replaceAll(/<!\[CDATA\[|\]\]>/g, "");
   return fs.writeFile(FeedDir, result, { flag: "w+" });
 }
 
@@ -159,7 +161,7 @@ export default async function init() {
   watchLayout();
   watchPosts();
   await writeFrontmatter();
-  await generateRSS()
+  await generateRSS();
 }
 
 if (process.argv[2] === "build") {
@@ -167,7 +169,7 @@ if (process.argv[2] === "build") {
   await deleteDir();
   await writeAllFiles();
   await writeFrontmatter();
-  await generateRSS()
+  await generateRSS();
   console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
   console.log(chalk.green("✅  Build success!"));
 } else if (process.argv[2] === "clean") {
@@ -182,3 +184,8 @@ process.on("SIGINT", async () => {
   await deleteDir();
   process.exit();
 });
+
+
+function toUnix(input) {
+  return input.replace(nodepath.sep, "/")
+}
