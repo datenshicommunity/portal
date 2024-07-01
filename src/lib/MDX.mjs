@@ -1,17 +1,20 @@
 import fs from "node:fs/promises";
-import path from "node:path";
+import rootpath from "node:path";
 import { existsSync } from "node:fs";
 import matter from "gray-matter";
 import { fileURLToPath } from "node:url";
 import convertHtmlToJsx from "./htmltojsx.mjs";
 import chalk from "chalk";
+import RSS from "rss";
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const PostsDir = path.resolve(__dirname, "../../posts");
-const PagesDir = path.resolve(__dirname, "../pages/blog");
-const FrontmatterDir = path.resolve(__dirname, "../lib/MDXfm.json");
-const LayoutsDir = path.resolve(__dirname, "../components/layout/blog/layout.mdx");
+const __dirname = rootpath.dirname(__filename);
+const PostsDir = rootpath.resolve(__dirname, "../../posts");
+const PagesDir = rootpath.resolve(__dirname, "../pages/blog");
+const FrontmatterDir = rootpath.resolve(__dirname, "../lib/MDXfm.json");
+const LayoutsDir = rootpath.resolve(__dirname, "../components/layout/blog/layout.mdx");
+const FeedDir = rootpath.resolve(__dirname, "../../public/feed.xml");
+
 
 const requiredFrontmatter = ["date", "title", "description", "image", "category", "author", "tag", "slug", "url"]; // slug & url are auto generated *DO NOT ADD MANUALLY*
 
@@ -26,6 +29,7 @@ async function watchPosts() {
       console.log("⚙️ File changed: ", chalk.green(event.filename));
       await writeFile(`posts/${event.filename}`, to);
       await writeFrontmatter();
+      await generateRSS()
     }
   } catch (e) {
     console.error(e);
@@ -51,7 +55,7 @@ async function checkDirectoryExist(dir) {
   if (existsSync(dir)) {
     return true;
   } else {
-    await fs.mkdir(path.join(dir), { recursive: true });
+    await fs.mkdir(dir, { recursive: true });
   }
 }
 
@@ -62,7 +66,7 @@ async function writeFile(from, to) {
 
 async function writeAllFiles() {
   const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => path.extname(file) === ".md" || path.extname(file) === ".mdx")) {
+  for (const file of files.filter((file) => rootpath.extname(file) === ".md" || rootpath.extname(file) === ".mdx")) {
     const to = `${PagesDir}/${file?.split("/")[1]}`.replace(".md", ".mdx");
     await checkDirectoryExist(PagesDir);
     await writeFile(`posts/${file}`, to);
@@ -107,7 +111,7 @@ async function convertFrontmatter(input, path) {
 async function writeFrontmatter() {
   const files = await fs.readdir(`posts/`, { recursive: true });
   const results = [];
-  for (const file of files.filter((file) => path.extname(file) === ".md" || path.extname(file) === ".mdx")) {
+  for (const file of files.filter((file) => rootpath.extname(file) === ".md" || rootpath.extname(file) === ".mdx")) {
     const data = await fs.readFile(`posts/${file}`, { encoding: "utf8" });
     results.push((await convertFrontmatter(data, `posts/${file}`)).frontmatter);
   }
@@ -116,19 +120,45 @@ async function writeFrontmatter() {
 
 async function deleteDir() {
   const files = await fs.readdir(PagesDir, { recursive: true });
-  for (const file of files.filter((file) => path.extname(file) === ".mdx")) {
+  for (const file of files.filter((file) => rootpath.extname(file) === ".mdx")) {
     await fs.rm(`${PagesDir}/${file}`, { recursive: true, force: true });
   }
-  // await fs.rm(FrontmatterDir, { recursive: true, force: true });
+  await fs.rm(FeedDir, { recursive: true, force: true });
 }
 
-export default function init() {
+async function generateRSS() {
+  const posts = JSON.parse(await fs.readFile(FrontmatterDir, { encoding: "utf8" }));
+  const feedOptions = {
+    title: "DATENSHI",
+    description: "Welcome to our community, we are based from Indonesia and growing community, we have multi gaming community server between osu! and Minecraft, the main community it was osu! private server who it’s the first one in our Country and the sub-community it’s Minecraft with Survival Gamemode, Come and Join Us!",
+    site_url: "https://datenshi.pw/",
+    pubDate: new Date(),
+    copyright: `All rights reserved ${new Date().getFullYear()}`
+  };
+  const feed = new RSS(feedOptions);
+  posts.forEach((post) => {
+    const category = post.category.trim().split(",");
+    feed.item({
+      title: post.title,
+      description: post.description,
+      url: post.url,
+      author: post.author,
+      categories: category,
+      date: new Date(post.date)
+    });
+  });
+  const result = feed.xml(true).replace(/&/g, '&amp;').replaceAll(/<!\[CDATA\[|\]\]>/g, "")
+  return fs.writeFile(FeedDir, result, { flag: "w+" });
+}
+
+export default async function init() {
   console.log("🔎 Watching Markdown from ", chalk.blue.bold(PostsDir));
   console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
   writeAllFiles();
   watchLayout();
-  writeFrontmatter();
   watchPosts();
+  await writeFrontmatter();
+  await generateRSS()
 }
 
 if (process.argv[2] === "build") {
@@ -136,6 +166,7 @@ if (process.argv[2] === "build") {
   await deleteDir();
   await writeAllFiles();
   await writeFrontmatter();
+  await generateRSS()
   console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
   console.log(chalk.green("✅  Build success!"));
 } else if (process.argv[2] === "clean") {
