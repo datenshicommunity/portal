@@ -6,6 +6,10 @@
 .pnp.js
 .yarn/install-state.gz
 pnpm-lock.yaml
+bun.lockb
+/src/lib/MDXfm.json
+/src/pages/blog/*.mdx
+/public/feed.xml
 
 # testing
 /coverage
@@ -36,3 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+#editor
+.idea
