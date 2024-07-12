@@ -3,29 +3,23 @@ import Link from "next/link";
 import React, { useState } from "react";
 import SpotlightSearch from "./searchModal";
 import { MdOutlineSearch } from "react-icons/md";
-import Image from "next/image";
+import Image from "@/components/ui/image";
 
 const Navbar = () => {
   const [isOpenModalSearch, setIsOpenModalSearch] = useState<boolean>(false);
   return (
     <div className="bg-primary-500 h-16 sticky top-0 left-0 z-[50]">
-      <SpotlightSearch
-        isOpen={isOpenModalSearch}
-        handleClose={() => setIsOpenModalSearch(false)}
-      />
+      <SpotlightSearch isOpen={isOpenModalSearch} handleClose={() => setIsOpenModalSearch(false)} />
       <div className="w-screen md:max-w-7xl mx-auto px-8 flex justify-between items-center h-full">
         <div className="hidden md:flex gap-2 items-center h-full">
-          <Link
-            href="/"
-            className="px-4 h-10 grid grid-flow-col place-items-center gap-2"
-          >
+          <Link href="/" className="px-4 h-10 grid grid-flow-col place-items-center gap-2">
             <Image
               alt="Logo"
               src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
               width={32}
               height={32}
             />
-            <span className='text-h4 font-bold'>DATENSHI</span>
+            <span className="text-h4 font-bold">DATENSHI</span>
           </Link>
           <Link
             href="/"
