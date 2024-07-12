@@ -63,7 +63,7 @@ export default function Home() {
         </div>
       </section>
       <section>
-        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-2 items-center gap-8 py-16">
+        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-2 items-center gap-24 py-16">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/float-section3-l.png"
@@ -79,7 +79,7 @@ export default function Home() {
             className="absolute -top-10 -right-32 pointer-events-none"
           />
           <div className="flex flex-col gap-2 justify-center items-center">
-            <h1 className="text-h1 font-bold">Explore the Community</h1>
+            <h1 className="text-h1 font-bold text-center text-nowrap">Explore the Community</h1>
             <p className="text-b1 text-center">
               Wondering about the community? Check out our activities to know us better!
             </p>
