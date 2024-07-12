@@ -1,4 +1,4 @@
-import MDX from '@next/mdx'
+import MDX from "@next/mdx";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -8,14 +8,14 @@ const withMDX = MDX({
   options: {
     jsx: true,
     remarkPlugins: [remarkGfm, remarkMath],
-    rehypePlugins: [rehypeKatex]
-  }
-})
+    rehypePlugins: [rehypeKatex],
+  },
+});
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  pageExtensions: ['js', 'jsx', 'mdx', 'md', 'ts', 'tsx'],
+  pageExtensions: ["js", "jsx", "mdx", "md", "ts", "tsx"],
   images: {
     remotePatterns: [
       {
@@ -32,7 +32,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/youtube",
+        destination: "https://www.youtube.com/channel/UCKwyGpWAD17sVpKwlRDhisw",
+        permanent: true,
+      },
+    ];
+  },
 };
-
 
 export default withMDX(nextConfig);
