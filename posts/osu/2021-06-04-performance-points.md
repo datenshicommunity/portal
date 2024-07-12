@@ -26,22 +26,22 @@ seconds). On the other side, any long maps gain a permanent buff as well.
 ### PP Penalty Formulas
 
 $ PPTimeRate = \begin{dcases}
-10 &  \ t \lt 30 \\
-5(y^2-y), y = \frac{x-20}{10} &  \ 30 \leq t \leq 60 \\
+10 & \ t \lt 30 \\
+5(y^2-y), y = \frac{x-20}{10} & \ 30 \leq t \leq 60 \\
 100 & \ t \gt 60 \\
 \end{dcases} $
 
 ### PP Penalty Mapping Table
 
-| $ x_{1} $ | $ a(x_{1}) $ | $ 100 - a(x_{1}) $ |
-|-----------|--------------|--------------------|
-| 30        | 10           | 90                 |
-| 35        | 18.75        | 81.25              |
-| 40        | 30           | 70                 |
-| 45        | 43.75        | 56.25              |
-| 50        | 60           | 40                 |
-| 55        | 78.75        | 21.25              |
-| 60        | 100          | 0                  |
+| $ x\_{1} $ | $ a(x\_{1}) $ | $ 100 - a(x\_{1}) $ |
+| ---------- | ------------- | ------------------- |
+| 30         | 10            | 90                  |
+| 35         | 18.75         | 81.25               |
+| 40         | 30            | 70                  |
+| 45         | 43.75         | 56.25               |
+| 50         | 60            | 40                  |
+| 55         | 78.75         | 21.25               |
+| 60         | 100           | 0                   |
 
 ### PP Buff Graph
 
@@ -49,22 +49,22 @@ $ PPTimeRate = \begin{dcases}
 
 ### PP Buff Mapping Table
 
-| $ x_{1} $ | $ a(x_{1}) $ |
-|-----------|--------------|
-| 180       | 100          |
-| 240       | 100          |
-| 300       | 100          |
-| 450       | 105          |
-| 600       | 110          |
-| 900       | 113          |
-| 1200      | 116          |
-| 1500      | 119          |
-| 1800      | 122          |
-| 2400      | 124          |
-| 3000      | 126          |
-| 3600      | 128          |
-| 5400      | 134          |
-| 7200      | 140          |
+| $ x\_{1} $ | $ a(x\_{1}) $ |
+| ---------- | ------------- |
+| 180        | 100           |
+| 240        | 100           |
+| 300        | 100           |
+| 450        | 105           |
+| 600        | 110           |
+| 900        | 113           |
+| 1200       | 116           |
+| 1500       | 119           |
+| 1800       | 122           |
+| 2400       | 124           |
+| 3000       | 126           |
+| 3600       | 128           |
+| 5400       | 134           |
+| 7200       | 140           |
 
 ## Taiko PP
 
@@ -75,7 +75,7 @@ low or very high scroll speed, this also affected by mod usage as well.
 
 We gave extra buff on mania in NC and DT
 
-Tested on map ([Harumaki Gohan - Yakusoku 7.30*](https://osu.ppy.sh/beatmapsets/1258543#mania/2616136))
+Tested on map ([Harumaki Gohan - Yakusoku 7.30\*](https://osu.ppy.sh/beatmapsets/1258543#mania/2616136))
 
 Both using NC and DT on total score 758.078
 

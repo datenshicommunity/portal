@@ -7,11 +7,13 @@ category: events
 author: troke12
 tag: events, anniversary, mania, osu
 ---
+
 Hello tenshi-tachi!
 
 To celebrating our 2nd Anniversary, we are going to make video that all players playing in one map, so we currently need you to vote what map should be featured, the deadline will be on **30 March 2022**.
 
 ## Lists :
+
 - [NIJISANJI - Virtual to Live [Colorful]](https://osu.ppy.sh/beatmapsets/1024346#osu/2142659)
   ![img](https://imgassets.datenshi.pw/kurosawa/956039960450973746/unknown.png)
 - [Owl City & Carly Rae Jepsen - Good Time [Natsu's Insane]](https://osu.ppy.sh/beatmapsets/100019#osu/271848)
@@ -28,4 +30,3 @@ To celebrating our 2nd Anniversary, we are going to make video that all players 
 ## Vote
 
 <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScJVsXdV9wQa3lh1OC2v__qO9otA9gWdF8v9VdUzMMonTA9QQ/viewform?embedded=true" width="640" height="613" marginheight="0" marginwidth="0">Loading…</iframe>
-

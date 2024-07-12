@@ -7,4 +7,5 @@ category: events
 author: troke12
 tag: events, christmas
 ---
+
 Merry Christmas from Datenshi! check #giveaway discord

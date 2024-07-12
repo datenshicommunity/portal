@@ -3,7 +3,7 @@ import React from "react";
 
 function HeaderImage({
   src = "https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png",
-  className
+  className,
 }: {
   src?: string;
   className?: string;

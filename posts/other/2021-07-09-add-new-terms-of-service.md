@@ -7,6 +7,7 @@ category: other
 author: troke12
 tag: other
 ---
+
 We are announced that new terms of service for user who are using Datenshi, its because we are having a issue for some players, so we recommended to all player read the ToS before using Datenshi.
 
 [Terms of Service page](/tos)

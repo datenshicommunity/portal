@@ -7,6 +7,7 @@ category: other
 author: troke12
 tag: other
 ---
+
 Hello everyone! as you know datenshi before using my domain (`troke.id`) literally that domain is very disgusting :p , so i buy new one for datenshi only.
 
 Anyone who are still using `troke.id` for connecting to our server, we recommended to change the domain to `datenshi.pw`.

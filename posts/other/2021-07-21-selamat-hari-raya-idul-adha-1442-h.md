@@ -7,21 +7,16 @@ category: other
 author: troke12
 tag: other, eid
 ---
+
 ## SELAMAT HARI RAYA IDUL ADHA 1442 H
 
-
-
-Semoga Allah memberikan kekuatan serta keikhlasan pada kita, melapangkan rezeki kita agar bisa menyisihkan sebagian dari harta kita untuk berqurban, dan semoga Allah SWT melindungi kita dan menjaga kesehatan kita dikala pandemi seperti ini. 
+Semoga Allah memberikan kekuatan serta keikhlasan pada kita, melapangkan rezeki kita agar bisa menyisihkan sebagian dari harta kita untuk berqurban, dan semoga Allah SWT melindungi kita dan menjaga kesehatan kita dikala pandemi seperti ini.
 
 Jangan lupa untuk mengikuti protokol kesehatan bagi yang melaksanakan sholat Ied di masjid ataupun di lapangan
 
 Semoga doa kita semua dikabulkan oleh Allah SWT, Aamiin.
 
-
-
 ==========================
-
-
 
 ## HAPPY Eid Al-Adha 1442 H
 

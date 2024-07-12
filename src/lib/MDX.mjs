@@ -20,7 +20,17 @@ const NextJSConfig = nodepath.resolve(__dirname, "../../next.config.mjs");
 
 let OriginalFiles = new Set(await fs.readdir(PostsDir, { recursive: true }));
 
-const requiredFrontmatter = ["date", "title", "description", "image", "category", "author", "tag", "slug", "url"]; // slug & url are auto generated *DO NOT ADD MANUALLY*
+const requiredFrontmatter = [
+  "date",
+  "title",
+  "description",
+  "image",
+  "category",
+  "author",
+  "tag",
+  "slug",
+  "url",
+]; // slug & url are auto generated *DO NOT ADD MANUALLY*
 
 const DatenshiURL = "https://datenshi.pw";
 
@@ -39,7 +49,12 @@ async function watchPosts() {
         }
         newFiles.addedFiles.forEach(async (file, _) => {
           if (newFiles.addedFiles.length > 0 && newFiles.removedFiles.length > 0) {
-            console.log("⚙️ File renamed from", chalk.blue(newFiles.removedFiles[_]), "to", chalk.green(file));
+            console.log(
+              "⚙️ File renamed from",
+              chalk.blue(newFiles.removedFiles[_]),
+              "to",
+              chalk.green(file),
+            );
           } else if (newFiles.addedFiles.length > 0 && newFiles.removedFiles.length === 0) {
             console.log("⚙️ File added:", chalk.green(file));
           }
@@ -104,7 +119,9 @@ async function writeRedirects() {
   const match = nextConfigFile.match(nextConfigRegex)[1];
   const redirectConfig = new Set();
 
-  for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
+  for (const file of files.filter(
+    (file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx",
+  )) {
     const f = await fs.readFile(`${RootPagesDir}/${file}`);
     const data = matter(f).data;
     if (data.permalink) {
@@ -117,10 +134,13 @@ async function writeRedirects() {
   }
   const redirectsRegex = /async redirects\(\)\s*{\s*return\s*\[[\s\S]*?\];?\s*},?/g;
   const redirectsFunction = `async redirects() {return [${JSON.stringify(...redirectConfig)}] },`;
-  const nextConfig = match.replace(redirectsRegex, "") + (redirectConfig.size > 0 ? redirectsFunction : "");
+  const nextConfig =
+    match.replace(redirectsRegex, "") + (redirectConfig.size > 0 ? redirectsFunction : "");
   const result = nextConfigFile.replace(match, nextConfig);
 
-  fs.writeFile(NextJSConfig, await prettier.format(result, { parser: "babel" }), { encoding: "utf-8" });
+  fs.writeFile(NextJSConfig, await prettier.format(result, { parser: "babel" }), {
+    encoding: "utf-8",
+  });
 }
 
 async function checkDirectoryExist(dir) {
@@ -142,7 +162,11 @@ async function checkFilesChanges(dir) {
 async function writeFile(from, to) {
   const data = convertHtmlToJsx(await fs.readFile(from, { encoding: "utf8" }));
   try {
-    await fs.writeFile(to, await prettier.format((await convertFrontmatter(data, from)).result, { parser: "mdx" }), { encoding: "utf-8", flag: "w+" });
+    await fs.writeFile(
+      to,
+      await prettier.format((await convertFrontmatter(data, from)).result, { parser: "mdx" }),
+      { encoding: "utf-8", flag: "w+" },
+    );
   } catch (e) {
     console.log(e);
   }
@@ -150,7 +174,9 @@ async function writeFile(from, to) {
 
 async function writeAllFiles() {
   const files = await fs.readdir(`posts/`, { recursive: true });
-  for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
+  for (const file of files.filter(
+    (file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx",
+  )) {
     const to = `${PagesDir}/${file?.split(nodepath.sep)[1]}`.replace(".md", ".mdx");
     await checkDirectoryExist(PagesDir);
     await writeFile(`posts/${toUnix(file)}`, to);
@@ -168,11 +194,19 @@ async function convertFrontmatter(input, path) {
     url: `${DatenshiURL}/blog/${path.split("/")[2].replace(".md", "")}`,
   };
 
-  const missingFrontmatter = requiredFrontmatter.filter((prop) => !frontmatter.hasOwnProperty(prop) || frontmatter[prop] === "" || frontmatter[prop] === null || frontmatter[prop] === undefined);
+  const missingFrontmatter = requiredFrontmatter.filter(
+    (prop) =>
+      !frontmatter.hasOwnProperty(prop) ||
+      frontmatter[prop] === "" ||
+      frontmatter[prop] === null ||
+      frontmatter[prop] === undefined,
+  );
 
   try {
     if (missingFrontmatter.length > 0) {
-      throw new Error(`❌ Missing or has empty values for the following required frontmatter: ${chalk.red.bold(missingFrontmatter.join(", "))} at (file://${PostsDir}${path.replace("posts", "")})`);
+      throw new Error(
+        `❌ Missing or has empty values for the following required frontmatter: ${chalk.red.bold(missingFrontmatter.join(", "))} at (file://${PostsDir}${path.replace("posts", "")})`,
+      );
     }
   } catch (e) {
     return console.error(e);
@@ -181,11 +215,14 @@ async function convertFrontmatter(input, path) {
   const head = [];
   Object.keys(frontmatter).forEach((key, i) => {
     if (key === "date") {
-      const date = new Date(raw.data[key]).toLocaleDateString(Intl.NumberFormat().resolvedOptions().locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+      const date = new Date(raw.data[key]).toLocaleDateString(
+        Intl.NumberFormat().resolvedOptions().locale,
+        {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        },
+      );
       head.push(`export const ${key} = "${date}";`);
     } else {
       head.push(`export const ${key} = "${frontmatter[key]}";`);
@@ -199,7 +236,9 @@ async function convertFrontmatter(input, path) {
 async function writeFrontmatter() {
   const files = await fs.readdir(`posts/`, { recursive: true });
   const results = [];
-  for (const file of files.filter((file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx")) {
+  for (const file of files.filter(
+    (file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx",
+  )) {
     const data = await fs.readFile(`posts/${file}`, { encoding: "utf8" });
     try {
       results.push((await convertFrontmatter(data, `posts/${toUnix(file)}`)).frontmatter);
@@ -207,7 +246,10 @@ async function writeFrontmatter() {
       console.log(e);
     }
   }
-  return await fs.writeFile(FrontmatterDir, JSON.stringify(results), { encoding: "utf8", flag: "w+" });
+  return await fs.writeFile(FrontmatterDir, JSON.stringify(results), {
+    encoding: "utf8",
+    flag: "w+",
+  });
 }
 
 async function deleteDir() {
@@ -222,7 +264,8 @@ async function generateRSS() {
   const posts = JSON.parse(await fs.readFile(FrontmatterDir, { encoding: "utf8" }));
   const feedOptions = {
     title: "DATENSHI",
-    description: "Welcome to our community, we are based from Indonesia and growing community, we have multi gaming community server between osu! and Minecraft, the main community it was osu! private server who it’s the first one in our Country and the sub-community it’s Minecraft with Survival Gamemode, Come and Join Us!",
+    description:
+      "Welcome to our community, we are based from Indonesia and growing community, we have multi gaming community server between osu! and Minecraft, the main community it was osu! private server who it’s the first one in our Country and the sub-community it’s Minecraft with Survival Gamemode, Come and Join Us!",
     site_url: "https://datenshi.pw/",
     pubDate: new Date(),
     generator: "Yohane",
@@ -249,7 +292,12 @@ async function generateRSS() {
 
 export default async function init() {
   console.log("🔎 Watching Markdown from ", chalk.blue.bold(PostsDir));
-  console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
+  console.log(
+    "📝 Successfully write markdown to",
+    chalk.green.bold(PagesDir),
+    "\n📝 Successfully write frontmatter to",
+    chalk.green.bold(FrontmatterDir),
+  );
   writeAllFiles();
   writeRedirects();
   watchLayout();
@@ -266,7 +314,12 @@ if (process.argv[2] === "build") {
   await writeFrontmatter();
   await writeRedirects();
   await generateRSS();
-  console.log("📝 Successfully write markdown to", chalk.green.bold(PagesDir), "\n📝 Successfully write frontmatter to", chalk.green.bold(FrontmatterDir));
+  console.log(
+    "📝 Successfully write markdown to",
+    chalk.green.bold(PagesDir),
+    "\n📝 Successfully write frontmatter to",
+    chalk.green.bold(FrontmatterDir),
+  );
   console.log(chalk.green("✅  Build success!"));
 } else if (process.argv[2] === "clean") {
   console.log(chalk.red("🗑️ Cleaning Markdown..."));

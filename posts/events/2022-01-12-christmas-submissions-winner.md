@@ -7,6 +7,7 @@ category: events
 author: troke12
 tag: events, christmas, submission
 ---
+
 ![gambar](https://imgassets.datenshi.pw/kurosawa/923383621002354698/christmas_event.png)
 Hello tenshi tachi and good morning!, today we are announce that the event for datenshi seasonal submission for christmas it's ended, and yesterday we make a decision and here the list of winners! congratulations guys and thank you for join the event!
 

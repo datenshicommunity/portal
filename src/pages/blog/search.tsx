@@ -17,9 +17,7 @@ function Search() {
       return post.tag.includes(searchValue.slice(1));
     }
 
-    return post.title
-      .toLowerCase()
-      .includes(searchValue!.toLowerCase());
+    return post.title.toLowerCase().includes(searchValue!.toLowerCase());
   });
 
   if (filteredPosts.length === 0) {
@@ -30,8 +28,7 @@ function Search() {
     <main className="max-w-7xl mx-auto px-8 py-4">
       <div className="my-8">
         <h1 className="font-bold text-h3">
-          Search result for{" "}
-          <span className="text-primary-200">{searchValue}</span>
+          Search result for <span className="text-primary-200">{searchValue}</span>
         </h1>
       </div>
       <BlogLists showFilter={false} firstColumn={3} posts={filteredPosts} />
