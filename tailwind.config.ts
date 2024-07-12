@@ -56,6 +56,7 @@ const config: Config = {
         info: "#336FDA",
         warning: "#F6C944",
         danger: "#CA414C",
+        card: "#232526"
       },
       fontSize: {
         //heading

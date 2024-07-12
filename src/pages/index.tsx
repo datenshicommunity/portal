@@ -127,6 +127,7 @@ export default function Home() {
               firstColumn={3}
               limit={3}
               infiniteScroll={false}
+              showTag={true}
             />
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog`}>See more posts</Link>
