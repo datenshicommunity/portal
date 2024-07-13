@@ -7,16 +7,18 @@ category: other
 author: troke12
 tag: other, staff
 ---
+
 Good morning tenshi-tachi! so we want to announce new staff that has been qualified and already in trial mode, but today it's officialy they joined as datenshi staff, here are some of our new staff list!
 
 ## Minecraft Division
+
 - @Mwoya as Mod
 - @Edwin_Shelby as Mod
 
 ## osu! Division
+
 - @Rimusu replacing @[ Ari Knight ] as Moderator
 - @Eilaluth as Whitelist Staff Support
-- @GOD_OF_HORNY  as Whitelist Staff Support
+- @GOD_OF_HORNY as Whitelist Staff Support
 
-
-Once again welcome and enjoy your duty! 
+Once again welcome and enjoy your duty!

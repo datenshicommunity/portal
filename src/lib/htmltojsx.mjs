@@ -24,16 +24,15 @@ export default function convertHtmlToJsx(htmlString) {
   };
 
   // Convert style attribute value to a JavaScript object
-  function convertStyleStringToObject(styleString){
+  function convertStyleStringToObject(styleString) {
     const styles = styleString.split(";").filter(Boolean);
-    const styleObject= {};
+    const styleObject = {};
     styles.forEach((style) => {
       const [property, value] = style.split(":").map((item) => item.trim());
       if (property && value) {
         // Convert property name to camelCase
-        const camelCasedProperty = property.replace(
-          /-([a-z])/g,
-          (match, letter) => letter.toUpperCase(),
+        const camelCasedProperty = property.replace(/-([a-z])/g, (match, letter) =>
+          letter.toUpperCase(),
         );
         styleObject[camelCasedProperty] = value;
       }
@@ -53,9 +52,7 @@ export default function convertHtmlToJsx(htmlString) {
 
     if (p1.toLowerCase() === "style") {
       jsxAttribute += `{${convertStyleStringToObject(p3)}}`;
-    } else if (
-      ["allowfullscreen", "allowtransparency"].includes(p1.toLowerCase())
-    ) {
+    } else if (["allowfullscreen", "allowtransparency"].includes(p1.toLowerCase())) {
       jsxAttribute += `{${p3.toLowerCase() === "true" ? "true" : "false"}}`;
     } else if (!isNaN(parseInt(p3))) {
       jsxAttribute += `{${p3}}`;

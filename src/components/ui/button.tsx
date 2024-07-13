@@ -13,8 +13,7 @@ const buttonVariants = cva(
           "bg-primary-500 text-neutral-light hover:bg-secondary-400 active:bg-primary-400 disabled:bg-neutral-mid",
         outline:
           "border border-primary-50 text-neutral-light hover:bg-primary-50 hover:text-primary-500 disabled:border-neutral-mid disabled:text-neutral-mid",
-        ghost:
-          "text-neutral-light hover:text-primary-200 disabled:text-neutral-mid",
+        ghost: "text-neutral-light hover:text-primary-200 disabled:text-neutral-mid",
       },
       size: {
         default: "py-2 px-5 rounded-xl text-b3",
@@ -42,11 +41,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     );
   },
 );

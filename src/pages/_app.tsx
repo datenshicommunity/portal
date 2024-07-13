@@ -9,17 +9,19 @@ import { OGHead } from "@/components/layout/ogHead";
 export const Head = {
   title: "Datenshi",
   description: "Bringing Games to Everyone’s Life",
-  image: 'https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png',
-  url: 'https://datenshi.pw'
+  image: "https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png",
+  url: "https://datenshi.pw",
 };
 
 export default function App({ Component, pageProps }: AppProps) {
-  return <>
-    <OGHead title={Head.title} description={Head.description} url={Head.url} image={Head.image} />
-    <Navbar />
-    <div className='markdown'>
-      <Component {...pageProps} />
-    </div>
-    <Footer />
-  </>;
+  return (
+    <>
+      <OGHead title={Head.title} description={Head.description} url={Head.url} image={Head.image} />
+      <Navbar />
+      <div className="markdown">
+        <Component {...pageProps} />
+      </div>
+      <Footer />
+    </>
+  );
 }

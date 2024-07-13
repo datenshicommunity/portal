@@ -7,6 +7,7 @@ category: osu
 author: troke12
 tag: osu, submissions
 ---
+
 As you know, we are opening new liveplay submissions for foreigner, before that we are locked to Indonesia only.
 
 ## **Rules**
@@ -16,7 +17,5 @@ You can read all of the criteria and rules on this page (`[<https://osu.datenshi
 ### **Where is the link submissions?**
 
 You can submit your liveplay here (`[<https://forms.gle/rwV18azmt6hfGrCd9>]`)
-
-
 
 Thanks!

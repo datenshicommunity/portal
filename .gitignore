@@ -10,7 +10,7 @@ bun.lockb
 /src/lib/MDXfm.json
 /src/pages/blog/*.mdx
 /public/feed.xml
-
+.eslintcache
 # testing
 /coverage
 

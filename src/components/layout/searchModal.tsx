@@ -9,10 +9,7 @@ interface SpotlightSearchProps {
   handleClose: () => void;
 }
 
-const SpotlightSearch: React.FC<SpotlightSearchProps> = ({
-  isOpen,
-  handleClose,
-}) => {
+const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, handleClose }) => {
   const searchRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [error, setError] = React.useState(false);

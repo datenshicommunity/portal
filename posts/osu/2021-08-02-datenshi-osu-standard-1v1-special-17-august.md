@@ -7,11 +7,12 @@ category: osu
 author: troke12
 tag: osu, standard
 ---
+
 ![logoZ](https://imgassets.datenshi.pw/kurosawa/17_Agustus_Osu.jpg)
 
-| Discord | Mappools | Twitch | Youtube | Registration | Bracket |
-|---|---|:-:|---|---|---|
-| [Link](https://datenshi.pw/discord)  | [Link](https://docs.google.com/spreadsheets/d/1yahybpydOLcO7pAqcCLW_IVetOw_IG8sT0yYcqTImFo/edit?usp=sharing)  | [Link](https://twitch.tv/datenshicommunity) | [Link](https://www.youtube.com/channel/UCKwyGpWAD17sVpKwlRDhisw) | [Link](https://forms.gle/qMxrWGBNt8moTaYm8) | [Link](https://challonge.com/datenshi17std) |
+| Discord                             | Mappools                                                                                                     |                   Twitch                    | Youtube                                                          | Registration                                | Bracket                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ | :-----------------------------------------: | ---------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| [Link](https://datenshi.pw/discord) | [Link](https://docs.google.com/spreadsheets/d/1yahybpydOLcO7pAqcCLW_IVetOw_IG8sT0yYcqTImFo/edit?usp=sharing) | [Link](https://twitch.tv/datenshicommunity) | [Link](https://www.youtube.com/channel/UCKwyGpWAD17sVpKwlRDhisw) | [Link](https://forms.gle/qMxrWGBNt8moTaYm8) | [Link](https://challonge.com/datenshi17std) |
 
 ![tldr](https://imgassets.datenshi.pw/kurosawa/871781929706487858/TLDR.png)
 
@@ -22,12 +23,12 @@ tag: osu, standard
 - No doublebanning and No doublepicking except NM
 - All players will be shuffled by randomly in the bracket
 - No country restriction for this tournament
-- Bracket Stage will have the following format : 
-   - RO16 & Quarterfinals: 1 Ban
-   - Semifinals & Final: 2 Bans
+- Bracket Stage will have the following format :
+  - RO16 & Quarterfinals: 1 Ban
+  - Semifinals & Final: 2 Bans
 - Mappools for each stage will have the following structures:
-   - RO16 & QF: HD3 / HR3 / NM2 / TB1
-   - SF & F: HD2 / HR2 / DT2 / NM3 / TB1
+  - RO16 & QF: HD3 / HR3 / NM2 / TB1
+  - SF & F: HD2 / HR2 / DT2 / NM3 / TB1
 
 ![rules](https://imgassets.datenshi.pw/kurosawa/871781927831617546/RULES.png)
 
@@ -45,7 +46,6 @@ tag: osu, standard
 
 ![schedule](https://imgassets.datenshi.pw/kurosawa/871781933045145640/SCHEDULE.png)
 
-
 - 5 - 10 August 2021 : Open Registration
 - 11 August 2021 : Mapool Showcase
 - 15 August 2021 : RO16
@@ -55,6 +55,7 @@ tag: osu, standard
 ![prizes](https://imgassets.datenshi.pw/kurosawa/871781930704699453/PRIZES.png)
 
 - Winner 1
+
   - Datenshi Donat 3 Months (1x)
   - Steam Wallet IDR 90.000 (1x)
   - Badge

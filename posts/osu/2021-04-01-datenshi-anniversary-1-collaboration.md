@@ -7,6 +7,7 @@ category: osu
 author: troke12
 tag: osu, mania, anniversary
 ---
+
 <iframe width="560" height="315" src="https://www.youtube.com/embed/34efWv34It8" title="YouTube video player" ></iframe>
 
 # Introduction

@@ -10,9 +10,9 @@ tag: minecraft, tutorial
 
 # Claim Land
 
-*Red is for position 1
+\*Red is for position 1
 
-*Blue is for position 2
+\*Blue is for position 2
 
 ![land](https://imgassets.datenshi.pw/kurosawa/844879687649722378/tutorial-claim-land.png)
 
@@ -22,6 +22,7 @@ tag: minecraft, tutorial
 4. After that go to the center of area, and use command `/rp claim`
 
 # Tips
+
 - You can rename the area using `/rp rename`
 - You can manage your land using `/rp flag`
 - You can add member to your land area using `/rp addmember <playername>`

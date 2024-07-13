@@ -7,14 +7,15 @@ category: events
 author: troke12
 tag: events, christmas, submission
 ---
-Hello tenshi tachi! 
 
-### **Datenshi Seasonal submission is back!** 
+Hello tenshi tachi!
 
-Current theme right now is "CHRISTMAS" 
+### **Datenshi Seasonal submission is back!**
+
+Current theme right now is "CHRISTMAS"
 
 Lets submit your best wallpaper or fanart to datenshi and get the free 1 month donat for first place winner!
 
-Winner will be selected by top vote from our staff 
+Winner will be selected by top vote from our staff
 
-join here [https://discord.gg/CGSEJYPB?event=917631667953352794](https://discord.gg/CGSEJYPB?event=917631667953352794 "https\://discord.gg/CGSEJYPB?event=917631667953352794")
+join here [https://discord.gg/CGSEJYPB?event=917631667953352794](https://discord.gg/CGSEJYPB?event=917631667953352794 "https://discord.gg/CGSEJYPB?event=917631667953352794")
