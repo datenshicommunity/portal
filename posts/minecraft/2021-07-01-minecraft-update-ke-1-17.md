@@ -7,27 +7,26 @@ category: minecraft
 author: troke12
 tag: minecraft, update
 ---
-**Server sudah menggunakan versi 1.17!** 
 
-Jadi teman teman sudah bisa menggunakan fitur barunya! Adapun rincian update maintenance kali ini: 
+**Server sudah menggunakan versi 1.17!**
 
-\- **Menghapus plugin ClearLagg**, ucapkan selamat tinggal pada item yang hilang karena clear lag! sekarang menggunakan pembersihan internal server jadi item tetap akan hilang, tetap dalam jangka waktu 5 menit dan akan terhitung jika chunk diload (seharusnya) dan mulai dihitung dari waktu item drop 
+Jadi teman teman sudah bisa menggunakan fitur barunya! Adapun rincian update maintenance kali ini:
 
-\- **Menghapus beberapa plugin yang sudah tidak digunakan** 
+\- **Menghapus plugin ClearLagg**, ucapkan selamat tinggal pada item yang hilang karena clear lag! sekarang menggunakan pembersihan internal server jadi item tetap akan hilang, tetap dalam jangka waktu 5 menit dan akan terhitung jika chunk diload (seharusnya) dan mulai dihitung dari waktu item drop
 
-\- **Menaikkan limit villager per-chunk dari 5 ke 7** 
+\- **Menghapus beberapa plugin yang sudah tidak digunakan**
 
-\- **Menaikkan spawn limit dan spawn rate hewan air** *meski masih cukup kecil ratenya* 
+\- **Menaikkan limit villager per-chunk dari 5 ke 7**
 
-\- dan beberapa optimisasi lain 
+\- **Menaikkan spawn limit dan spawn rate hewan air** _meski masih cukup kecil ratenya_
 
-Untuk Crate Gacha, saat ini plugin masih belum diupdate jadi **CRATE BELUM DAPAT DIGUNAKAN**, dan akan diupdate apabila dari developer plugin sudah mengeluarkan update untuk public 
+\- dan beberapa optimisasi lain
 
-Dan seperti biasa, setiap update pasti ada kemungkinan ada BUG, **jika teman teman menemukan BUG yang berkaitan dengan plugin mohon untuk dilaporkan ke channel #mc-support atau mention staff yang sedan online in-game** 
+Untuk Crate Gacha, saat ini plugin masih belum diupdate jadi **CRATE BELUM DAPAT DIGUNAKAN**, dan akan diupdate apabila dari developer plugin sudah mengeluarkan update untuk public
+
+Dan seperti biasa, setiap update pasti ada kemungkinan ada BUG, **jika teman teman menemukan BUG yang berkaitan dengan plugin mohon untuk dilaporkan ke channel #mc-support atau mention staff yang sedan online in-game**
 
 Sekian dari saya, Selamat Hari Minggu dan Happy Mining!
-
-
 
 ![img](https://imgassets.datenshi.pw/kurosawa/858611971901227008/unknown.png)
 ![img2](https://imgassets.datenshi.pw/kurosawa/858605896379531295/unknown.png)

@@ -1,27 +1,17 @@
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
+import Image from "@/components/ui/image";
 import CardBenefit from "@/components/ui/cardBenefit";
-import {
-  MdOutlineEmojiEvents,
-  MdOutlineGroup,
-  MdOutlineSportsEsports,
-} from "react-icons/md";
+import { MdOutlineEmojiEvents, MdOutlineGroup, MdOutlineSportsEsports } from "react-icons/md";
 import BlogLists from "@/components/layout/blog/blogLists";
-import Posts from "@/lib/MDXfm.json"
+import Posts from "@/lib/MDXfm.json";
 import Link from "next/link";
+import HeaderImage from "@/components/ui/headerImage";
 
 export default function Home() {
   return (
     <main>
       <section className="h-[40rem] relative">
-        <Image
-          alt="Background"
-          src="https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png"
-          fill
-          className="opacity-15 object-cover"
-          quality={50}
-        />
-        <span className="bg-gradient-to-t from-background to-transparent z-10 absolute w-full h-full left-0 top-0" />
+        <HeaderImage className="!top-0" />
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-4 relative z-10">
           <Image
             alt="Logo"
@@ -32,9 +22,7 @@ export default function Home() {
           <h1 className="text-h0 font-bold whitespace-nowrap leading-tight">
             Bringing Games to Everyone’s Life
           </h1>
-          <p className="text-b1">
-            Indonesian gaming community for a wonderful gaming experience{" "}
-          </p>
+          <p className="text-b1">Indonesian gaming community for a wonderful gaming experience </p>
           <Button size="lg">Join our discord</Button>
         </div>
       </section>
@@ -54,30 +42,22 @@ export default function Home() {
             height={280}
             className="absolute -right-28 -top-4 pointer-events-none"
           />
-          <h1 className="text-h1 font-bold">
-            Community for a better experience
-          </h1>
+          <h1 className="text-h1 font-bold">Community for a better experience</h1>
           <div className="grid grid-cols-3 gap-4 w-full">
             <CardBenefit>
               <MdOutlineSportsEsports size={72} />
               <h1 className="text-h2 font-bold leading-none">Game on</h1>
-              <p className="text-b2 font-light">
-                Enjoy your game with Datenshi
-              </p>
+              <p className="text-b2 font-light">Enjoy your game with Datenshi</p>
             </CardBenefit>
             <CardBenefit>
               <MdOutlineGroup size={72} />
               <h1 className="text-h2 font-bold leading-none">Befriend</h1>
-              <p className="text-b2 font-light">
-                Make friends through the community
-              </p>
+              <p className="text-b2 font-light">Make friends through the community</p>
             </CardBenefit>
             <CardBenefit>
               <MdOutlineEmojiEvents size={72} />
               <h1 className="text-h2 font-bold leading-none">Compete</h1>
-              <p className="text-b2 font-light">
-                Join and compete in the events!
-              </p>
+              <p className="text-b2 font-light">Join and compete in the events!</p>
             </CardBenefit>
           </div>
         </div>
@@ -101,8 +81,7 @@ export default function Home() {
           <div className="flex flex-col gap-2 justify-center items-center">
             <h1 className="text-h1 font-bold text-center text-nowrap">Explore the Community</h1>
             <p className="text-b1 text-center">
-              Wondering about the community? Check out our activities to know us
-              better!
+              Wondering about the community? Check out our activities to know us better!
             </p>
             <Button size="lg" className="mt-4">
               Explore Community
@@ -122,12 +101,13 @@ export default function Home() {
             <h1 className="text-h1 font-bold">Check out our news update!</h1>
             <p className="text-b1">Don’t miss the beat and our news!</p>
           </div>
-            <BlogLists
-              posts={Posts}
-              firstColumn={3}
-              limit={3}
-              infiniteScroll={false}
-            />
+          <BlogLists
+            posts={Posts}
+            firstColumn={3}
+            limit={3}
+            infiniteScroll={false}
+            showTag={true}
+          />
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog`}>See more posts</Link>
           </Button>

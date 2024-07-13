@@ -1,32 +1,34 @@
 import { Button } from "@/components/ui/button";
 import { Loading } from "@/components/ui/loading";
-import Image from "next/image";
+import Image from "@/components/ui/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 
 function BlogLists({
-                     posts,
-                     showFilter = true,
-                     firstColumn = 2,
-                     selectCategory = "all",
-                     limit = 8,
-                     infiniteScroll = true
-                   }: {
+  posts,
+  showFilter = true,
+  firstColumn = 2,
+  selectCategory = "all",
+  limit = 8,
+  infiniteScroll = true,
+  showTag = false,
+}: {
   showFilter?: boolean;
   firstColumn?: number;
   selectCategory?: string;
   limit?: number;
   infiniteScroll?: boolean;
+  showTag?: boolean;
   posts: {
-    date: string,
-    title: string,
-    description?: string,
-    image: string,
-    category: string,
-    author: string,
-    tag: string,
-    slug: string
+    date: string;
+    title: string;
+    description?: string;
+    image: string;
+    category: string;
+    author: string;
+    tag: string;
+    slug: string;
   }[];
 }) {
   const [category, setCategory] = useState(selectCategory);
@@ -55,9 +57,7 @@ function BlogLists({
   }, [posts]);
 
   const filteredPosts = posts
-    .filter(
-      (post) => category === "all" || post.category === category
-    )
+    .filter((post) => category === "all" || post.category === category)
     .sort((a, b) => (+a.date < +b.date ? 1 : -1))
     .splice(0, limitPosts);
 
@@ -67,10 +67,7 @@ function BlogLists({
         if (entries[0].isIntersecting) {
           if (
             limitPosts >=
-            posts.filter(
-              (post) =>
-                category === "all" || post.category === category
-            ).length
+            posts.filter((post) => category === "all" || post.category === category).length
           )
             return;
           setLoading(true);
@@ -82,7 +79,7 @@ function BlogLists({
           return () => clearTimeout(timer);
         }
       },
-      { threshold: 1 }
+      { threshold: 1 },
     );
 
     if (observerTarget.current) {
@@ -136,23 +133,19 @@ function BlogLists({
           </Button>
         </div>
       )}
-      <div className="grid grid-cols-12 gap-4">
+      <div className="grid grid-cols-12">
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div
               key={index}
-              className={
-                index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`
-              }
+              className={`${index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`} group hover:bg-card transition-colors duration-300 rounded-2xl`}
             >
-              <Link
-                href={`/blog/${post.slug}`}
-              >
-                <div className="flex flex-col gap-2 mb-10 group">
+              <Link href={`/blog/${post.slug}`}>
+                <div className="flex flex-col gap-2 mb-10 p-4 h-full">
                   <div className="rounded-xl overflow-hidden">
                     <Image
-                      className="aspect-[16/10] object-cover group-hover:scale-110 transition-transform duration-300 ease-out"
-                      key={index}
+                      className="aspect-[16/9] object-cover group-hover:scale-110 duration-300"
+                      key={post.image}
                       alt={post.title}
                       src={post.image}
                       width={index > 1 ? 400 : 600}
@@ -166,17 +159,30 @@ function BlogLists({
                         {
                           year: "numeric",
                           month: "long",
-                          day: "numeric"
-                        }
+                          day: "numeric",
+                        },
                       )}
-                      <span className="ml-2 text-primary-200">
-                        {post.category.toLocaleUpperCase()}
-                      </span>
+                      <Link href={`/blog?q=${post.category}`}>
+                        <span className="ml-2 text-primary-200 hover:underline">
+                          {post.category.toLocaleUpperCase()}
+                        </span>
+                      </Link>
                     </p>
-                    <p className="text-h4 font-bold">
-                      {post.title}
-                    </p>
+                    <p className="text-h4 font-bold truncate">{post.title}</p>
                   </div>
+                  {showTag && (
+                    <div className="flex gap-2 flex-wrap">
+                      {post.tag.split(",").map((el) => (
+                        <Link
+                          className="text-primary-50/80 hover:text-white px-4 py-1 text-b3 font-bold rounded-full border border-primary-50 hover:bg-primary-500 cursor-pointer transition-colors"
+                          key={el}
+                          href={"/blog/search?q=%23" + el.trim()}
+                        >
+                          #{el.trim()}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </Link>
             </div>

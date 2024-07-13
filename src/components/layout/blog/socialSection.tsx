@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { DiscussionEmbed } from "disqus-react";
 import { FaFacebook } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
-import { FacebookShareButton,  TwitterShareButton } from "react-share";
+import { FacebookShareButton, TwitterShareButton } from "react-share";
 import Link from "next/link";
 
 interface DisqusProps {
@@ -14,14 +14,14 @@ interface DisqusProps {
 
 const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
   return (
-    <div className='not-prose'>
+    <div className="not-prose">
       <h2 className="text-h4 mt-6 font-bold">Tags</h2>
       <div className="mt-2 flex flex-wrap gap-3">
-        {tags.split(',').map((el) => (
+        {tags.split(",").map((el) => (
           <Link
             className="text-white/80 hover:text-white px-4 py-1 text-b3 font-bold rounded-full border-2 border-white hover:bg-primary-500 cursor-pointer transition-colors"
             key={el}
-            href={'/blog/search?q=%23'+ el.trim()}
+            href={"/blog/search?q=%23" + el.trim()}
           >
             #{el.trim()}
           </Link>
@@ -31,6 +31,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         <h2 className="text-h4 font-bold">Share</h2>
         <div className="flex gap-4">
           <div className="h-8 w-8">
+
           <FacebookShareButton title="Datenshi" url={'https://datenshidev.netlify.app/blog/' + slug}>
           <FaFacebook size={32} className="hover:text-fuchsia-600"/>
           </FacebookShareButton>

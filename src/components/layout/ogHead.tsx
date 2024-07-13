@@ -2,11 +2,16 @@ import React from "react";
 // eslint-disable-next-line @next/next/no-document-import-in-page
 import Head from "next/head";
 
-export const OGHead = ({ title, description, url, image }: {
-  title: string,
-  description: string,
-  url: string,
-  image: string
+export const OGHead = ({
+  title,
+  description,
+  url,
+  image,
+}: {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
 }) => {
   return (
     <Head>
@@ -32,8 +37,7 @@ export const OGHead = ({ title, description, url, image }: {
       {/*Android Color*/}
       <meta key="color" name="theme-color" content="#141414" />
 
-      <link key='favicon' rel="icon" href="/favicon.ico" type="image/x-icon" />
-
+      <link key="favicon" rel="icon" href="/favicon.ico" type="image/x-icon" />
     </Head>
   );
 };

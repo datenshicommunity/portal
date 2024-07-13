@@ -7,12 +7,12 @@ category: osu
 author: troke12
 tag: osu, waifu
 ---
+
 Hello tenshi-tachi!! we glad to announce that our official bot @YohaneOSU release to public
-You can invite our bot to your discord server! 
+You can invite our bot to your discord server!
 
 Use this link [invite bot](https://datenshi.pw/bot)
 
-
-You can check this link to see list Yohane [commands](https://github.com/osu-datenshi/yohane#general-commands) 
+You can check this link to see list Yohane [commands](https://github.com/osu-datenshi/yohane#general-commands)
 
 Thank you! and have a good day!

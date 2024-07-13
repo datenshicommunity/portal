@@ -14,7 +14,7 @@ HELLO EVERYONE! WE HAVE ONE MORE EVENT FOR ALL MODE!!!!
 
 The event are same as Yohane birthday event, so this is the criteria :
 
-**SCHEDULE** 
+**SCHEDULE**
 
 **Start** : 22 July 2021\
 **End** : 31 July 2021 23:59 UTC+8
@@ -30,7 +30,7 @@ The event are same as Yohane birthday event, so this is the criteria :
 **TAIKO**\
 \
 **Beatmaps** : [Yazawa Nico - Nicopuri Joushi Dou](https://osu.datenshi.pw/b/3105853)\
-**Difficulty** :  \[ONI] (4.79 ⭐) (BPM : 200)\
+**Difficulty** : \[ONI] (4.79 ⭐) (BPM : 200)\
 **Score Mode** : Any \
 **Mods** : Any\
 **Condition** : Just submit your score!

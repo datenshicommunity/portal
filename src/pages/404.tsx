@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/image";
 import Link from "next/link";
 import React from "react";
 
@@ -13,8 +13,7 @@ const Custom404: React.FC = () => {
         <div className="">
           <p className="text-h3 xl:text-h1 2xl:text-[80px] font-bold">Poof! The page is gone</p>
           <p className="text-b2 xl:text-b1 2xl:text-[30px] mt-4">
-            Seems like Yohane can&rsquo;t find the page you&rsquo;re looking
-            for...
+            Seems like Yohane can&rsquo;t find the page you&rsquo;re looking for...
           </p>
         </div>
         <div className="">
@@ -38,7 +37,7 @@ const Custom404: React.FC = () => {
           src="/static/images/yohane-nyasar.gif"
           height={0}
           width={0}
-          className="w-full h-auto"          
+          className="w-full h-auto"
           alt="yohane nyasar"
           unoptimized
           priority

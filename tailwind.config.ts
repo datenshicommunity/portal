@@ -14,12 +14,11 @@ const config: Config = {
       //   "8xl": "1440px",
       // },
       fontFamily: {
-        'exo': ['Exo Variable', 'sans-serif'],
+        exo: ["Exo Variable", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       colors: {
         primary: {
@@ -56,6 +55,7 @@ const config: Config = {
         info: "#336FDA",
         warning: "#F6C944",
         danger: "#CA414C",
+        card: "#232526",
       },
       fontSize: {
         //heading
