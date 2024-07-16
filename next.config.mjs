@@ -32,7 +32,7 @@ const nextConfig = {
       },
     ],
   },
-  async redirects() {
+  redirects() {
     return [
       {
         source: "/youtube",
