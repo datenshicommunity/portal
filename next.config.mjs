@@ -36,8 +36,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: "/youtube",
-        destination: "https://www.youtube.com/channel/UCKwyGpWAD17sVpKwlRDhisw",
+        source: "/discord",
+        destination: "https://discord.com/invite/mPJWMYmsFw",
         permanent: true,
       },
     ];
