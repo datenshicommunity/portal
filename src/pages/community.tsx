@@ -62,7 +62,7 @@ export default function Community() {
       <section>
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16 mt-20">
           <div className="flex flex-col items-center">
-            <h1 className="text-h1 font-bold">Moments in Datenshi</h1>
+            <h1 className="text-h1 font-bold py-3">Moments in Datenshi</h1>
             <div className="flex flex-row gap-4">
               <div className="border rounded-[16px] w-[608px] h-[321px]"></div>
               <div className="border rounded-[16px] w-[608px] h-[321px]"></div>
@@ -99,7 +99,7 @@ export default function Community() {
           objectFit="cover"
           className="-z-10 opacity-10"
         />
-        <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6">
+        <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6 mt-14">
           <h1 className="text-h1 font-bold whitespace-nowrap leading-tight">Ready to Game On?</h1>
           <a href="/discord">
             <Button size="lg">
