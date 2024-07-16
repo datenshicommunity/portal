@@ -132,8 +132,8 @@ async function writeRedirects() {
       });
     }
   }
-  const redirectsRegex = /async redirects\(\)\s*{\s*return\s*\[[\s\S]*?\];?\s*},?/g;
-  const redirectsFunction = `async redirects() {return [${JSON.stringify(...redirectConfig)}] },`;
+  const redirectsRegex = /redirects\(\)\s*{\s*return\s*\[[\s\S]*?\];?\s*},?/g;
+  const redirectsFunction = `redirects() {return [${JSON.stringify(...redirectConfig)}] },`;
   const nextConfig =
     match.replace(redirectsRegex, "") + (redirectConfig.size > 0 ? redirectsFunction : "");
   const result = nextConfigFile.replace(match, nextConfig);
