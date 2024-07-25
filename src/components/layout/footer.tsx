@@ -9,13 +9,42 @@ import { FaYoutube } from "react-icons/fa6";
 const Footer = () => {
   return (
     <nav className="bg-neutral-800 flex-justify-center">
-      <div className="lg:px-10 xl:max-w-7xl xl:max-w-5xl 2xl:w-11/12 xl:mx-auto xl:px-0 h-full flex flex-col gap-32 py-10 pb-2 ">
-        <div className="grid grid-cols-6 gap-6">
+      <div className="max-w-7xl w-11/12 h-full flex flex-col pt-10 px-8 pb-2 gap-16 md:px-10 md:mx-auto md:gap-32">
+        <div className="flex flex-col gap-2 md:hidden">
+          <div className="flex gap-5">
+            <Link
+              href="https://www.facebook.com/datenshigamesid"
+              className="aspect-square fa6 hover:text-fuchsia-600"
+            >
+              <FaFacebook size={32} />
+            </Link>
+            <Link
+              href="https://x.com/datenshi_org"
+              className="aspect-square hover:text-fuchsia-600"
+            >
+              <FaXTwitter size={32} />
+            </Link>
+            <Link
+              href="https://www.youtube.com/@datenshicommunity"
+              className="aspect-square hover:text-fuchsia-600"
+            >
+              <FaYoutube size={32} />
+            </Link>
+            <Link
+              href="https://github.com/datenshicommunity"
+              className="aspect-square hover:text-fuchsia-600"
+            >
+              <FaGithub size={32} />
+            </Link>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-6 md:gap-6">
           <Image
             alt="Logo"
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
             width={120}
             height={120}
+            className="hidden md:block"
           />
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Community</h4>
@@ -74,7 +103,7 @@ const Footer = () => {
               Ko-fi
             </Link>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex-col gap-2 hidden md:flex">
             <h4 className="text-h4 font-bold">Follow us!</h4>
             <div className="flex gap-2">
               <Link
