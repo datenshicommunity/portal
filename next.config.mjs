@@ -32,15 +32,6 @@ const nextConfig = {
       },
     ],
   },
-  redirects() {
-    return [
-      {
-        source: "/youtube",
-        destination: "https://www.youtube.com/channel/UCKwyGpWAD17sVpKwlRDhisw",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default withMDX(nextConfig);
