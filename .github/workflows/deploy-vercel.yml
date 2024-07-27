@@ -1,7 +1,9 @@
-name: Deploy CI
+name: Deploy to Vercel
 on:
   push:
     branches: [development]
+  pull_request:
+    types: [opened, synchronize, reopened]
 jobs:
   deploy:
     runs-on: ubuntu-latest
