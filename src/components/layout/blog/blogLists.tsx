@@ -138,7 +138,8 @@ function BlogLists({
           filteredPosts.map((post, index) => (
             <div
               key={index}
-              className={`${index > 1 ? "col-span-4" : `col-span-${12 / firstColumn}`} group hover:bg-card transition-colors duration-300 rounded-2xl`}
+              style={{ gridColumn: `span ${index > 1 ? 4 : 12 / firstColumn}` }}
+              className="group hover:bg-card transition-colors duration-300 rounded-2xl"
             >
               <Link href={`/blog/${post.slug}`}>
                 <div className="flex flex-col gap-2 mb-10 p-4 h-full">
