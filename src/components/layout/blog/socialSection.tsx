@@ -32,7 +32,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         <div className="flex gap-4">
           <div className="h-8 w-8">
 
-          <FacebookShareButton hashtag={"#DatenshiOsu"} url={'https://datenshidev.netlify.app/blog/' + slug}>
+          <FacebookShareButton hashtag={"#DatenshiOsu"} url={'https://portaldev.datenshi.pw/blog/' + slug}>
           <FaFacebook size={32} className="hover:text-fuchsia-600"/>
           </FacebookShareButton>
 
