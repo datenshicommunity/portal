@@ -38,8 +38,8 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
 
           </div>
           <div className="h-8 w-8">
-          <TwitterShareButton hashtags={["Datenshi", "Osu"]} url={'https://datenshidev.netlify.app/blog/' + slug}>
-          <FaXTwitter size={32} className="hover:text-fuchsia-600" />
+          <TwitterShareButton hashtags={["Datenshi", "Osu"]} url={'https://portaldev.datenshi.pw/blog/' + slug}>
+          <FaXTwitter size={32} className="hover:text-fuchsia-600" />pp/
           </TwitterShareButton> 
         
           
@@ -51,7 +51,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         <DiscussionEmbed
           shortname="datenshicommunity"
           config={{
-            url: "https://datenshidev.netlify.app/blog/" + slug,
+            url: "https://portaldev.datenshi.pw/blog/" + slug,
             identifier: slug,
             title: title,
           }}
