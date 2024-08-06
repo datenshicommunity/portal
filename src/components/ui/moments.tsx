@@ -87,8 +87,8 @@ export default function Moments() {
                             height={1100}
                             style={{ objectFit: 'cover' }}
                         />
-                        <h1 className="text-h4 text-center py-2">{images[currentIndex].title}</h1>
-                        <p className="text-b4 text-center pb-4">{images[currentIndex].description}</p>
+                        <h1 className="text-b1 text-center py-2">{images[currentIndex].title}</h1>
+                        <p className="text-b2 text-center pb-4">{images[currentIndex].description}</p>
                         <Button className="place-self-end text-b4 rounded-[15px]" onClick={handleNextClick}>Next</Button>
                     </div>
                 </div>
