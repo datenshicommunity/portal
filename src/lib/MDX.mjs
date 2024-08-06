@@ -90,58 +90,60 @@ async function watchLayout() {
   }
 }
 
-async function watchRedirects() {
-  try {
-    const watcher = fs.watch(RootPagesDir);
-    for await (const event of watcher) {
-      if (event.filename.endsWith(".mdx") || event.filename.endsWith(".md")) {
-        if (event.eventType === "change") {
-          const f = await fs.readFile(`${RootPagesDir}/${event.filename}`);
-          const data = matter(f).data;
-          if (data.permalink) {
-            console.log("⚙️ Redirects has been changed,", chalk.blue("Reloading..."));
-            writeRedirects();
-          }
-        } else if (event.eventType === "rename") {
-          writeRedirects();
-        }
-      }
-    }
-  } catch (e) {
-    console.error(e);
-  }
-}
+//NOTE - NOT USED (Netlify only)
 
-async function writeRedirects() {
-  const files = await fs.readdir(RootPagesDir);
-  const nextConfigFile = await fs.readFile(NextJSConfig, { encoding: "utf-8" });
-  const nextConfigRegex = /const nextConfig\s*=\s*{([\s\S]*?)\n}/;
-  const match = nextConfigFile.match(nextConfigRegex)[1];
-  const redirectConfig = new Set();
+// async function watchRedirects() {
+//   try {
+//     const watcher = fs.watch(RootPagesDir);
+//     for await (const event of watcher) {
+//       if (event.filename.endsWith(".mdx") || event.filename.endsWith(".md")) {
+//         if (event.eventType === "change") {
+//           const f = await fs.readFile(`${RootPagesDir}/${event.filename}`);
+//           const data = matter(f).data;
+//           if (data.permalink) {
+//             console.log("⚙️ Redirects has been changed,", chalk.blue("Reloading..."));
+//             writeRedirects();
+//           }
+//         } else if (event.eventType === "rename") {
+//           writeRedirects();
+//         }
+//       }
+//     }
+//   } catch (e) {
+//     console.error(e);
+//   }
+// }
 
-  for (const file of files.filter(
-    (file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx",
-  )) {
-    const f = await fs.readFile(`${RootPagesDir}/${file}`);
-    const data = matter(f).data;
-    if (data.permalink) {
-      redirectConfig.add({
-        source: data.permalink,
-        destination: data.redirect_to,
-        permanent: true,
-      });
-    }
-  }
-  const redirectsRegex = /async redirects\(\)\s*{\s*return\s*\[[\s\S]*?\];?\s*},?/g;
-  const redirectsFunction = `async redirects() {return [${JSON.stringify(...redirectConfig)}] },`;
-  const nextConfig =
-    match.replace(redirectsRegex, "") + (redirectConfig.size > 0 ? redirectsFunction : "");
-  const result = nextConfigFile.replace(match, nextConfig);
+// async function writeRedirects() {
+//   const files = await fs.readdir(RootPagesDir);
+//   const nextConfigFile = await fs.readFile(NextJSConfig, { encoding: "utf-8" });
+//   const nextConfigRegex = /const nextConfig\s*=\s*{([\s\S]*?)\n}/;
+//   const match = nextConfigFile.match(nextConfigRegex)[1];
+//   const redirectConfig = new Set();
 
-  fs.writeFile(NextJSConfig, await prettier.format(result, { parser: "babel" }), {
-    encoding: "utf-8",
-  });
-}
+//   for (const file of files.filter(
+//     (file) => nodepath.extname(file) === ".md" || nodepath.extname(file) === ".mdx",
+//   )) {
+//     const f = await fs.readFile(`${RootPagesDir}/${file}`);
+//     const data = matter(f).data;
+//     if (data.permalink) {
+//       redirectConfig.add({
+//         source: data.permalink,
+//         destination: data.redirect_to,
+//         permanent: true,
+//       });
+//     }
+//   }
+//   const redirectsRegex = /redirects\(\)\s*{\s*return\s*\[[\s\S]*?\];?\s*},?/g;
+//   const redirectsFunction = `redirects() {return [${JSON.stringify(...redirectConfig)}] },`;
+//   const nextConfig =
+//     match.replace(redirectsRegex, "") + (redirectConfig.size > 0 ? redirectsFunction : "");
+//   const result = nextConfigFile.replace(match, nextConfig);
+
+//   fs.writeFile(NextJSConfig, await prettier.format(result, { parser: "babel" }), {
+//     encoding: "utf-8",
+//   });
+// }
 
 async function checkDirectoryExist(dir) {
   if (existsSync(dir)) {
@@ -299,10 +301,10 @@ export default async function init() {
     chalk.green.bold(FrontmatterDir),
   );
   writeAllFiles();
-  writeRedirects();
+  // writeRedirects();
   watchLayout();
   watchPosts();
-  watchRedirects();
+  // watchRedirects();
   await writeFrontmatter();
   await generateRSS();
 }
@@ -312,7 +314,7 @@ if (process.argv[2] === "build") {
   await deleteDir();
   await writeAllFiles();
   await writeFrontmatter();
-  await writeRedirects();
+  // await writeRedirects();
   await generateRSS();
   console.log(
     "📝 Successfully write markdown to",

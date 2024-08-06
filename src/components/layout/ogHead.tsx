@@ -17,8 +17,8 @@ export const OGHead = ({
     <Head>
       {/*Primary Meta Tags */}
       <title key="title">{title}</title>
-      <meta key="title" name="title" content={title} />
-      <meta key="description" name="description" content={description} />
+      <meta key="meta:title" name="title" content={title} />
+      <meta key="meta:description" name="description" content={description} />
 
       {/*/!*Open Graph / Facebook*!/*/}
       <meta key="og:type" property="og:type" content="website" />

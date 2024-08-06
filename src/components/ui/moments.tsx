@@ -60,7 +60,7 @@ export default function Moments() {
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75"
                     onClick={handleOverlayClick}
                 >
-                    <div className="border border-2 border-neutral-dark rounded-[20px] p-10 flex flex-col justify-center w-3/6 bg-card">
+                    <div className="border-2 border-neutral-dark rounded-[20px] p-10 flex flex-col justify-center w-3/6 bg-card">
                         <Image
                             src={modalContent.src}
                             className="rounded-[16px] w-[608px] h-[321px] m-auto"
