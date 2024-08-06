@@ -65,12 +65,7 @@ export default function Community() {
           <div className="flex flex-col items-center">
             <h1 className="text-h1 font-bold py-3">Moments in Datenshi</h1>
             <div className="flex flex-row gap-4">
-
-              {/* TODO / Modal*/}
-              {/* <div className="border rounded-[16px] w-[608px] h-[321px]"></div>
-              <div className="border rounded-[16px] w-[608px] h-[321px]"></div> */}
               <Moments />
-              
             </div>
           </div>
         </div>
