@@ -28,7 +28,7 @@ export default function Community() {
             <Button size="lg">Discover Datenshi</Button>
           </Link>
         </div>
-        <div className="relative max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16 z-10">
+        <div className="relative max-w-7xl px-8 mx-auto flex flex-col items-center gap-8 py-16 z-10">
           <div className="grid grid-cols-3 gap-4 w-full">
             <div className="flex items-center gap-3 flex-col">
               <h1 className="text-h2 font-bold leading-none">Main Community</h1>

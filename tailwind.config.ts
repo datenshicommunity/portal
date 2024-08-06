@@ -99,11 +99,26 @@ const config: Config = {
       },
       animation: {
         bouncyy: "bouncyy 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite",
+        fadeIn: 'fadeIn 0.3s forwards',
+        fadeOut: 'fadeOut 0.3s forwards',
+        slideUp: 'slideUp 0.3s forwards',
       },
       keyframes: {
         bouncyy: {
           "0%, 100%": { transform: "scaleY(1) scaleX(1)" },
           "50%": { transform: "scaleY(0.85) scale(0.9)" },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        fadeOut: {
+          '0%': { opacity: '1' },
+          '100%': { opacity: '0' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(100%)' },
+          '100%': { transform: 'translateY(0)' },
         },
       },
     },
