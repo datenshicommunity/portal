@@ -81,10 +81,10 @@ export default function Community() {
                 </Button>
                 </Link>
               </div>
-              <div className="border rounded-[16px] w-[608px] h-[321px]">
+              <div className="w-[608px] h-[321px]">
                 <iframe
                   src="https://www.youtube.com/embed/8snOfti9dsQ"
-                  className="size-full"
+                  className="size-full overflow-hidden rounded-[16px]"
                 ></iframe>
               </div>
             </div>
