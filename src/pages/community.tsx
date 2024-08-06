@@ -24,9 +24,9 @@ export default function Community() {
         <div className="max-w-7xl px-8 mx-auto flex flex-col justify-center items-center gap-5 relative z-10 py-[70px]">
           <h1 className="text-h0 font-bold whitespace-nowrap leading-tight">Inside Datenshi</h1>
           <p className="text-b1">Discover what is inside our community! </p>
-          <a href="/discord">
+          <Link href={"/discord"}>
             <Button size="lg">Discover Datenshi</Button>
-          </a>
+          </Link>
         </div>
         <div className="relative max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16 z-10">
           <div className="grid grid-cols-3 gap-4 w-full">
@@ -75,11 +75,11 @@ export default function Community() {
               <div className="w-[608px] h-[258px] flex items-center justify-center flex-col">
                 <h1 className="text-[49px] font-bold text-center">Curious with our game play?</h1>
                 <h1 className="text-{25px}">Check out our videos on YouTube!</h1>
-                <a href="/youtube">
+                <Link href={"/youtube"}>
                 <Button size="lg" className="mt-8">
               Go to YouTube
                 </Button>
-                </a>
+                </Link>
               </div>
               <div className="border rounded-[16px] w-[608px] h-[321px]">
                 <iframe
@@ -101,12 +101,12 @@ export default function Community() {
         />
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6 mt-14">
           <h1 className="text-h1 font-bold whitespace-nowrap leading-tight">Ready to Game On?</h1>
-          <a href="/discord">
+          <Link href={"/discord"}>
             <Button size="lg">
               <FaDiscord size={20} className="mr-2" />
               I&apos;m ready
             </Button>
-          </a>
+          </Link>
         </div>
       </section>
     </main>

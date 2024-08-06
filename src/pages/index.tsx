@@ -23,10 +23,10 @@ export default function Home() {
             Bringing Games to Everyone’s Life
           </h1>
           <p className="text-b1">Indonesian gaming community for a wonderful gaming experience </p>
-          <a href="/discord">
+          <Link href={"/discord"}>
           <Button size="lg">Join our discord
             </Button>
-            </a>
+            </Link>
         </div>
       </section>
       <section>
@@ -86,11 +86,11 @@ export default function Home() {
             <p className="text-b1 text-center">
               Wondering about the community? Check out our activities to know us better!
             </p>
-            <a href="/community">
+            <Link href={"/community"}>
             <Button size="lg" className="mt-4">
               Explore Community
             </Button>
-            </a>    
+            </Link>    
           </div>
           <Image
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/community.png"
@@ -130,9 +130,9 @@ export default function Home() {
           <h1 className="text-h1 font-bold whitespace-nowrap leading-tight">
             Join the fun with Datenshi!
           </h1>
-          <a href="/discord">
+          <Link href={"/discord"}>
           <Button size="lg">I&apos;m ready</Button>
-          </a>
+          </Link>
         </div>
       </section>
     </main>
