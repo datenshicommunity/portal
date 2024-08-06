@@ -69,12 +69,12 @@ export default function Community() {
             </div>
           </div>
         </div>
-        <div className="max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8">
+        <div className="max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16">
           <div className="flex flex-col items-center">
             <div className="flex flex-row gap-4">
               <div className="w-[608px] h-[258px] flex items-center justify-center flex-col">
-                <h1 className="text-[49px] font-bold text-center">Curious with our game play?</h1>
-                <h1 className="text-{25px}">Check out our videos on YouTube!</h1>
+                <h1 className="text-h1 font-bold text-center">Curious with our game play?</h1>
+                <h4 className="text-h4">Check out our videos on YouTube!</h4>
                 <Link href={"/youtube"}>
                 <Button size="lg" className="mt-8">
               Go to YouTube
