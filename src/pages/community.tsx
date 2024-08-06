@@ -7,6 +7,7 @@ import BlogLists from "@/components/layout/blog/blogLists";
 import Posts from "@/lib/MDXfm.json";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
+import Moments from "@/components/ui/moments";
 
 export default function Community() {
   return (
@@ -64,8 +65,12 @@ export default function Community() {
           <div className="flex flex-col items-center">
             <h1 className="text-h1 font-bold py-3">Moments in Datenshi</h1>
             <div className="flex flex-row gap-4">
-              <div className="border rounded-[16px] w-[608px] h-[321px]"></div>
-              <div className="border rounded-[16px] w-[608px] h-[321px]"></div>
+
+              {/* TODO / Modal*/}
+              {/* <div className="border rounded-[16px] w-[608px] h-[321px]"></div>
+              <div className="border rounded-[16px] w-[608px] h-[321px]"></div> */}
+              <Moments />
+              
             </div>
           </div>
         </div>
@@ -83,7 +88,7 @@ export default function Community() {
               </div>
               <div className="border rounded-[16px] w-[608px] h-[321px]">
                 <iframe
-                  src="https://youtu.be/8snOfti9dsQ?si=mwefCpIEwY5d7kxx"
+                  src="https://www.youtube.com/embed/8snOfti9dsQ"
                   className="size-full"
                 ></iframe>
               </div>
