@@ -37,7 +37,7 @@ export default function Moments() {
                     title: "Datenshi x TACHI MACHI",
                     description: "osu! Community Surabaya introducing osu! and Datenshi's Server in TACHI MACHI event by @historia.id and @clairetravelingproject"
                 })}
-                className="border rounded-[16px] w-[608px] h-[321px]"
+                className="border rounded-[16px] w-[608px] h-[321px] text-b3"
                 alt="moment"
                 height={1100}
                 width={1100}
@@ -49,7 +49,7 @@ export default function Moments() {
                     title: "Datenshi Meet & Greet - Lippo Mall Kuta, Bali",
                     description: "A small gathering with osu!ers Bali and Datenshi on November 2021. Take place at Lippo Mall Kuta, Bali, we have a lot of fun!"
                 })}
-                className="border rounded-[16px] w-[608px] h-[321px]"
+                className="border rounded-[16px] w-[608px] h-[321px] text-b3"
                 alt="moment"
                 height={1100}
                 width={1100}
@@ -60,15 +60,15 @@ export default function Moments() {
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75"
                     onClick={handleOverlayClick}
                 >
-                    <div className="border-2 border-neutral-dark rounded-[20px] p-10 flex flex-col justify-center w-3/6 bg-card">
+                    <div className="border-2 border-neutral-dark rounded-[20px] p-10 flex flex-col justify-center w-[350px] h-[437px] bg-card">
                         <Image
                             src={modalContent.src}
-                            className="rounded-[16px] w-[608px] h-[321px] m-auto"
+                            className="rounded-[16px] w-[301px] h-[179px] m-auto"
                             alt="moment"
                             width={1100}
                             height={1100}
                         />
-                        <h1 className="text-h1 text-center py-3">{modalContent.title}</h1>
+                        <h1 className="text-b2 text-center py-2">{modalContent.title}</h1>
                         <p className="text-center pb-4">{modalContent.description}</p>
                         <Link className="place-self-end" href={"#"}><Button>Next</Button></Link>
                     </div>

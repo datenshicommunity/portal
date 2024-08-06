@@ -65,10 +65,12 @@ const config: Config = {
         h3: "31px",
         h4: "25px",
         //body
-        b1: "20px",
-        b2: "16px",
-        b3: "13px",
-        b4: "10px",
+        b1: "28px",
+        b2: "24px",
+        b3: "20px",
+        b4: "16px",
+        b5: "13px",
+        b6: "10px",
       },
       typography: {
         DEFAULT: {
