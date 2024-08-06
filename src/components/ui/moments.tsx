@@ -89,7 +89,7 @@ export default function Moments() {
                         />
                         <h1 className="text-b1 font-bold text-center py-2">{images[currentIndex].title}</h1>
                         <p className="text-b2 text-center pb-4">{images[currentIndex].description}</p>
-                        <Button className="place-self-end text-b4 rounded-[15px]" onClick={handleNextClick}>Next</Button>
+                        <Button className="place-self-end text-b4 rounded-[12px]" onClick={handleNextClick}>Next</Button>
                     </div>
                 </div>
             )}
