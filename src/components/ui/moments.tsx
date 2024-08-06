@@ -34,25 +34,25 @@ export default function Moments() {
                 src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/CommunityImage-1.jpg"
                 onClick={() => toggleModal({
                     src: "https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/CommunityImage-1.jpg",
-                    title: "Community Match 1",
-                    description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus quaerat cumque magnam ab praesentium laborum nulla quod."
+                    title: "Datenshi x TACHI MACHI",
+                    description: "osu! Community Surabaya introducing osu! and Datenshi's Server in TACHI MACHI event by @historia.id and @clairetravelingproject"
                 })}
                 className="border rounded-[16px] w-[608px] h-[321px]"
                 alt="moment"
-                height={200}
-                width={200}
+                height={1100}
+                width={1100}
             />
             <Image
                 src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/CommunityImage-2.jpg"
                 onClick={() => toggleModal({
                     src: "https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/CommunityImage-2.jpg",
-                    title: "Community Match 2",
-                    description: "Another description for the second image."
+                    title: "Datenshi Meet & Greet - Lippo Mall Kuta, Bali",
+                    description: "A small gathering with osu!ers Bali and Datenshi on November 2021. Take place at Lippo Mall Kuta, Bali, we have a lot of fun!"
                 })}
                 className="border rounded-[16px] w-[608px] h-[321px]"
                 alt="moment"
-                height={200}
-                width={200}
+                height={1100}
+                width={1100}
             />
 
             {isModalOpen && modalContent && (
@@ -65,8 +65,8 @@ export default function Moments() {
                             src={modalContent.src}
                             className="rounded-[16px] w-[608px] h-[321px] m-auto"
                             alt="moment"
-                            width={310}
-                            height={179}
+                            width={1100}
+                            height={1100}
                         />
                         <h1 className="text-h1 text-center py-3">{modalContent.title}</h1>
                         <p className="text-center pb-4">{modalContent.description}</p>
