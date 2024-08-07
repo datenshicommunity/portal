@@ -78,18 +78,20 @@ export default function Moments() {
                     className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 ${modalClass}`}
                     onClick={handleOverlayClick}
                 >
-                    <div className="border border-neutral-dark rounded-[20px] p-5 flex flex-col justify-center w-[350px] h-auto bg-card">
-                        <Image
-                            src={images[currentIndex].src}
-                            className="rounded-[16px] w-[301px] h-[179px] m-auto"
-                            alt="moment"
-                            width={1100}
-                            height={1100}
-                            style={{ objectFit: 'cover' }}
-                        />
+                    <div className="border border-neutral-dark rounded-[20px] flex flex-col justify-center w-[350px] h-auto bg-card p-5">
+                        <div className="">
+                            <Image
+                                src={images[currentIndex].src}
+                                className="rounded-[8px] w-[301px] h-[179px] m-auto"
+                                alt="moment"
+                                width={500}
+                                height={500}
+                                style={{ objectFit: 'cover' }}
+                            />
+                        </div>
                         <h1 className="text-b1 font-bold text-center py-2">{images[currentIndex].title}</h1>
                         <p className="text-b2 text-center pb-4">{images[currentIndex].description}</p>
-                        <Button className="place-self-end text-b4 rounded-[12px]" onClick={handleNextClick}>Next</Button>
+                        <Button className="place-self-end text-b3 font-bold rounded-[12px]" onClick={handleNextClick}>Next</Button>
                     </div>
                 </div>
             )}
