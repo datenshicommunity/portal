@@ -5,10 +5,9 @@ import HeaderImage from "@/components/ui/headerImage";
 
 const Custom404: React.FC = () => {
     return (
-        <main className="flex flex-row my-32">
-            <HeaderImage className="" />
-            <div className="basis-1/12"></div>
-            <div className="basis-10/12 flex">
+        <main className="max-w-7xl h-screen mx-auto flex flex-row justify-center">
+            <HeaderImage className="!top-0" />
+            <div className="grow flex flex-row mx-[100px] my-[80px]">
                 <div className="basis-1/2 flex flex-col place-content-center gap-12">
                     <div className="flex flex-col">
                         <div className="items-center flex gap-3 mb-8">
@@ -34,10 +33,13 @@ const Custom404: React.FC = () => {
                             Community
                         </Link>
                         <Link href="blog" className="text-b2 mt-3 hover:text-primary-200">
-                            Blog
+                            Blogs
                         </Link>
-                        <Link href="about" className="text-b2 mt-3 hover:text-primary-200">
-                            About
+                        <Link href="#" className="text-b2 mt-3 hover:text-primary-200">
+                            Random Article 1
+                        </Link>
+                        <Link href="#" className="text-b2 mt-3 hover:text-primary-200">
+                            Random Article 2
                         </Link>
                     </div>
                 </div>
@@ -51,7 +53,6 @@ const Custom404: React.FC = () => {
                     />
                 </div>
             </div>
-            <div className="basis-1/12"></div>
         </main>
     );
 };
