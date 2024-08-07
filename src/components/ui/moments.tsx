@@ -67,7 +67,7 @@ export default function Moments() {
                         className="transition-transform duration-300 transform group-hover:scale-105"
                         style={{ objectFit: 'cover' }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent to-40% opacity-0 group-hover:opacity-100 transition-opacity duration-300  group-hover:animate-slideUp flex items-end justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent to-40% opacity-0 group-hover:opacity-100 transition-opacity duration-300 group-hover:animate-slideUp flex items-end justify-center">
                         <h1 className="text-h1 text-xl py-4">{image.title}</h1>
                     </div>
                 </div>
@@ -78,19 +78,21 @@ export default function Moments() {
                     className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 ${modalClass}`}
                     onClick={handleOverlayClick}
                 >
-                    <div className="border border-neutral-dark rounded-[20px] flex flex-col justify-center w-[350px] h-auto bg-card p-5">
-                        <div className="">
+                    <div className="border border-neutral-dark rounded-[20px] flex flex-col justify-center w-[888px] h-[639px] bg-card p-5">
+                        <div className="relative w-full h-full flex items-center justify-center">
                             <Image
                                 src={images[currentIndex].src}
-                                className="rounded-[8px] w-[301px] h-[179px] m-auto"
+                                className="rounded-[8px] max-w-full max-h-full"
                                 alt="moment"
-                                width={500}
-                                height={500}
+                                fill
                                 style={{ objectFit: 'cover' }}
                             />
                         </div>
-                        <h1 className="text-b1 font-bold text-center py-2">{images[currentIndex].title}</h1>
-                        <p className="text-b2 text-center pb-4">{images[currentIndex].description}</p>
+                        <div className="mx-8">
+                            <h1 className="text-h4 font-bold text-center py-2">{images[currentIndex].title}</h1>
+                            <p className="text-b1 text-center pb-4">{images[currentIndex].description}</p>
+                        </div>
+
                         <Button className="place-self-end text-b3 font-bold rounded-[12px]" onClick={handleNextClick}>Next</Button>
                     </div>
                 </div>
