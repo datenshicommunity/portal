@@ -36,6 +36,7 @@ const Custom404: React.FC = () => {
                         width={445}
                         className="max-w-full max-h-full object-contain"
                         alt="yohane nyasar"
+                        unoptimized
                     />
                 </div>
             </div>
