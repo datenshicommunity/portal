@@ -34,11 +34,11 @@ export default function Moments() {
             setTimeout(() => {
                 setIsModalOpen(false);
                 setModalClass('');
-            }, 300); // Duration of the fade-out animation
+            }, 300);
         } else {
-            setCurrentIndex(index);
             setIsModalOpen(true);
             setModalClass('animate-fadeIn');
+            setCurrentIndex(index);
         }
     };
 
@@ -46,10 +46,6 @@ export default function Moments() {
         if (e.target === e.currentTarget) {
             toggleModal();
         }
-    };
-
-    const handleNextClick = () => {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
     };
 
     return (
@@ -67,7 +63,7 @@ export default function Moments() {
                         className="transition-transform duration-300 transform group-hover:scale-105"
                         style={{ objectFit: 'cover' }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent to-40% opacity-0 group-hover:opacity-100 transition-opacity duration-300 group-hover:animate-slideUp flex items-end justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 group-hover:animate-slideUp flex items-end justify-center">
                         <h1 className="text-h1 text-xl py-4">{image.title}</h1>
                     </div>
                 </div>
@@ -87,13 +83,14 @@ export default function Moments() {
                                 fill
                                 style={{ objectFit: 'cover' }}
                             />
+                            <Button className="absolute top-4 right-4 px-4 py-0 rounded-full bg-card bg-opacity-75 text-h3 font-light"
+                                onClick={() => toggleModal()}
+                            >&times;</Button>
                         </div>
                         <div className="mx-8">
                             <h1 className="text-h4 font-bold text-center py-2">{images[currentIndex].title}</h1>
                             <p className="text-b1 text-center pb-4">{images[currentIndex].description}</p>
                         </div>
-
-                        <Button className="place-self-end text-b3 font-bold rounded-[12px]" onClick={handleNextClick}>Next</Button>
                     </div>
                 </div>
             )}
