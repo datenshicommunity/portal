@@ -183,7 +183,7 @@ function BlogLists({
           )}
         </div>
       )}
-      <div className="grid grid-cols-12">
+      <div className={`grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div

@@ -5,7 +5,7 @@ import HeaderImage from "@/components/ui/headerImage";
 
 function Index() {
   return (
-    <main className="max-w-7xl mx-auto px-8 py-4">
+    <main className="max-w-7xl mx-auto px-4 md:px-8 py-4">
       <HeaderImage />
       <div className="my-16">
         <h1 className="text-center font-bold text-h0">Blog</h1>
