@@ -34,6 +34,7 @@ function BlogLists({
   const [category, setCategory] = useState(selectCategory);
   const [limitPosts, setLimitPosts] = useState(limit);
   const [loading, setLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const observerTarget = useRef(null);
 
   const router = useRouter();
@@ -93,44 +94,59 @@ function BlogLists({
     };
   }, [observerTarget, limitPosts, category]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    handleResize(); // Check initially
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const handleCategoryChange = (category: string) => {
     setLimitPosts(limit);
     setCategory(category);
     router.replace(`${currentPath}?c=${category}`, { scroll: false });
   };
 
+  const categories = [
+    { label: 'ALL', value: 'all' },
+    { label: 'osu!', value: 'osu' },
+    { label: 'MINECRAFT', value: 'minecraft' },
+    { label: 'OTHER', value: 'other' },
+  ];
+
   return (
     <>
       {showFilter && (
         <div className="flex justify-center gap-2 mb-10">
-          <Button
-            onClick={() => handleCategoryChange("all")}
-            variant={category === "all" ? "default" : "ghost"}
-            size="sm"
-          >
-            ALL
-          </Button>
-          <Button
-            onClick={() => handleCategoryChange("osu")}
-            variant={category === "osu" ? "default" : "ghost"}
-            size="sm"
-          >
-            OSU!
-          </Button>
-          <Button
-            onClick={() => handleCategoryChange("minecraft")}
-            variant={category === "minecraft" ? "default" : "ghost"}
-            size="sm"
-          >
-            MINECRAFT
-          </Button>
-          <Button
-            onClick={() => handleCategoryChange("other")}
-            variant={category === "other" ? "default" : "ghost"}
-            size="sm"
-          >
-            OTHER
-          </Button>
+          {isMobile ? (
+            <select
+              className="p-2 bg-primary-500 rounded-full font-bold px-2"
+              value={category}
+              onChange={(e) => handleCategoryChange(e.target.value)}
+            >
+              {categories.map((cat) => (
+                <option key={cat.value} value={cat.value}>
+                  <p>
+                    {cat.label}
+                  </p>
+                </option>
+              ))}
+            </select>
+          ) : (
+            categories.map((cat) => (
+              <Button
+                key={cat.value}
+                onClick={() => handleCategoryChange(cat.value)}
+                variant={category === cat.value ? 'default' : 'ghost'}
+                size="sm"
+              >
+                {cat.label}
+              </Button>
+            ))
+          )}
         </div>
       )}
       <div className="grid grid-cols-12">
