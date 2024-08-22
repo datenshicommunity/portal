@@ -36,6 +36,7 @@ function BlogLists({
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const observerTarget = useRef(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -99,7 +100,7 @@ function BlogLists({
       setIsMobile(window.innerWidth <= 768);
     };
 
-    handleResize(); // Check initially
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -108,6 +109,7 @@ function BlogLists({
     setLimitPosts(limit);
     setCategory(category);
     router.replace(`${currentPath}?c=${category}`, { scroll: false });
+    setIsOpen(false);
   };
 
   const categories = [
@@ -117,24 +119,56 @@ function BlogLists({
     { label: 'OTHER', value: 'other' },
   ];
 
+  const selectedCategoryLabel = categories.find(cat => cat.value === category)?.label || 'ALL';
+
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleDropdown = () => {
+    setIsOpen(!isOpen);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   return (
     <>
       {showFilter && (
         <div className="flex justify-center gap-2 mb-10">
           {isMobile ? (
-            <select
-              className="p-2 bg-primary-500 rounded-full font-bold px-2"
-              value={category}
-              onChange={(e) => handleCategoryChange(e.target.value)}
-            >
-              {categories.map((cat) => (
-                <option key={cat.value} value={cat.value}>
-                  <p>
+            <div className="grow flex justify-center">
+              <Button className="rounded-full w-3/4 justify-between"
+                onClick={toggleDropdown}>
+                {selectedCategoryLabel}
+                <svg className="w-5 h-5 ml-2 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="m 10.5 9 l 4.5 4.5 l 4.5 -4.5 l 1.5 1.5 l -6 5.379 l -6 -5.379 z" />
+                </svg>
+              </Button>
+
+              <div
+                ref={dropdownRef}
+                className={`absolute flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
+                  ${isOpen ? 'opacity-100 translate-y-2' : 'opacity-0 translate-y-0'
+                  }`}
+                style={{ maxHeight: isOpen ? '200px' : '0', overflow: 'hidden' }}
+              >
+                {categories.map((cat) => (
+                  <Button onClick={() => handleCategoryChange(cat.value)}
+                    className="grow px-4 py-2 hover:bg-primary-400"
+                    variant={category === cat.value ? 'default' : 'ghost'}
+                    key={cat.value}>
                     {cat.label}
-                  </p>
-                </option>
-              ))}
-            </select>
+                  </Button>
+                ))}
+              </div>
+            </div>
           ) : (
             categories.map((cat) => (
               <Button
