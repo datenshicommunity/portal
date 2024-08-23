@@ -34,7 +34,9 @@ function BlogLists({
   const [category, setCategory] = useState(selectCategory);
   const [limitPosts, setLimitPosts] = useState(limit);
   const [loading, setLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const observerTarget = useRef(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -93,47 +95,95 @@ function BlogLists({
     };
   }, [observerTarget, limitPosts, category]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const handleCategoryChange = (category: string) => {
     setLimitPosts(limit);
     setCategory(category);
     router.replace(`${currentPath}?c=${category}`, { scroll: false });
+    setIsOpen(false);
   };
+
+  const categories = [
+    { label: 'ALL', value: 'all' },
+    { label: 'osu!', value: 'osu' },
+    { label: 'MINECRAFT', value: 'minecraft' },
+    { label: 'OTHER', value: 'other' },
+  ];
+
+  const selectedCategoryLabel = categories.find(cat => cat.value === category)?.label || 'ALL';
+
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleDropdown = () => {
+    setIsOpen(!isOpen);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   return (
     <>
       {showFilter && (
         <div className="flex justify-center gap-2 mb-10">
-          <Button
-            onClick={() => handleCategoryChange("all")}
-            variant={category === "all" ? "default" : "ghost"}
-            size="sm"
-          >
-            ALL
-          </Button>
-          <Button
-            onClick={() => handleCategoryChange("osu")}
-            variant={category === "osu" ? "default" : "ghost"}
-            size="sm"
-          >
-            OSU!
-          </Button>
-          <Button
-            onClick={() => handleCategoryChange("minecraft")}
-            variant={category === "minecraft" ? "default" : "ghost"}
-            size="sm"
-          >
-            MINECRAFT
-          </Button>
-          <Button
-            onClick={() => handleCategoryChange("other")}
-            variant={category === "other" ? "default" : "ghost"}
-            size="sm"
-          >
-            OTHER
-          </Button>
+          {isMobile ? (
+            <div className="grow flex justify-center">
+              <Button className="rounded-full w-3/4 justify-between"
+                onClick={toggleDropdown}>
+                {selectedCategoryLabel}
+                <svg className="w-5 h-5 ml-2 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="m 10.5 9 l 4.5 4.5 l 4.5 -4.5 l 1.5 1.5 l -6 5.379 l -6 -5.379 z" />
+                </svg>
+              </Button>
+
+              <div
+                ref={dropdownRef}
+                className={`absolute flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
+                  ${isOpen ? 'opacity-100 translate-y-2' : 'opacity-0 translate-y-0'
+                  }`}
+                style={{ maxHeight: isOpen ? '200px' : '0', overflow: 'hidden' }}
+              >
+                {categories.map((cat) => (
+                  <Button onClick={() => handleCategoryChange(cat.value)}
+                    className="grow px-4 py-2 hover:bg-primary-400"
+                    variant={category === cat.value ? 'default' : 'ghost'}
+                    key={cat.value}>
+                    {cat.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            categories.map((cat) => (
+              <Button
+                key={cat.value}
+                onClick={() => handleCategoryChange(cat.value)}
+                variant={category === cat.value ? 'default' : 'ghost'}
+                size="sm"
+              >
+                {cat.label}
+              </Button>
+            ))
+          )}
         </div>
       )}
-      <div className="grid grid-cols-12">
+      <div className={`grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div
