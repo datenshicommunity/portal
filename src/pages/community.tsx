@@ -56,7 +56,7 @@ export default function Community() {
                     <Moments />
                 </section>
                 {/* Youtube */}
-                <section className="flex flex-col md:flex-row my-16">
+                <section className="flex flex-col md:flex-row my-16 gap-4 md:gap-0">
                     <div className="basis-1/2 place-content-center text-center">
                         <h1 className="text-h4 md:text-h1 font-bold">Curious with our game play?</h1>
                         <h4 className="text-b2 md:text-h4">Check out our videos on YouTube!</h4>
