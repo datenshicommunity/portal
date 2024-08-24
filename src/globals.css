@@ -25,7 +25,9 @@
             [&_:is(thead)]:bg-neutral-700
             [&_:is(tbody)]:bg-neutral-800 [&_:is(th>img)]:w-auto [&_:is(td,th,table)]:border [&_:is(td,th)]:border-neutral-500 [&_:is(td,th)]:border-opacity-30
             [&_:is(table)]:border-neutral-600 [&_:is(td,th)]:text-center [&_:is(th)]:text-b2 [&_:is(th>img)]:mx-auto [&_:is(.katex)]:text-nowrap [&_:is(th)]:py-3
-            [&_:is(th)]:font-bold;
+            [&_:is(th)]:font-bold
+            [&_:is(h1,h2,h3,h4)]:text-h4 [&_:is(h1,h2,h3,h4)]:md:text-h3
+            [&_:is(p)]:text-b2 [&_:is(p)]:md:text-b1;
     }
   }
   code {
