@@ -49,12 +49,13 @@ export default function Moments() {
     };
 
     return (
-        <div className="flex flex-row gap-4">
+        <div className="w-full flex flex-col md:flex-row gap-6 md:gap-4 p-4">
             {images.map((image, index) => (
                 <div
                     key={index}
                     onClick={() => toggleModal(index)}
-                    className="relative overflow-hidden rounded-[16px] w-[608px] h-[321px] cursor-pointer group"
+                    className="relative overflow-hidden rounded-[16px] w-full max-w-[608px] max-h-[321px] md:h-auto cursor-pointer group"
+                    style={{ aspectRatio: '16 / 9' }}
                 >
                     <Image
                         src={image.src}
@@ -67,6 +68,8 @@ export default function Moments() {
                         <h1 className="text-h1 text-xl py-4">{image.title}</h1>
                     </div>
                 </div>
+
+
             ))}
 
             {isModalOpen && (
