@@ -86,11 +86,6 @@ export default function Home() {
             <p className="text-b1 text-center">
               Wondering about the community? Check out our activities to know us better!
             </p>
-            <Link href={"/community"}>
-            <Button size="lg" className="mt-4">
-              Explore Community
-            </Button>
-            </Link>    
           </div>
           <Image
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/community.png"
