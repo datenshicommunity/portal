@@ -204,7 +204,7 @@ function BlogLists({
                     />
                   </div>
                   <div>
-                    <p className="text-b2">
+                    <p className="text-b2 text-neutral-mid">
                       {new Date(post.date).toLocaleDateString(
                         Intl.NumberFormat().resolvedOptions().locale,
                         {
