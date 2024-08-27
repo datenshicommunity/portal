@@ -183,7 +183,7 @@ function BlogLists({
           )}
         </div>
       )}
-      <div className={`grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'}`}>
+      <div className={`grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} mt-12`}>
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div
@@ -192,7 +192,7 @@ function BlogLists({
               className="group hover:bg-card transition-colors duration-300 rounded-2xl"
             >
               <Link href={`/blog/${post.slug}`}>
-                <div className="flex flex-col gap-2 mb-10 p-4 h-full">
+                <div className="flex flex-col gap-2 mb-10 md:p-4 h-full">
                   <div className="rounded-xl overflow-hidden">
                     <Image
                       className="aspect-[16/9] object-cover group-hover:scale-110 duration-300"
@@ -204,7 +204,7 @@ function BlogLists({
                     />
                   </div>
                   <div>
-                    <p className="text-b2 text-neutral-mid">
+                    <p className="text-b3 md:text-b2 text-neutral-mid">
                       {new Date(post.date).toLocaleDateString(
                         Intl.NumberFormat().resolvedOptions().locale,
                         {
@@ -219,7 +219,7 @@ function BlogLists({
                         </span>
                       </Link>
                     </p>
-                    <p className="text-h4 font-bold text-wrap">{post.title}</p>
+                    <p className="text-b1 md:text-h4 font-bold text-wrap">{post.title}</p>
                   </div>
                   {showTag && (
                     <div className="flex gap-2 flex-wrap">
