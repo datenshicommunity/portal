@@ -141,9 +141,9 @@ function BlogLists({
   return (
     <>
       {showFilter && (
-        <div className="flex justify-center gap-2 mb-10">
+        <div className="flex w-full justify-center gap-2 mb-10">
           {isMobile ? (
-            <div className="grow flex justify-center">
+            <div className="grow flex w-full justify-center">
               <Button className="rounded-full w-3/4 justify-between"
                 onClick={toggleDropdown}>
                 {selectedCategoryLabel}
@@ -154,7 +154,7 @@ function BlogLists({
 
               <div
                 ref={dropdownRef}
-                className={`absolute flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
+                className={`absolute z-10 flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
                   ${isOpen ? 'opacity-100 translate-y-2' : 'opacity-0 translate-y-0'
                   }`}
                 style={{ maxHeight: isOpen ? '200px' : '0', overflow: 'hidden' }}
