@@ -219,7 +219,7 @@ function BlogLists({
                         </span>
                       </Link>
                     </p>
-                    <p className="text-h4 font-bold truncate">{post.title}</p>
+                    <p className="text-h4 font-bold text-wrap">{post.title}</p>
                   </div>
                   {showTag && (
                     <div className="flex gap-2 flex-wrap">
