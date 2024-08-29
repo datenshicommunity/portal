@@ -29,7 +29,7 @@ function BackToTopButton() {
         <div>
             <button
                 onClick={scrollToTop}
-                className={`fixed drop-shadow bottom-8 right-8 bg-primary-500 text-white py-4 px-6 rounded-full shadow-lg hover:bg-primary-700 transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                className={`fixed z-10 drop-shadow bottom-8 right-8 bg-primary-500 text-white py-4 px-6 rounded-full shadow-lg hover:bg-primary-700 transition-opacity duration-500 ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             >
                 ↑
             </button>
