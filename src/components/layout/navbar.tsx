@@ -51,7 +51,7 @@ const Navbar = () => {
         </div>
 
         {/* Logo */}
-        <div className="flex items-center h-full mr-8">
+        <div className="flex grow md:grow-0 items-center justify-center">
           <Link href="/" className="px-4 h-10 grid grid-flow-col place-items-center gap-2">
             <Image
               alt="Logo"
