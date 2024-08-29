@@ -4,6 +4,7 @@ import Image from "@/components/ui/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
+import BackToTopButton from "@/components/ui/backToTop";
 
 function BlogLists({
   posts,
@@ -140,6 +141,7 @@ function BlogLists({
 
   return (
     <>
+    <BackToTopButton />
       {showFilter && (
         <div className="flex w-full justify-center gap-2 mb-10">
           {isMobile ? (
