@@ -20,7 +20,7 @@ export default function Home() {
             width={160}
             height={160}
           />
-          <h1 className="text-h2 font-bold whitespace-nowrap leading-tight md:text-h0">
+          <h1 className="text-h2 font-bold whitespace-nowrap leading-tight text-wrap md:text-h0">
             Bringing Games to <br className="md:hidden" />Everyone’s Life
           </h1>
           <p className="text-b1">Indonesian gaming community for a wonderful gaming experience </p>
@@ -31,7 +31,7 @@ export default function Home() {
         </div>
       </section>
       <section>
-        <div className="relative max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16 overflow-x-hidden">
+        <div className="relative max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/float-section2-l.png"
@@ -67,7 +67,7 @@ export default function Home() {
         </div>
       </section>
       <section>
-        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-1 items-center gap-5 py-16 overflow-x-hidden md:grid-cols-2 md:overflow-x-visiblemd:gap-24">
+        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-1 items-center gap-5 py-16 md:grid-cols-2 md:gap-24">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/float-section3-l.png"
@@ -83,7 +83,7 @@ export default function Home() {
             className="absolute -top-10 -right-32 pointer-events-none"
           />
           <div className="flex flex-col gap-2 justify-center items-center">
-            <h1 className="text-h3 font-bold text-center text-nowrap md:text-h1">Explore the Community</h1>
+            <h1 className="text-h3 font-bold text-center text-wrap md:text-h1">Explore the Community</h1>
             <p className="text-b1 text-center">
               Wondering about the community? Check out our activities to know us better!
             </p>
@@ -91,6 +91,7 @@ export default function Home() {
           <Image
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/community.png"
             alt=""
+            className="mx-auto"
             width={500}
             height={500}
           />
@@ -123,7 +124,7 @@ export default function Home() {
           className="-z-10 opacity-10"
         />
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6">
-          <h1 className="text-h3 font-bold whitespace-nowrap leading-tight md:text-h1">
+          <h1 className="text-h3 font-bold whitespace-nowrap leading-tight text-wrap text-center md:text-h1">
             Join the fun with Datenshi!
           </h1>
           <Link href={"/discord"}>

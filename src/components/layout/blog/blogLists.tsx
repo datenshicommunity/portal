@@ -102,8 +102,8 @@ function BlogLists({
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   const handleCategoryChange = (category: string) => {
@@ -114,13 +114,13 @@ function BlogLists({
   };
 
   const categories = [
-    { label: 'ALL', value: 'all' },
-    { label: 'osu!', value: 'osu' },
-    { label: 'MINECRAFT', value: 'minecraft' },
-    { label: 'OTHER', value: 'other' },
+    { label: "ALL", value: "all" },
+    { label: "osu!", value: "osu" },
+    { label: "MINECRAFT", value: "minecraft" },
+    { label: "OTHER", value: "other" },
   ];
 
-  const selectedCategoryLabel = categories.find(cat => cat.value === category)?.label || 'ALL';
+  const selectedCategoryLabel = categories.find((cat) => cat.value === category)?.label || "ALL";
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -135,21 +135,24 @@ function BlogLists({
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   return (
     <>
-    <BackToTopButton />
+      <BackToTopButton />
       {showFilter && (
         <div className="flex w-full justify-center gap-2 mb-10">
           {isMobile ? (
             <div className="grow flex w-full justify-center">
-              <Button className="rounded-full w-3/4 justify-between"
-                onClick={toggleDropdown}>
+              <Button className="rounded-full w-3/4 justify-between" onClick={toggleDropdown}>
                 {selectedCategoryLabel}
-                <svg className="w-5 h-5 ml-2 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  className="w-5 h-5 ml-2 fill-current"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <path d="m 10.5 9 l 4.5 4.5 l 4.5 -4.5 l 1.5 1.5 l -6 5.379 l -6 -5.379 z" />
                 </svg>
               </Button>
@@ -157,15 +160,16 @@ function BlogLists({
               <div
                 ref={dropdownRef}
                 className={`absolute z-10 flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
-                  ${isOpen ? 'opacity-100 translate-y-2' : 'opacity-0 translate-y-0'
-                  }`}
-                style={{ maxHeight: isOpen ? '200px' : '0', overflow: 'hidden' }}
+                  ${isOpen ? "opacity-100 translate-y-2" : "opacity-0 translate-y-0"}`}
+                style={{ maxHeight: isOpen ? "200px" : "0", overflow: "hidden" }}
               >
                 {categories.map((cat) => (
-                  <Button onClick={() => handleCategoryChange(cat.value)}
+                  <Button
+                    onClick={() => handleCategoryChange(cat.value)}
                     className="grow px-4 py-2 hover:bg-primary-400"
-                    variant={category === cat.value ? 'default' : 'ghost'}
-                    key={cat.value}>
+                    variant={category === cat.value ? "default" : "ghost"}
+                    key={cat.value}
+                  >
                     {cat.label}
                   </Button>
                 ))}
@@ -176,7 +180,7 @@ function BlogLists({
               <Button
                 key={cat.value}
                 onClick={() => handleCategoryChange(cat.value)}
-                variant={category === cat.value ? 'default' : 'ghost'}
+                variant={category === cat.value ? "default" : "ghost"}
                 size="sm"
               >
                 {cat.label}
@@ -185,7 +189,7 @@ function BlogLists({
           )}
         </div>
       )}
-      <div className={`grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} mt-12`}>
+      <div className={`grid ${isMobile ? "grid-cols-1" : "grid-cols-12"} mt-12`}>
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div
@@ -197,7 +201,7 @@ function BlogLists({
                 <div className="flex flex-col gap-2 mb-10 md:p-4 h-full">
                   <div className="rounded-xl overflow-hidden">
                     <Image
-                      className="aspect-[16/9] object-cover group-hover:scale-110 duration-300"
+                      className="aspect-[16/9] w-full object-cover group-hover:scale-110 duration-300"
                       key={post.image}
                       alt={post.title}
                       src={post.image}

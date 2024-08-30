@@ -9,6 +9,11 @@
     color-scheme: dark !important;
   }
 
+  html,
+  body {
+    @apply overflow-x-hidden max-w-full;
+  }
+
   body {
     @apply bg-background font-exo text-primary-50;
   }
