@@ -10,7 +10,7 @@
   }
 
   body {
-    @apply bg-background font-exo text-primary-50;
+    @apply bg-background font-exo text-primary-50 overflow-x-hidden max-w-full;
   }
 
   #disqus_thread > iframe {

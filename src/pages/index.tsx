@@ -31,7 +31,7 @@ export default function Home() {
         </div>
       </section>
       <section>
-        <div className="relative max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16 overflow-x-hidden md:overflow-x-visible">
+        <div className="relative max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/float-section2-l.png"
@@ -67,7 +67,7 @@ export default function Home() {
         </div>
       </section>
       <section>
-        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-1 items-center gap-5 py-16 overflow-x-hidden md:grid-cols-2 md:overflow-x-visible md:gap-24">
+        <div className="relative max-w-7xl px-8 mx-auto h-full grid grid-cols-1 items-center gap-5 py-16 md:grid-cols-2 md:gap-24">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/float-section3-l.png"
