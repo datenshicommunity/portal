@@ -10,9 +10,9 @@ const NotFound = ({ searchValue }: { searchValue?: string }) => {
   const listSuggestion = ["osu", "minecraft", "event"];
 
   return (
-    <div className="max-w-7xl mx-auto px-8 py-4">
-      <div className="my-8">
-        <h1 className="font-bold text-h3">
+    <main className="max-w-7xl mx-auto px-8 py-4">
+      <div className="my-2 md:my-8">
+        <h1 className="font-bold text-b2 md:text-h3">
           Search result for <span className="text-primary-200">{searchValue}</span>
         </h1>
         <div className="grid place-items-center my-52">
@@ -34,7 +34,7 @@ const NotFound = ({ searchValue }: { searchValue?: string }) => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 
