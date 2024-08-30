@@ -91,6 +91,7 @@ export default function Home() {
           <Image
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/community.png"
             alt=""
+            className="mx-auto"
             width={500}
             height={500}
           />
