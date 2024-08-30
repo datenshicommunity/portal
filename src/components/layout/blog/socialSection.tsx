@@ -32,13 +32,13 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         <div className="flex gap-4">
           <div className="h-8 w-8">
 
-          <FacebookShareButton hashtag={"#DatenshiOsu"} url={'https://portaldev.datenshi.pw/blog/' + slug}>
+          <FacebookShareButton hashtag={"#DatenshiOsu"} url={'https://datenshi.pw/blog/' + slug}>
           <FaFacebook size={32} className="hover:text-fuchsia-600"/>
           </FacebookShareButton>
 
           </div>
           <div className="h-8 w-8">
-          <TwitterShareButton hashtags={["Datenshi", "Osu"]} url={'https://portaldev.datenshi.pw/blog/' + slug}>
+          <TwitterShareButton hashtags={["Datenshi", "Osu"]} url={'https://datenshi.pw/blog/' + slug}>
           <FaXTwitter size={32} className="hover:text-fuchsia-600" />
           </TwitterShareButton> 
         
@@ -51,7 +51,7 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         <DiscussionEmbed
           shortname="datenshicommunity"
           config={{
-            url: "https://portaldev.datenshi.pw/blog/" + slug,
+            url: "https://datenshi.pw/blog/" + slug,
             identifier: slug,
             title: title,
           }}
