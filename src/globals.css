@@ -9,8 +9,13 @@
     color-scheme: dark !important;
   }
 
+  html,
   body {
-    @apply bg-background font-exo text-primary-50 overflow-x-hidden max-w-full;
+    @apply overflow-x-hidden max-w-full;
+  }
+
+  body {
+    @apply bg-background font-exo text-primary-50;
   }
 
   #disqus_thread > iframe {

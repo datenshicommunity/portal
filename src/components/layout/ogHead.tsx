@@ -37,6 +37,8 @@ export const OGHead = ({
       {/*Android Color*/}
       <meta key="color" name="theme-color" content="#141414" />
 
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+
       <link key="favicon" rel="icon" href="/favicon.ico" type="image/x-icon" />
     </Head>
   );
