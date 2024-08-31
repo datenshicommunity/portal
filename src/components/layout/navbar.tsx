@@ -42,7 +42,7 @@ const Navbar = () => {
         isOpen={isOpenModalSearch}
         handleClose={() => setIsOpenModalSearch(false)}
       />
-      <div className="w-screen md:max-w-7xl mx-auto px-8 flex justify-between items-center h-full">
+      <div className="w-screen md:max-w-7xl mx-auto px-4 flex justify-between items-center h-full">
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center">
           <button onClick={toggleMenu} className="text-white focus:outline-none">
@@ -64,7 +64,7 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex gap-2 items-center h-full">
+        <div className="hidden md:grid grid-flow-col auto-cols-max grow gap-8 mx-12 items-center h-full">
           <Link href="/" className="hover:bg-white/25 rounded-full px-4 h-10 grid place-items-center transition-colors">
             Home
           </Link>
