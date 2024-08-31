@@ -1,0 +1,16 @@
+import { MdMailOutline } from "react-icons/md";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+# <div className="text-center my-16 text-h2 md:text-h0">Contact Us</div>
+
+<div className="grid grid-cols-1 gap-5 px-8 md:grid-cols-[6fr_4fr] md:gap-12 md:px-12">
+    <div className="md:pt-40">
+        ## **<div className="text-h3 text-center md:text-h1 md:text-left">Have a question?</div>**
+        <div className="text-center mb-5 md:mb-16 md:text-left">Reach us and we will get in touch with you as soon as possible.</div>
+
+        <Link href={"mailto:contact@datenshi.pw"}><Button className="w-full md:w-auto" size="lg"><MdMailOutline className="mr-2"/>contact&#8203;@datenshi.pw</Button></Link>
+    </div>
+
+    <img alt="yohane-contact" className="py-4 m-8 object-contain" src="/static/images/yohane-contact.png"/>
+</div>
