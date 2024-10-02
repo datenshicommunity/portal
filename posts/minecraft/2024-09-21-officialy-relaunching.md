@@ -14,8 +14,8 @@ Thank you all for your patience! We know you've been waiting, and the time has f
 
 Get ready to dive into a world of adventure, creativity, and epic fun with friends. Whether you're building, exploring, or battling, there's something for everyone!
 
-Server IP: `play.datenshi.pw`
-Version : `1.21`
+- Server IP: `play.datenshi.pw`
+- Version : `1.21`
 
 Join us and be part of the first wave of players to experience all the excitement. We can't wait to see you in-game! Let's build something amazing together!
 
