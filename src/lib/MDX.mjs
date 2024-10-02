@@ -248,7 +248,7 @@ async function writeFrontmatter() {
       console.log(e);
     }
   }
-  return await fs.writeFile(FrontmatterDir, JSON.stringify(results), {
+  return await fs.writeFile(FrontmatterDir, JSON.stringify(results.sort((a, b) => (+a.date < +b.date ? 1 : -1))), {
     encoding: "utf8",
     flag: "w+",
   });
