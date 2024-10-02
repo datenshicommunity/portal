@@ -15,23 +15,35 @@ tag: other, ragnarok
 We’re thrilled to announce that our long-awaited Datenshi Ragnarok private server is now open for beta testing! 🚀
 
 🌟 Join Now and Be the First to Explore! 🌟
+
 As part of the beta, there are exclusive rewards for those who create accounts and log in during this phase. Don't miss out on:
 
  🎁 BUG HUNTER
+
  🎁 KASKUS REWARD
+
  🎁 KASKUS DAILY REWARD
+
  🎁 RACE TO MAX LEVEL
+
  🎁 REGISTER MILESTONE
+
  🎁 STREAMER SUPPLIES
+
  🎁 FB LIKE AND SHARE
+
  🎁 GOLDRUSH DONATION
+
  🎁 CASH REWARD
 
 This is your chance to get a head start and help us make the game better before the official launch. Gather your friends, create your account, and dive into the world of Ragnarok! 🌍✨
 
 Register on our Website:
+
 https://ro.datenshi.pw/
+
 Download Full Client :
+
 https://ro.datenshi.pw/?module=pages&action=content&path=downloads
 
 Stay tuned for updates, and we can’t wait to see you in-game!

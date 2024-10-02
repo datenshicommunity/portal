@@ -15,11 +15,15 @@ We're excited to announce the launch of our new Feedback Site! As you know, our 
 Whether you’ve found any bugs or have awesome ideas for new features, this feedback site is your place to let us know. Your insights will help us fine-tune and improve the server for everyone.
 
 🌟 How can you help?
+
 Report bugs you’ve come across
+
 Request new features you'd love to see
+
 Share suggestions for improvements
 
 📍 Where to give feedback:
+
 Our new feedback site is now live and ready for your input. You can reach it https://feedback.datenshi.pw/ (Sign-up with your discord)
 
 Thanks for being part of our community! Together, we can make this server even better.
