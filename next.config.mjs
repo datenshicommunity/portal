@@ -21,14 +21,11 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "raw.githubusercontent.com",
-        port: "",
         pathname: "/datenshicommunity/assets/**",
       },
       {
         protocol: "https",
         hostname: "imgassets.datenshi.pw",
-        port: "",
-        pathname: "/kurosawa/**",
       },
     ],
   },
