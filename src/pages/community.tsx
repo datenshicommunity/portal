@@ -46,7 +46,11 @@ export default function Community() {
                         <h1 className="text-h4 md:text-h2 font-bold leading-none">Coming Soon</h1>
                         <div className="bg-gradient-radial from-[#660093] via-[#660093] to-[#8D30B9] flex flex-col items-center justify-center h-[180px] w-[180px] border border-[#D682EA] rounded-[140px] mx-auto">
                             <MdOutlineSportsEsports size={72} />
-                            <HiOutlineDotsHorizontal size={72} />
+                            <div className="flex gap-3 mt-4 bouncing">
+                                <span className="size-3 bg-white rounded-full"></span>
+                                <span className="size-3 bg-white rounded-full"></span>
+                                <span className="size-3 bg-white rounded-full"></span>
+                            </div>
                         </div>
                     </div>
                 </section>

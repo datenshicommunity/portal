@@ -1,5 +1,5 @@
 ---
-date: 2021-07-15 01:21:30
+date: 2021-07-16 01:21:30
 title: Datenshi X Loebad
 description: Rebranding minecraft server
 image: https://imgassets.datenshi.pw/kurosawa/865472489365831680/DATENXLOEBAD.png

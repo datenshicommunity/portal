@@ -61,7 +61,6 @@ function BlogLists({
 
   const filteredPosts = posts
     .filter((post) => category === "all" || post.category === category)
-    .sort((a, b) => (+a.date < +b.date ? 1 : -1))
     .splice(0, limitPosts);
 
   useEffect(() => {
