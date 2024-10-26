@@ -51,6 +51,6 @@
   },
   "lint-staged": {
     "*.{js,tsx,ts,mjs}": "eslint --cache --fix",
-    "*.{js,tsx,ts,mjs,css,md}": "prettier --write"
+    "*.{js,tsx,ts,mjs,css,md}": "prettier --write ."
   }
 }

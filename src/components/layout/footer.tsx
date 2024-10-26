@@ -8,7 +8,7 @@ import { FaYoutube } from "react-icons/fa6";
 
 const Footer = () => {
   return (
-    <nav className="bg-background flex-justify-center">
+    <footer className="bg-background flex-justify-center mt-auto">
       <div className="max-w-7xl w-11/12 h-full flex flex-col pt-10 px-8 pb-2 gap-16 md:px-10 md:mx-auto md:gap-32">
         <div className="flex flex-col gap-2 md:hidden">
           <div className="flex gap-5">
@@ -135,7 +135,7 @@ const Footer = () => {
         </div>
         <p className="text-center text-b1">© 2024 PT Datenshi Games Indonesia </p>
       </div>
-    </nav>
+    </footer>
   );
 };
 

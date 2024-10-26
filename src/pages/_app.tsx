@@ -3,7 +3,6 @@ import "@fontsource-variable/exo";
 import type { AppProps } from "next/app";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import type { Metadata } from "next";
 import { OGHead } from "@/components/layout/ogHead";
 
 export const Head = {
@@ -15,13 +14,13 @@ export const Head = {
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <OGHead title={Head.title} description={Head.description} url={Head.url} image={Head.image} />
       <Navbar />
-      <div className="markdown">
+      <div className="markdown overflow-x-hidden">
         <Component {...pageProps} />
       </div>
       <Footer />
-    </>
+    </div>
   );
 }

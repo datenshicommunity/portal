@@ -1,6 +1,5 @@
-import React from "react";
 import Posts from "@/lib/MDXfm.json";
-import BlogLists from "@/components/layout/blog/blogLists";
+import BlogLists from "@/components/blocks/blogLists";
 import HeaderImage from "@/components/ui/headerImage";
 
 function Index() {

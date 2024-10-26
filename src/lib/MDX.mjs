@@ -13,7 +13,7 @@ const __dirname = nodepath.dirname(__filename);
 const PostsDir = nodepath.resolve(__dirname, "../../posts");
 const PagesDir = nodepath.resolve(__dirname, "../pages/blog");
 const FrontmatterDir = nodepath.resolve(__dirname, "../lib/MDXfm.json");
-const LayoutsDir = nodepath.resolve(__dirname, "../components/layout/blog/layout.mdx");
+const LayoutsDir = nodepath.resolve(__dirname, "../components/layout/blogLayout.mdx");
 const FeedDir = nodepath.resolve(__dirname, "../../public/feed.xml");
 const RootPagesDir = nodepath.resolve(__dirname, "../pages/");
 const NextJSConfig = nodepath.resolve(__dirname, "../../next.config.mjs");
@@ -248,10 +248,14 @@ async function writeFrontmatter() {
       console.log(e);
     }
   }
-  return await fs.writeFile(FrontmatterDir, JSON.stringify(results.sort((a, b) => (+a.date < +b.date ? 1 : -1))), {
-    encoding: "utf8",
-    flag: "w+",
-  });
+  return await fs.writeFile(
+    FrontmatterDir,
+    JSON.stringify(results.sort((a, b) => (+a.date < +b.date ? 1 : -1))),
+    {
+      encoding: "utf8",
+      flag: "w+",
+    },
+  );
 }
 
 async function deleteDir() {

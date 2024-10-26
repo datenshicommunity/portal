@@ -31,18 +31,17 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         <h2 className="text-b1 md:text-h4 font-bold">Share</h2>
         <div className="flex gap-4">
           <div className="h-8 w-8">
-
-          <FacebookShareButton hashtag={"#DatenshiOsu"} url={'https://datenshi.pw/blog/' + slug}>
-          <FaFacebook size={32} className="hover:text-fuchsia-600"/>
-          </FacebookShareButton>
-
+            <FacebookShareButton hashtag={"#DatenshiOsu"} url={"https://datenshi.pw/blog/" + slug}>
+              <FaFacebook size={32} className="hover:text-fuchsia-600" />
+            </FacebookShareButton>
           </div>
           <div className="h-8 w-8">
-          <TwitterShareButton hashtags={["Datenshi", "Osu"]} url={'https://datenshi.pw/blog/' + slug}>
-          <FaXTwitter size={32} className="hover:text-fuchsia-600" />
-          </TwitterShareButton> 
-        
-          
+            <TwitterShareButton
+              hashtags={["Datenshi", "Osu"]}
+              url={"https://datenshi.pw/blog/" + slug}
+            >
+              <FaXTwitter size={32} className="hover:text-fuchsia-600" />
+            </TwitterShareButton>
           </div>
         </div>
       </div>

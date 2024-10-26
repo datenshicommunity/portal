@@ -3,7 +3,7 @@ import Image from "@/components/ui/image";
 import CardBenefit from "@/components/ui/cardBenefit";
 import { MdOutlineEmojiEvents, MdOutlineGroup, MdOutlineSportsEsports } from "react-icons/md";
 import { FaDiscord } from "react-icons/fa6";
-import BlogLists from "@/components/layout/blog/blogLists";
+import BlogLists from "@/components/blocks/blogLists";
 import Posts from "@/lib/MDXfm.json";
 import Link from "next/link";
 import HeaderImage from "@/components/ui/headerImage";
@@ -21,13 +21,13 @@ export default function Home() {
             height={160}
           />
           <h1 className="text-h2 font-bold whitespace-nowrap leading-tight text-wrap md:text-h0">
-            Bringing Games to <br className="md:hidden" />Everyone’s Life
+            Bringing Games to <br className="md:hidden" />
+            Everyone’s Life
           </h1>
           <p className="text-b1">Indonesian gaming community for a wonderful gaming experience </p>
           <Link href={"/discord"}>
-          <Button size="lg">Join our discord
-            </Button>
-            </Link>
+            <Button size="lg">Join our discord</Button>
+          </Link>
         </div>
       </section>
       <section>
@@ -46,7 +46,9 @@ export default function Home() {
             height={280}
             className="absolute -right-28 -top-4 pointer-events-none"
           />
-          <h1 className="text-h3 font-bold text-center md:text-left md:text-h1">Community for a better experience</h1>
+          <h1 className="text-h3 font-bold text-center md:text-left md:text-h1">
+            Community for a better experience
+          </h1>
           <div className="grid grid-cols-1 gap-6 w-full md:grid-cols-3 md:gap-4">
             <CardBenefit>
               <MdOutlineSportsEsports size={72} />
@@ -83,7 +85,9 @@ export default function Home() {
             className="absolute -top-10 -right-32 pointer-events-none"
           />
           <div className="flex flex-col gap-2 justify-center items-center">
-            <h1 className="text-h3 font-bold text-center text-wrap md:text-h1">Explore the Community</h1>
+            <h1 className="text-h3 font-bold text-center text-wrap md:text-h1">
+              Explore the Community
+            </h1>
             <p className="text-b1 text-center">
               Wondering about the community? Check out our activities to know us better!
             </p>
@@ -100,7 +104,9 @@ export default function Home() {
       <section>
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col items-center gap-8 py-16">
           <div className="flex flex-col items-center">
-            <h1 className="text-h3 font-bold text-center mb-5 md:text-left md:text-h1">Check out our news update!</h1>
+            <h1 className="text-h3 font-bold text-center mb-5 md:text-left md:text-h1">
+              Check out our news update!
+            </h1>
             <p className="text-b1">Don’t miss the beat and our news!</p>
           </div>
           <BlogLists
@@ -128,7 +134,10 @@ export default function Home() {
             Join the fun with Datenshi!
           </h1>
           <Link href={"/discord"}>
-          <Button size="lg"><FaDiscord size={24} className="mr-5" />I&apos;m ready</Button>
+            <Button size="lg">
+              <FaDiscord size={24} className="mr-5" />
+              I&apos;m ready
+            </Button>
           </Link>
         </div>
       </section>

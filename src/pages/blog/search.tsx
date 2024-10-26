@@ -1,8 +1,7 @@
-import React, { Suspense } from "react";
 import Posts from "@/lib/MDXfm.json";
 import { useSearchParams } from "next/navigation";
-import NotFound from "@/components/layout/blog/notFound";
-import BlogLists from "@/components/layout/blog/blogLists";
+import NotFound from "@/components/blocks/notFound";
+import BlogLists from "@/components/blocks/blogLists";
 
 function Search() {
   const param = useSearchParams();

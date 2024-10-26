@@ -27,7 +27,7 @@ const Loading = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp className={cn(loadingVariants({ variant, className }))} ref={ref} {...props}>
         <p className="absolute left-5 -top-5 font-bold">待って!</p>
-        <Image src="/static/images/yohane-load.webp" alt="loading" width={200} height={200} />
+        <Image priority src="/static/images/yohane-load.webp" alt="loading" width={200} height={200} />
       </Comp>
     );
   },

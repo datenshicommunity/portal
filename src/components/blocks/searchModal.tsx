@@ -24,7 +24,7 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, handleClose }
   const handleSubmit = (e: any) => {
     e.preventDefault();
     const searchValue = searchRef.current?.value;
-    const pattern = /^[a-zA-Z0-9#]+$/;
+    const pattern = /^[a-zA-Z0-9#\s]+$/;
 
     if (!pattern.test(searchValue!)) {
       return setError(true);
