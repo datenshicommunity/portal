@@ -2,7 +2,7 @@
 date: 2024-09-30 09:30:12
 title: "Datenshi Ragnarok Online — Beta Testing Dibuka!"
 description: "Server private Ragnarok Online Datenshi kini dibuka untuk beta testing dengan berbagai reward eksklusif."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Datenshi%20Ragnarok%20Online%20%E2%80%94%20Beta%20Testing%20Dibuka%21
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Datenshi%20Ragnarok%20Online%20%E2%80%94%20Beta%20Testing%20Dibuka%21
 category: other
 author: troke12
 tag: ragnarok, event

@@ -2,7 +2,7 @@
 date: 2026-06-09 05:43:39
 title: "Re-Compete System & Web Update"
 description: "Dual-overwrite untuk relax, restorasi 92 play yang hilang, dan update web notifications."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Re-Compete%20System%20%26%20Web%20Update
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Re-Compete%20System%20%26%20Web%20Update
 category: osu
 author: troke12
 tag: osu, web, relax

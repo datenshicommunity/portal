@@ -2,7 +2,7 @@
 date: 2022-09-29 02:52:54
 title: "Pernyataan Penghentian Layanan Datenshi (2022)"
 description: "Setelah lebih dari 2 tahun, Datenshi mengumumkan penghentian semua layanan per 19 Oktober 2022."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Pernyataan%20Penghentian%20Layanan%20Datenshi%20%282022%29
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Pernyataan%20Penghentian%20Layanan%20Datenshi%20%282022%29
 category: other
 author: troke12
 tag: info

@@ -2,7 +2,7 @@
 date: 2021-10-09 16:24:40
 title: "Halloween Seasonal Submission Winner + New Staff"
 description: "Pemenang seasonal background Halloween 2021 diumumkan, dan selamat datang kepada staff baru Datenshi!"
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Halloween%20Seasonal%20Submission%20Winner%20%2B%20New%20Staff
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Halloween%20Seasonal%20Submission%20Winner%20%2B%20New%20Staff
 category: events
 author: troke12
 tag: events, osu

@@ -2,7 +2,7 @@
 date: 2026-03-29 14:51:00
 title: "Yohane is Back — Bot Legendaris Datenshi Kembali!"
 description: "Bot Discord Yohane yang sempat tidur panjang kini kembali dengan fitur baru."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Yohane%20is%20Back%20%E2%80%94%20Bot%20Legendaris%20Datenshi%20Kembali%21
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Yohane%20is%20Back%20%E2%80%94%20Bot%20Legendaris%20Datenshi%20Kembali%21
 category: osu
 author: troke12
 tag: osu, bot, yohane

@@ -2,7 +2,7 @@
 date: 2026-06-10 02:59:34
 title: "Beatmap Nominator Recruitment Dibuka!"
 description: "Datenshi membuka rekrutmen 4 Beatmap Nominator — 1 slot per game mode."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Beatmap%20Nominator%20Recruitment%20Dibuka%21
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Beatmap%20Nominator%20Recruitment%20Dibuka%21
 category: osu
 author: troke12
 tag: osu, recruitment

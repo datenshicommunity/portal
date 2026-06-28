@@ -2,7 +2,7 @@
 date: 2026-05-29 23:13:52
 title: "PP Calibration Update — Round 2"
 description: "PP Taiko dibuff, Mania HT diperbaiki, Relax STD dinaikkan berdasarkan banyak laporan player."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=PP%20Calibration%20Update%20%E2%80%94%20Round%202
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=PP%20Calibration%20Update%20%E2%80%94%20Round%202
 category: osu
 author: troke12
 tag: osu, pp

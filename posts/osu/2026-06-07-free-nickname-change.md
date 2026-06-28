@@ -2,7 +2,7 @@
 date: 2026-06-07 03:29:08
 title: "Special Promo: Free Nickname Change!"
 description: "Ganti username gratis 1x untuk semua player — berlaku hingga 30 Juni 2026."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Special%20Promo%3A%20Free%20Nickname%20Change%21
+image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Special%20Promo%3A%20Free%20Nickname%20Change%21
 category: osu
 author: troke12
 tag: osu, promo
