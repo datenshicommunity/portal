@@ -2,6 +2,9 @@
   "name": "portal",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24.x"
+  },
   "scripts": {
     "dev": "concurrently -k -r \"next dev\" \"node --watch src/lib/MDX.mjs\"",
     "build": "node src/lib/MDX.mjs build && next build",
