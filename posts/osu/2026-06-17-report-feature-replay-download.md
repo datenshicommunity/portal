@@ -1,0 +1,13 @@
+---
+date: 2026-06-17 23:38:49
+title: "Report Feature & Replay Download"
+description: "Fitur report user dan download replay score kini tersedia di web."
+category: osu
+author: troke12
+tag: osu, web
+---
+
+Quick update — dua fitur baru sudah live di web:
+
+1. **Report feature** — Tersedia di halaman profil user dan leaderboard beatmap. Membantu melaporkan user yang mencurigakan langsung dari web.
+2. **Download replay** — Icon download replay score kini tersedia di leaderboard.
