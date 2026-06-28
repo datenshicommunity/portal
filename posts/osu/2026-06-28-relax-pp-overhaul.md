@@ -2,6 +2,7 @@
 date: 2026-06-28 09:46:28
 title: "Relax PP Overhaul"
 description: "PP relax sekarang menggunakan full star rating — aim/speed split dihapus, semua SR dihitung sebagai aim difficulty."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Relax%20PP%20Overhaul
 category: osu
 author: troke12
 tag: osu, pp, relax

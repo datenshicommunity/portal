@@ -2,6 +2,7 @@
 date: 2026-03-06 15:14:04
 title: "Dev Server Dibuka untuk Old Players + Cap Limiter Dihapus"
 description: "Old player Datenshi diundang untuk testing dev server sebelum re-launch resmi."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Dev%20Server%20Dibuka%20untuk%20Old%20Players%20%2B%20Cap%20Limiter%20Dihapus
 category: osu
 author: troke12
 tag: osu, development

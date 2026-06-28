@@ -2,6 +2,7 @@
 date: 2022-02-26 12:06:15
 title: "Healing with Datenshi #6 — Valentine's Winner"
 description: "Pemenang event Healing with Datenshi #6 bertema Valentine diumumkan."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Healing%20with%20Datenshi%20%236%20%E2%80%94%20Valentine%27s%20Winner
 category: events
 author: troke12
 tag: events, mania

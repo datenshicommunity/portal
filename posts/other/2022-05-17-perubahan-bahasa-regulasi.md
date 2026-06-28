@@ -2,6 +2,7 @@
 date: 2022-05-17 04:41:36
 title: "Perubahan Bahasa & Regulasi Komunitas Datenshi"
 description: "Transisi ke bahasa Inggris, regenerasi staff, kebutuhan sponsor, dan event Invite Your Friends."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Perubahan%20Bahasa%20%26%20Regulasi%20Komunitas%20Datenshi
 category: other
 author: troke12
 tag: info

@@ -2,6 +2,7 @@
 date: 2021-03-28 04:23:46
 title: "Estafet Challenge — Weekly Challenge Spesial"
 description: "Challenge estafet mingguan dengan mode MANIA 4K dan STD — kumpulkan points setiap minggu untuk menentukan pemenang."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Estafet%20Challenge%20%E2%80%94%20Weekly%20Challenge%20Spesial
 category: events
 author: troke12
 tag: events, osu, mania

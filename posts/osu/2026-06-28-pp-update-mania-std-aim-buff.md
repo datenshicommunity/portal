@@ -2,6 +2,7 @@
 date: 2026-06-28 03:28:13
 title: "PP System Update — Mania Smooth Divisor + STD Aim Buff"
 description: "Cliff mania di skor 900K dihapus, aim map std di-buff, stream map relax dikoreksi."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=PP%20System%20Update%20%E2%80%94%20Mania%20Smooth%20Divisor%20%2B%20STD%20Aim%20Buff
 category: osu
 author: troke12
 tag: osu, pp, mania

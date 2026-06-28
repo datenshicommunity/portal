@@ -2,6 +2,7 @@
 date: 2024-10-26 11:14:58
 title: "Pemisahan Discord Community"
 description: "Discord Datenshi dipisah per game — Ragnarok dan Minecraft pindah ke server Discord masing-masing."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Pemisahan%20Discord%20Community
 category: other
 author: troke12
 tag: discord, info

@@ -2,6 +2,7 @@
 date: 2026-04-27 01:30:46
 title: "Update Development: Penundaan Beberapa Bulan"
 description: "Development Datenshi diundur beberapa bulan karena kondisi pribadi owner yang sedang mengalami musibah."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=Update%20Development%3A%20Penundaan%20Beberapa%20Bulan
 category: other
 author: troke12
 tag: info

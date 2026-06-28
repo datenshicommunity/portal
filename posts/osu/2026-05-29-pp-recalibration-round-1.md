@@ -2,6 +2,7 @@
 date: 2026-05-29 09:29:51
 title: "PP Recalibration Selesai — Round 1"
 description: "PP Datenshi diperbarui agar lebih sesuai dengan standar Bancho dan server relax lainnya."
+image: https://placehold.co/1200x630/6D28D9/FFFFFF?text=PP%20Recalibration%20Selesai%20%E2%80%94%20Round%201
 category: osu
 author: troke12
 tag: osu, pp
