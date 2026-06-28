@@ -27,6 +27,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "imgassets.datenshi.pw",
       },
+      {
+        protocol: "https",
+        hostname: "placehold.co",
+      },
     ],
   },
 };
