@@ -133,7 +133,9 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <p className="text-center text-b2 text-neutral-mid">© 2026 PT Datenshi Games Indonesia </p>
+        <p className="text-center text-b2 text-neutral-mid" suppressHydrationWarning>
+          © 2020 - {new Date().getFullYear()} PT Datenshi Games Indonesia
+        </p>
       </div>
     </nav>
   );
