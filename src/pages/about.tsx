@@ -18,7 +18,8 @@ export default function About() {
               We plan to expand to more games in the future.
             </p>
             <p>
-              We also ran a Datenshi Minecraft server, which we closed on September 3, 2025.
+              We also ran a Datenshi Minecraft server, closed on September 3, 2025, and Datenshi Ragnarok, closed on
+              October 30, 2025.
             </p>
           </div>
           <Image

@@ -2,11 +2,26 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { MdOutlineGridView, MdOutlineSportsEsports } from "react-icons/md";
+import { MdOutlineSportsEsports } from "react-icons/md";
 import { FaDiscord } from "react-icons/fa6";
 import Moments from "@/components/ui/moments";
 import PageHero from "@/components/ui/pageHero";
 import SectionHeading from "@/components/ui/sectionHeading";
+
+const ASSETS = "https://raw.githubusercontent.com/datenshicommunity/assets/master";
+
+const closed = [
+  {
+    name: "Minecraft",
+    logo: `${ASSETS}/datenshi-minecraft-500.png`,
+    text: "Our Minecraft server was closed on September 3, 2025.",
+  },
+  {
+    name: "Ragnarok",
+    logo: `${ASSETS}/Ragnarok_Logo.png`,
+    text: "Datenshi Ragnarok was closed on October 30, 2025.",
+  },
+];
 
 export default function Community() {
   return (
@@ -19,7 +34,7 @@ export default function Community() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col gap-16 md:gap-24 pb-16 md:pb-24">
         {/* One card per community, so a new game only needs another card */}
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
           <div className="flex flex-col items-center gap-5 rounded-2xl bg-card border border-secondary-300/20 p-8 text-center">
             <div className="relative size-32">
               <Image
@@ -34,16 +49,21 @@ export default function Community() {
               <Link href="/play">How to join</Link>
             </Button>
           </div>
-          <div className="flex flex-col items-center gap-5 rounded-2xl bg-card border border-white/10 p-8 text-center">
-            <div className="grid place-items-center size-32 rounded-full bg-white/5 text-neutral-mid">
-              <MdOutlineGridView size={56} />
+          {closed.map((community) => (
+            <div
+              key={community.name}
+              className="flex flex-col items-center gap-5 rounded-2xl bg-card border border-white/10 p-8 text-center"
+            >
+              <div className="relative size-32">
+                <Image src={community.logo} alt={`${community.name} logo`} fill className="object-contain" />
+              </div>
+              <h2 className="text-h4 font-bold">{community.name}</h2>
+              <p className="text-b2 text-primary-50/70">{community.text}</p>
+              <span className="mt-auto rounded-full border border-white/20 px-4 py-1 text-b3 font-bold text-neutral-mid">
+                Closed
+              </span>
             </div>
-            <h2 className="text-h4 font-bold">Minecraft</h2>
-            <p className="text-b2 text-primary-50/70">Our Minecraft server was closed on September 3, 2025.</p>
-            <span className="mt-auto rounded-full border border-white/20 px-4 py-1 text-b3 font-bold text-neutral-mid">
-              Closed
-            </span>
-          </div>
+          ))}
           <div className="flex flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-white/20 p-8 text-center">
             <div className="grid place-items-center size-32 rounded-full bg-primary-500/40">
               <MdOutlineSportsEsports size={56} />
