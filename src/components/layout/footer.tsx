@@ -54,6 +54,9 @@ const Footer = () => {
             <Link href="https://docs.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
               Documentation
             </Link>
+            <Link href="/play" className="text-b2 hover:text-fuchsia-500">
+              How to Play
+            </Link>
             <Link href="/discord" className="text-b2 hover:text-fuchsia-500">
               Discord
             </Link>

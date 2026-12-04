@@ -16,6 +16,7 @@ const FrontmatterDir = nodepath.resolve(__dirname, "../lib/MDXfm.json");
 const LayoutsDir = nodepath.resolve(__dirname, "../components/layout/blog/layout.mdx");
 const FeedDir = nodepath.resolve(__dirname, "../../public/feed.xml");
 const RootPagesDir = nodepath.resolve(__dirname, "../pages/");
+const SitemapDir = nodepath.resolve(__dirname, "../../public/sitemap.xml");
 const NextJSConfig = nodepath.resolve(__dirname, "../../next.config.mjs");
 
 let OriginalFiles = new Set(await fs.readdir(PostsDir, { recursive: true }));
@@ -260,6 +261,32 @@ async function deleteDir() {
     await fs.rm(`${PagesDir}/${file}`, { recursive: true, force: true });
   }
   await fs.rm(FeedDir, { recursive: true, force: true });
+  await fs.rm(SitemapDir, { force: true });
+}
+
+// Public pages worth indexing; blog posts are appended from their frontmatter.
+const SitemapPages = [
+  "",
+  "/play",
+  "/blog",
+  "/community",
+  "/about",
+  "/contact",
+  "/careers",
+  "/terms-of-service",
+  "/privacy-policy",
+];
+
+async function generateSitemap(posts) {
+  const urls = [...SitemapPages.map((page) => `${DatenshiURL}${page}`), ...posts.map((post) => post.url)];
+  const entries = urls.map((url) => `  <url><loc>${encodeURI(url).replace(/&/g, "&amp;")}</loc></url>`);
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    "</urlset>",
+  ];
+  return fs.writeFile(SitemapDir, xml.join("\n"), { flag: "w+" });
 }
 
 async function generateRSS() {
@@ -285,6 +312,7 @@ async function generateRSS() {
       date: new Date(post.date),
     });
   });
+  await generateSitemap(posts);
   return fs.writeFile(FeedDir, feed.xml(true), { flag: "w+" });
 }
 
