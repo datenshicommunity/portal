@@ -22,6 +22,8 @@ Update minggu ini:
 - Fix score data tidak load dengan baik (stale caching)
 
 ### Hakamori (https://hakamori.datenshi.pw)
+
+> **Catatan:** Hakamori saat ini sudah shutdown dan tidak sedang beroperasi.
 - Fix crawler untuk semua mode
 
 ### Discord

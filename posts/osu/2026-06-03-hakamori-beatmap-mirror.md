@@ -8,6 +8,8 @@ author: troke12
 tag: osu, beatmap
 ---
 
+> **Catatan:** Hakamori (hakamori.datenshi.pw) saat ini sudah shutdown dan tidak sedang beroperasi.
+
 # 🎉 Introducing Hakamori 🎉
 ### Indonesia's FIRST Local osu! Beatmap Mirror! 🇮🇩⚡
 
