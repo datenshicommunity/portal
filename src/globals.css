@@ -61,6 +61,24 @@
             [&_:is(p)]:text-b2 [&_:is(p)]:md:text-b1;
     }
   }
+  /* Blog posts: a narrow reading column with calmer headings */
+  .markdown:has(> .post-header) {
+    @apply max-w-3xl px-5 md:px-8;
+
+    :is(h1, h2) {
+      @apply text-h4 leading-snug mt-10 mb-4;
+    }
+    :is(h3, h4) {
+      @apply text-b1 leading-snug mt-8 mb-3;
+    }
+    :is(p, li) {
+      @apply text-b2 md:text-[18px] md:leading-8;
+    }
+    .post-header h1 {
+      @apply text-h3 md:text-h2 leading-tight m-0;
+    }
+  }
+
   code {
     &::before,
     &::after {
