@@ -35,7 +35,6 @@ function BlogLists({
 }) {
   const [limitPosts, setLimitPosts] = useState(limit);
   const [loading, setLoading] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const observerTarget = useRef(null);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -86,16 +85,6 @@ function BlogLists({
     };
   }, [observerTarget, limitPosts, activeTag]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const handleTagChange = (tag: string) => {
     setLimitPosts(limit);
     router.replace(tag === "all" ? `${currentPath}` : `${currentPath}?tag=${encodeURIComponent(tag)}`, {
@@ -132,15 +121,17 @@ function BlogLists({
           ))}
         </div>
       )}
-      <div className={`grid ${isMobile ? "grid-cols-1" : "grid-cols-12"} mt-12`}>
+      <div className="grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-y-6 mt-12">
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div
               key={index}
-              style={{ gridColumn: `span ${index > 1 ? 4 : 12 / firstColumn}` }}
-              className="group hover:bg-card transition-colors duration-300 rounded-2xl"
+              // Spans apply from md up only: on one column they would create extra, empty tracks.
+              className={`group hover:bg-card transition-colors duration-300 rounded-2xl ${
+                index > 1 || firstColumn === 3 ? "md:col-span-4" : "md:col-span-6"
+              }`}
             >
-              <div className="flex flex-col gap-3 mb-6 md:p-4 h-full">
+              <div className="flex flex-col gap-3 md:p-4 h-full">
                 <Link href={`/blog/${post.slug}`} className="rounded-xl overflow-hidden">
                   <Image
                     className="aspect-[16/9] w-full object-cover group-hover:scale-105 duration-300"
