@@ -9,7 +9,7 @@ import { FaYoutube } from "react-icons/fa6";
 const Footer = () => {
   return (
     <nav className="bg-background flex-justify-center">
-      <div className="max-w-7xl w-11/12 h-full flex flex-col pt-10 px-8 pb-2 gap-16 md:px-10 md:mx-auto md:gap-32">
+      <div className="max-w-7xl w-11/12 h-full flex flex-col pt-10 px-8 pb-2 gap-12 md:px-10 md:mx-auto md:gap-16">
         <div className="flex flex-col gap-2 md:hidden">
           <div className="flex gap-5">
             <Link
@@ -47,7 +47,7 @@ const Footer = () => {
             className="hidden md:block"
           />
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Community</h4>
+            <h4 className="text-b1 font-bold">Community</h4>
             <Link href="https://osu.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
               osu!
             </Link>
@@ -62,7 +62,7 @@ const Footer = () => {
             </Link>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Blog</h4>
+            <h4 className="text-b1 font-bold">Blog</h4>
             <Link href="/blog?c=osu" className="text-b2 hover:text-fuchsia-500">
               osu!
             </Link>
@@ -74,7 +74,7 @@ const Footer = () => {
             </Link>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Company</h4>
+            <h4 className="text-b1 font-bold">Company</h4>
             <Link href="/about" className="text-b2 hover:text-fuchsia-500">
               About
             </Link>
@@ -92,7 +92,7 @@ const Footer = () => {
             </Link>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-h4 font-bold">Support us!</h4>
+            <h4 className="text-b1 font-bold">Support us!</h4>
             <Link href="https://trakteer.id/datenshi" className="text-b2 hover:text-fuchsia-500">
               Trakteer
             </Link>
@@ -104,7 +104,7 @@ const Footer = () => {
             </Link>
           </div>
           <div className="flex-col gap-2 hidden md:flex">
-            <h4 className="text-h4 font-bold">Follow us!</h4>
+            <h4 className="text-b1 font-bold">Follow us!</h4>
             <div className="flex gap-2">
               <Link
                 href="https://www.facebook.com/datenshigamesid"
@@ -133,7 +133,9 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <p className="text-center text-b1">© 2024 PT Datenshi Games Indonesia </p>
+        <p className="text-center text-b2 text-neutral-mid" suppressHydrationWarning>
+          © 2020 - {new Date().getFullYear()} PT Datenshi Games Indonesia
+        </p>
       </div>
     </nav>
   );

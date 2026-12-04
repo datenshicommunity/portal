@@ -196,41 +196,39 @@ function BlogLists({
               style={{ gridColumn: `span ${index > 1 ? 4 : 12 / firstColumn}` }}
               className="group hover:bg-card transition-colors duration-300 rounded-2xl"
             >
-              <Link href={`/blog/${post.slug}`}>
-                <div className="flex flex-col gap-2 mb-10 md:p-4 h-full">
-                  <div className="rounded-xl overflow-hidden">
-                    <Image
-                      className="aspect-[16/9] w-full object-cover group-hover:scale-110 duration-300"
-                      key={post.image}
-                      alt={post.title}
-                      src={post.image}
-                      width={index > 1 ? 400 : 600}
-                      height={index > 1 ? 250 : 375}
-                    />
-                  </div>
-                  <div>
-                    <p className="text-b3 md:text-b2 text-neutral-mid">
-                      {new Date(post.date).toLocaleDateString(
-                        Intl.NumberFormat().resolvedOptions().locale,
-                        {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        },
-                      )}
-                      <Link href={`/blog?c=${post.category}`}>
-                        <span className="ml-2 text-primary-200 hover:underline">
-                          {post.category.toLocaleUpperCase()}
-                        </span>
-                      </Link>
-                    </p>
-                    <p className="text-b1 md:text-h4 font-bold text-wrap">{post.title}</p>
-                  </div>
+              <div className="flex flex-col gap-3 mb-6 md:p-4 h-full">
+                <Link href={`/blog/${post.slug}`} className="rounded-xl overflow-hidden">
+                  <Image
+                    className="aspect-[16/9] w-full object-cover group-hover:scale-105 duration-300"
+                    key={post.image}
+                    alt={post.title}
+                    src={post.image}
+                    width={index > 1 ? 400 : 600}
+                    height={index > 1 ? 250 : 375}
+                  />
+                </Link>
+                <div className="flex flex-col gap-1">
+                  <p className="text-b3 text-neutral-mid">
+                    {new Date(post.date).toLocaleDateString(Intl.NumberFormat().resolvedOptions().locale, {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                    <Link href={`/blog?c=${post.category}`}>
+                      <span className="ml-2 font-bold text-primary-200 hover:underline">
+                        {post.category.toLocaleUpperCase()}
+                      </span>
+                    </Link>
+                  </p>
+                  <Link href={`/blog/${post.slug}`}>
+                    <h3 className="text-b1 font-bold leading-snug line-clamp-2 hover:text-primary-200">{post.title}</h3>
+                  </Link>
+                </div>
                   {showTag && (
-                    <div className="flex gap-2 flex-wrap">
+                    <div className="flex gap-2 flex-wrap mt-auto">
                       {post.tag.split(",").map((el) => (
                         <Link
-                          className="text-primary-50/80 hover:text-white px-4 py-1 text-b3 font-bold rounded-full border border-primary-50 hover:bg-primary-500 cursor-pointer transition-colors"
+                          className="text-primary-50/80 hover:text-white px-3 py-0.5 text-b3 rounded-full border border-white/25 hover:bg-primary-500 cursor-pointer transition-colors"
                           key={el}
                           href={"/blog/search?q=%23" + el.trim()}
                         >
@@ -239,8 +237,7 @@ function BlogLists({
                       ))}
                     </div>
                   )}
-                </div>
-              </Link>
+              </div>
             </div>
           ))}
       </div>
