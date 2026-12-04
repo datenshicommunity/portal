@@ -10,6 +10,7 @@
     "build": "node src/lib/MDX.mjs build && next build",
     "start": "next start",
     "lint": "next lint",
+    "cover": "node scripts/make-cover.mjs",
     "clean": "node src/lib/MDX.mjs clean"
   },
   "dependencies": {

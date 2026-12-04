@@ -60,6 +60,14 @@ tag: osu, news
 
 All fields are required. `slug` and `url` are generated; do not add them. Remote images must come from a host listed in `next.config.mjs`.
 
+No artwork for the post? Generate a cover. This writes `public/covers/<post name>.jpg` and updates the `image` line:
+
+```bash
+npm run cover -- posts/osu/2026-01-01-title.md
+```
+
+It needs Chrome, Edge or Chromium installed (set `CHROME_PATH` if it is not found) and a network connection for the logo. The colour and label follow the post's tags. Running it again replaces the cover, so do that after changing the title or date.
+
 `src/lib/MDX.mjs` turns posts into `src/pages/blog/*.mdx`, `src/lib/MDXfm.json` and `public/feed.xml`. These are generated and ignored by git.
 
 ## Deployment
