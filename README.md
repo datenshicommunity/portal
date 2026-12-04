@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Datenshi Portal
 
-## Getting Started
+Source of [datenshi.pw](https://datenshi.pw): a statically generated Next.js (Pages Router) site with the community blog.
 
-First, run the development server:
+## Development
+
+Requires Node.js 24.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev     # http://localhost:3000, regenerates posts on change
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Writing a post
 
-You can start editing the page by modifying `app/index.tsx`. The page auto-updates as you edit the file.
+Add a Markdown file to `posts/<category>/`, named `YYYY-MM-DD-title.md`. Categories used by the blog filter: `osu`, `minecraft`, `events`, `other`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```yaml
+---
+date: 2026-01-01 12:00:00
+title: "Title"
+description: "Short summary"
+image: https://placehold.co/1200x630.png
+category: osu
+author: yourname
+tag: osu, news
+---
+```
 
-## Learn More
+All fields are required. `slug` and `url` are generated; do not add them. Remote images must come from a host listed in `next.config.mjs`.
 
-To learn more about Next.js, take a look at the following resources:
+`src/lib/MDX.mjs` turns posts into `src/pages/blog/*.mdx`, `src/lib/MDXfm.json` and `public/feed.xml`. These are generated and ignored by git.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Vercel, through `.github/workflows/deploy-vercel.yml`. Pushing to `master` deploys production; pull requests get a preview.
