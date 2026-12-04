@@ -51,9 +51,6 @@ const Footer = () => {
             <Link href="https://osu.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
               osu!
             </Link>
-            <Link href="https://mc.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
-              Minecraft
-            </Link>
             <Link href="https://docs.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
               Documentation
             </Link>
@@ -65,9 +62,6 @@ const Footer = () => {
             <h4 className="text-h4 font-bold">Blog</h4>
             <Link href="/blog?c=osu" className="text-b2 hover:text-fuchsia-500">
               osu!
-            </Link>
-            <Link href="/blog?c=minecraft" className="text-b2 hover:text-fuchsia-500">
-              Minecraft
             </Link>
             <Link href="/blog?c=events" className="text-b2 hover:text-fuchsia-500">
               Events

@@ -267,7 +267,7 @@ async function generateRSS() {
   const feedOptions = {
     title: "DATENSHI",
     description:
-      "Welcome to our community, we are based from Indonesia and growing community, we have multi gaming community server between osu! and Minecraft, the main community it was osu! private server who it’s the first one in our Country and the sub-community it’s Minecraft with Survival Gamemode, Come and Join Us!",
+      "Welcome to our community, we are based from Indonesia and growing community, the main community is the osu! private server, the first one in our country. Come and Join Us!",
     site_url: "https://datenshi.pw/",
     pubDate: new Date(),
     generator: "Yohane",

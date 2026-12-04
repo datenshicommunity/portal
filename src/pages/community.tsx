@@ -21,22 +21,12 @@ export default function Community() {
                     </Link>
                 </section>
                 {/* Community */}
-                <section className="grid grow-cols-1 md:grid-cols-3 gap-4">
+                <section className="grid grow-cols-1 md:grid-cols-2 gap-4">
                     <div className="flex flex-col items-center gap-12 my-16">
                         <h1 className="text-h4 md:text-h2 font-bold leading-none">Main Community</h1>
                         <div className="relative h-[180px] w-[180px] mx-auto">
                             <Image
                                 src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
-                                alt="Datenshi Logo"
-                                fill
-                            ></Image>
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-center gap-12 my-16">
-                        <h1 className="text-h4 md:text-h2 font-bold leading-none">Sub-Community</h1>
-                        <div className="relative h-[180px] w-[180px] mx-auto">
-                            <Image
-                                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/datenshi-minecraft-500.png"
                                 alt="Datenshi Logo"
                                 fill
                             ></Image>

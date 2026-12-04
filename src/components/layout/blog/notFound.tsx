@@ -7,7 +7,7 @@ const NotFound = ({ searchValue }: { searchValue?: string }) => {
   const currentPath = usePathname();
   const checkSearchParam = currentPath?.includes("search") ? "" : "/search";
 
-  const listSuggestion = ["osu", "minecraft", "event"];
+  const listSuggestion = ["osu", "event"];
 
   return (
     <main className="max-w-7xl mx-auto px-8 py-4">
