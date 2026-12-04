@@ -14,7 +14,8 @@ function Search() {
 
   const filteredPosts = Posts.filter((post) => {
     if (searchValue.startsWith("#")) {
-      return post.tag.includes(searchValue.slice(1));
+      const wanted = searchValue.slice(1).toLowerCase();
+      return post.tag.split(",").some((tag) => tag.trim().toLowerCase() === wanted);
     }
 
     return post.title.toLowerCase().includes(searchValue!.toLowerCase());

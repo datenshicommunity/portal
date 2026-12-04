@@ -6,18 +6,20 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import BackToTopButton from "@/components/ui/backToTop";
 
+const MIN_POSTS_PER_CHIP = 3;
+
+const getTags = (tag: string) => tag.split(",").map((el) => el.trim().toLowerCase());
+
 function BlogLists({
   posts,
   showFilter = true,
   firstColumn = 2,
-  selectCategory = "all",
   limit = 8,
   infiniteScroll = true,
   showTag = false,
 }: {
   showFilter?: boolean;
   firstColumn?: number;
-  selectCategory?: string;
   limit?: number;
   infiniteScroll?: boolean;
   showTag?: boolean;
@@ -26,19 +28,15 @@ function BlogLists({
     title: string;
     description?: string;
     image: string;
-    category: string;
     author: string;
     tag: string;
     slug: string;
   }[];
 }) {
-  const [category, setCategory] = useState(selectCategory);
   const [limitPosts, setLimitPosts] = useState(limit);
   const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const observerTarget = useRef(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
   const router = useRouter();
   const searchParams = useSearchParams();
   const currentPath = usePathname();
@@ -48,30 +46,23 @@ function BlogLists({
     setHasMounted(true);
   }, []);
 
-  const categoryParams = searchParams?.get("c");
-  useEffect(() => {
-    if (categoryParams) {
-      setCategory(categoryParams);
-    }
-  }, [categoryParams]);
+  // `c` is the old category parameter; every old category also exists as a tag.
+  const activeTag = searchParams?.get("tag") || searchParams?.get("c") || "all";
 
   useEffect(() => {
     setLimitPosts(limit);
   }, [posts]);
 
-  const filteredPosts = posts
-    .filter((post) => category === "all" || post.category === category)
-    .splice(0, limitPosts);
+  const matchingPosts = posts.filter(
+    (post) => activeTag === "all" || getTags(post.tag).includes(activeTag),
+  );
+  const filteredPosts = matchingPosts.slice(0, limitPosts);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          if (
-            limitPosts >=
-            posts.filter((post) => category === "all" || post.category === category).length
-          )
-            return;
+          if (limitPosts >= matchingPosts.length) return;
           setLoading(true);
           const timer = setTimeout(() => {
             setLimitPosts(limitPosts + 6);
@@ -93,7 +84,7 @@ function BlogLists({
         observer.unobserve(observerTarget.current);
       }
     };
-  }, [observerTarget, limitPosts, category]);
+  }, [observerTarget, limitPosts, activeTag]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -105,87 +96,40 @@ function BlogLists({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const handleCategoryChange = (category: string) => {
+  const handleTagChange = (tag: string) => {
     setLimitPosts(limit);
-    setCategory(category);
-    router.replace(`${currentPath}?c=${category}`, { scroll: false });
-    setIsOpen(false);
+    router.replace(tag === "all" ? `${currentPath}` : `${currentPath}?tag=${encodeURIComponent(tag)}`, {
+      scroll: false,
+    });
   };
 
-  const categories = [
-    { label: "ALL", value: "all" },
-    { label: "osu!", value: "osu" },
-    { label: "EVENTS", value: "events" },
-    { label: "OTHER", value: "other" },
-  ];
-
-  const selectedCategoryLabel = categories.find((cat) => cat.value === category)?.label || "ALL";
-
-  const [isOpen, setIsOpen] = useState(false);
-
-  const toggleDropdown = () => {
-    setIsOpen(!isOpen);
-  };
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  // Chips come from the posts themselves, so a new topic needs no code change.
+  const tagCounts = new Map<string, number>();
+  posts.forEach((post) =>
+    getTags(post.tag).forEach((tag) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)),
+  );
+  const filterTags = [...tagCounts]
+    .filter(([tag, count]) => count >= MIN_POSTS_PER_CHIP && tag !== "other")
+    .sort((a, b) => b[1] - a[1])
+    .map(([tag]) => tag);
+  if (activeTag !== "all" && !filterTags.includes(activeTag)) filterTags.push(activeTag);
 
   return (
     <>
       <BackToTopButton />
       {showFilter && (
-        <div className="flex w-full justify-center gap-2 mb-10">
-          {isMobile ? (
-            <div className="grow flex w-full justify-center">
-              <Button className="rounded-full w-3/4 justify-between" onClick={toggleDropdown}>
-                {selectedCategoryLabel}
-                <svg
-                  className="w-5 h-5 ml-2 fill-current"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="m 10.5 9 l 4.5 4.5 l 4.5 -4.5 l 1.5 1.5 l -6 5.379 l -6 -5.379 z" />
-                </svg>
-              </Button>
-
-              <div
-                ref={dropdownRef}
-                className={`absolute z-10 flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
-                  ${isOpen ? "opacity-100 translate-y-2" : "opacity-0 translate-y-0"}`}
-                style={{ maxHeight: isOpen ? "260px" : "0", overflow: "hidden" }}
-              >
-                {categories.map((cat) => (
-                  <Button
-                    onClick={() => handleCategoryChange(cat.value)}
-                    className="grow px-4 py-2 hover:bg-primary-400"
-                    variant={category === cat.value ? "default" : "ghost"}
-                    key={cat.value}
-                  >
-                    {cat.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            categories.map((cat) => (
-              <Button
-                key={cat.value}
-                onClick={() => handleCategoryChange(cat.value)}
-                variant={category === cat.value ? "default" : "ghost"}
-                size="sm"
-              >
-                {cat.label}
-              </Button>
-            ))
-          )}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {["all", ...filterTags].map((tag) => (
+            <Button
+              key={tag}
+              onClick={() => handleTagChange(tag)}
+              variant={activeTag === tag ? "default" : "ghost"}
+              size="sm"
+              aria-pressed={activeTag === tag}
+            >
+              {tag === "all" ? "All" : `#${tag}`}
+            </Button>
+          ))}
         </div>
       )}
       <div className={`grid ${isMobile ? "grid-cols-1" : "grid-cols-12"} mt-12`}>
@@ -214,9 +158,9 @@ function BlogLists({
                       month: "long",
                       day: "numeric",
                     })}
-                    <Link href={`/blog?c=${post.category}`}>
+                    <Link href={`/blog?tag=${encodeURIComponent(getTags(post.tag)[0])}`}>
                       <span className="ml-2 font-bold text-primary-200 hover:underline">
-                        {post.category.toLocaleUpperCase()}
+                        #{getTags(post.tag)[0]}
                       </span>
                     </Link>
                   </p>

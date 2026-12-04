@@ -26,7 +26,6 @@ const requiredFrontmatter = [
   "title",
   "description",
   "image",
-  "category",
   "author",
   "tag",
   "slug",
@@ -302,13 +301,13 @@ async function generateRSS() {
   };
   const feed = new RSS(feedOptions);
   posts.forEach((post) => {
-    const category = post.category.trim().split(",");
+    const tags = post.tag.split(",").map((tag) => tag.trim());
     feed.item({
       title: post.title,
       description: post.description,
       url: post.url,
       author: post.author,
-      categories: category,
+      categories: tags,
       date: new Date(post.date),
     });
   });
