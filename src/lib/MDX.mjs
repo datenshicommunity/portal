@@ -231,6 +231,9 @@ async function convertFrontmatter(input, path) {
     }
   });
 
+  // Hide the header cover when the article body already shows the same image.
+  head.push(`export const hideCover = ${raw.content.includes(String(frontmatter.image))};`);
+
   const result = head.join("\n") + "\n" + top + raw.content + "\n" + bottom.trim();
   return { result, frontmatter };
 }

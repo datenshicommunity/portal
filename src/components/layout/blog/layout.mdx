@@ -1,16 +1,10 @@
-import HeaderImage from "@/components/ui/headerImage";
-import { MdCalendarMonth } from "react-icons/md";
+import PostHeader from "@/components/layout/blog/postHeader";
+import RelatedPosts from "@/components/layout/blog/relatedPosts";
 import SocialSection from "@/components/layout/blog/socialSection";
 import { OGHead } from "@/components/layout/ogHead";
 
-<HeaderImage src={image} />
 <OGHead title={title + " | Datenshi"} description={description} image={image} url={url} />
-<div className="flex flex-col my-3 not-prose">
-  <p className="text-b3 flex gap-1 items-center">
-    <MdCalendarMonth className="text-b2 mb-1" />
-    <span>{date}</span> <span>by {author}</span>
-  </p>
-  <h1 className="text-h4 md:text-h1 font-bold">{title}</h1>
-</div>
+<PostHeader title={title} date={date} author={author} tags={tag} image={image} hideCover={hideCover} />
 {children}
-<SocialSection title={title} slug={slug} tags={tag} />
+<RelatedPosts slug={slug} tags={tag} />
+<SocialSection title={title} slug={slug} />
