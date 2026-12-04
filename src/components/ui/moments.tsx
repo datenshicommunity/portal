@@ -64,8 +64,8 @@ export default function Moments() {
                         className="transition-transform duration-300 transform group-hover:scale-105"
                         style={{ objectFit: 'cover' }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 group-hover:animate-slideUp flex items-end justify-center">
-                        <h1 className="text-h1 text-xl py-4">{image.title}</h1>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-center px-3 text-center">
+                        <h3 className="text-b2 font-bold py-4">{image.title}</h3>
                     </div>
                 </div>
 
@@ -77,8 +77,8 @@ export default function Moments() {
                     className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 ${modalClass}`}
                     onClick={handleOverlayClick}
                 >
-                    <div className="border border-neutral-dark rounded-[20px] flex flex-col justify-center w-[888px] h-[639px] bg-card p-5">
-                        <div className="relative w-full h-full flex items-center justify-center">
+                    <div className="border border-neutral-dark rounded-[20px] flex flex-col justify-center w-[calc(100%-2rem)] max-w-[888px] max-h-[90svh] overflow-y-auto bg-card p-4 md:p-5">
+                        <div className="relative w-full aspect-video shrink-0">
                             <Image
                                 src={images[currentIndex].src}
                                 className="rounded-[8px] max-w-full max-h-full"
@@ -90,9 +90,9 @@ export default function Moments() {
                                 onClick={() => toggleModal()}
                             >&times;</Button>
                         </div>
-                        <div className="mx-8">
-                            <h1 className="text-h4 font-bold text-center py-2">{images[currentIndex].title}</h1>
-                            <p className="text-b1 text-center pb-4">{images[currentIndex].description}</p>
+                        <div className="md:mx-8">
+                            <h3 className="text-b1 md:text-h4 font-bold text-center py-2">{images[currentIndex].title}</h3>
+                            <p className="text-b2 text-center pb-2">{images[currentIndex].description}</p>
                         </div>
                     </div>
                 </div>

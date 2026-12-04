@@ -8,7 +8,7 @@ author: troke12
 tag: other, ragnarok
 ---
 
-> **Note:** Datenshi Ragnarok (ro.datenshi.pw) has been shut down and is no longer operating.
+> **Note:** Datenshi Ragnarok (ro.datenshi.pw) was shut down on October 30, 2025 and is no longer operating.
 
 [![ragnarok](https://imgassets.datenshi.pw/Coming_soon_ragnarok.jpg)](https://ro.datenshi.pw)
 

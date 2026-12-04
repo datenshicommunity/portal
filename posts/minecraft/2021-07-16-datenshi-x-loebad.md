@@ -8,7 +8,7 @@ author: troke12
 tag: minecraft, rebranding, collaboration
 ---
 
-> **Note:** The Datenshi Minecraft server (mc.datenshi.pw) has been shut down and is no longer operating.
+> **Note:** The Datenshi Minecraft server (mc.datenshi.pw) was shut down on September 3, 2025 and is no longer operating.
 
 Hello everyone! thanks for waiting us, maintenance for minecraft server is over, we have a big news after maintenance, first of all our server is merged with @Loebad434 server!
 

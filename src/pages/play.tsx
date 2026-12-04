@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import HeaderImage from "@/components/ui/headerImage";
+import PageHero from "@/components/ui/pageHero";
 import { Button } from "@/components/ui/button";
 
 const REGISTER_URL = "https://osu.datenshi.pw/register";
@@ -65,29 +65,28 @@ const faq = [
 
 export default function Play() {
   return (
-    <main className="max-w-3xl mx-auto px-4 md:px-8 py-4">
-      <HeaderImage />
-      <div className="my-16 text-center">
-        <h1 className="font-bold text-h2 md:text-h0">How to Play</h1>
-        <p className="text-b1">Join the Datenshi osu! private server in a few minutes.</p>
-        <Button asChild size="lg" className="mt-8">
+    <main>
+      <PageHero title="How to Play" subtitle="Join the Datenshi osu! private server in a few minutes.">
+        <Button asChild size="lg">
           <a href={REGISTER_URL}>Create an account</a>
         </Button>
-      </div>
+      </PageHero>
 
+      <div className="max-w-3xl mx-auto px-6 md:px-8 pb-16">
       <ol className="flex flex-col gap-4">
         {steps.map((step, i) => (
-          <li key={step.title} className="bg-card rounded-2xl p-6">
-            <h2 className="text-h4 font-bold mb-2">
-              {i + 1}. {step.title}
-            </h2>
-            <p className="text-b2">{step.body}</p>
+          <li key={step.title} className="flex gap-4 bg-card rounded-2xl p-6">
+            <span className="grid place-items-center shrink-0 size-10 rounded-full bg-primary-500 font-bold">{i + 1}</span>
+            <div className="min-w-0">
+              <h2 className="text-b1 font-bold leading-10">{step.title}</h2>
+              <p className="text-b2 text-primary-50/80">{step.body}</p>
+            </div>
           </li>
         ))}
       </ol>
 
       <section className="my-16">
-        <h2 className="text-h3 font-bold mb-5 text-center">Video guide</h2>
+        <h2 className="text-h3 font-bold mb-6 text-center">Video guide</h2>
         <iframe
           title="How to connect to Datenshi"
           src="https://www.youtube.com/embed/kpDWFVDY538"
@@ -98,7 +97,7 @@ export default function Play() {
       </section>
 
       <section className="my-16">
-        <h2 className="text-h3 font-bold mb-5 text-center">FAQ</h2>
+        <h2 className="text-h3 font-bold mb-6 text-center">FAQ</h2>
         <div className="flex flex-col gap-3">
           {faq.map((item) => (
             <details key={item.q} className="bg-card rounded-2xl p-5">
@@ -114,6 +113,7 @@ export default function Play() {
         <a href="https://datenshicommunity.github.io/pp.html">How PP works</a>
         <Link href="/discord">Ask for help on Discord</Link>
       </section>
+      </div>
     </main>
   );
 }

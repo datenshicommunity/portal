@@ -8,7 +8,7 @@ author: troke12
 tag: ragnarok, event
 ---
 
-> **Catatan:** Datenshi Ragnarok Online (ro.datenshi.pw) saat ini sudah shutdown dan tidak sedang beroperasi.
+> **Catatan:** Datenshi Ragnarok Online (ro.datenshi.pw) sudah shutdown pada 30 Oktober 2025 dan tidak sedang beroperasi.
 
 🎉 **Datenshi Ragnarok Private Server — Beta Testing Dibuka!** 🎉
 
