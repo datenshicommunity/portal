@@ -1,47 +1,60 @@
-import Image from "@/components/ui/image";
+// next/image directly: the fading wrapper stays invisible if the file loads before hydration.
+import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import HeaderImage from "@/components/ui/headerImage";
 import { Button } from "@/components/ui/button";
 
+const suggestions = [
+  { label: "How to Play", href: "/play" },
+  { label: "Community", href: "/community" },
+  { label: "About", href: "/about" },
+  { label: "Discord", href: "/discord" },
+];
+
 const Custom404: React.FC = () => {
-    return (
-        <main className="max-w-7xl min-h-screen mx-auto flex flex-col md:flex-row justify-center">
-            <HeaderImage className="!top-0" />
-            <div className="grow flex flex-col md:flex-row mx-[24px] md:mx-[100px] my-[160px] md:my-[80px]">
-                <div className="basis-full md:basis-1/2 flex flex-col place-content-center gap-12">
-                    <div className="flex flex-col">
-                        <p className="text-h4 md:text-h1 font-bold">Poof! The page is gone</p>
-                        <p className="text-b1 mt-4">
-                            Seems like Yohane can&rsquo;t find the page you&rsquo;re looking for...
-                        </p>
-                    </div>
-                    <div className="flex-col hidden md:flex">
-                        <h4 className="text-h4 font-bold">Some other pages to visit</h4>
-                        <Link href="/" className="text-b2 mt-4 hover:text-primary-200">
-                            Home
-                        </Link>
-                        <Link href="/community" className="text-b2 mt-3 hover:text-primary-200">
-                            Community
-                        </Link>
-                        <Link href="/blog" className="text-b2 mt-3 hover:text-primary-200">
-                            Blogs
-                        </Link>
-                    </div>
-                </div>
-                <div className="flex grow justify-center items-center">
-                    <Image
-                        src="/static/images/yohane-nyasar.gif"
-                        height={445}
-                        width={445}
-                        className="max-w-full max-h-full object-contain"
-                        alt="yohane nyasar"
-                        unoptimized
-                    />
-                </div>
-            </div>
-        </main>
-    );
+  return (
+    <main className="max-w-7xl mx-auto px-6 md:px-8 min-h-[calc(100svh-4rem)] flex flex-col items-center justify-center gap-5 py-12 text-center">
+      <HeaderImage className="!top-0" />
+      <Image
+        src="/static/images/yohane-nyasar.gif"
+        alt="Yohane looking lost"
+        width={320}
+        height={320}
+        className="w-60 h-60 md:w-80 md:h-80 object-contain"
+        priority
+        unoptimized
+      />
+      <span className="px-4 py-1 rounded-full border border-white/20 text-b3 font-bold tracking-[0.3em] text-primary-200">
+        ERROR 404
+      </span>
+      <h1 className="text-h3 md:text-h1 font-bold leading-tight text-balance">
+        Poof! The page is gone
+      </h1>
+      <p className="max-w-md text-b2 md:text-b1 text-primary-50/70 text-balance">
+        Seems like Yohane can&rsquo;t find the page you&rsquo;re looking for...
+      </p>
+      <div className="flex flex-wrap justify-center gap-3 mt-2">
+        <Button asChild size="lg">
+          <Link href="/">Back to home</Link>
+        </Button>
+        <Button asChild size="lg" variant="outline">
+          <Link href="/blog">Read the blog</Link>
+        </Button>
+      </div>
+      <nav aria-label="Other pages" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4">
+        {suggestions.map((page) => (
+          <Link
+            key={page.href}
+            href={page.href}
+            className="text-b2 text-primary-50/60 hover:text-primary-200 transition-colors"
+          >
+            {page.label}
+          </Link>
+        ))}
+      </nav>
+    </main>
+  );
 };
 
 export default Custom404;
