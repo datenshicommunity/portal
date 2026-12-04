@@ -8,6 +8,8 @@ author: troke12
 tag: events, osu, std
 ---
 
+> **Note:** The Datenshi Minecraft server (mc.datenshi.pw) has been shut down and is no longer operating.
+
 ![img](https://imgassets.datenshi.pw/kurosawa/876632431124414495/All_Event_Update_Banner_2-02.jpg)
 
 Tomorrow, we are celebrating 76th Indonesia Independence Day, in this moment there are some events are in progress, if you miss out you can check it on our official Twitch or website.

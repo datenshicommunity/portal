@@ -8,6 +8,8 @@ author: troke12
 tag: minecraft, rebranding, collaboration
 ---
 
+> **Note:** The Datenshi Minecraft server (mc.datenshi.pw) has been shut down and is no longer operating.
+
 Hello everyone! thanks for waiting us, maintenance for minecraft server is over, we have a big news after maintenance, first of all our server is merged with @Loebad434 server!
 
 If you don't know about her, she is known as Indie Vtuber who also being Brand Ambassador for osu!Datenshi, beside that she is owner for her minecraft server, after a long discussion we decided merging with her server to Datenshi, i'm glad to announce this and once again welcome to our family!

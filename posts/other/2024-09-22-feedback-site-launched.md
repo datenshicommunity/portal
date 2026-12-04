@@ -8,6 +8,8 @@ author: troke12
 tag: other, feedback, site, minecraft feedback
 ---
 
+> **Note:** The Datenshi feedback site (feedback.datenshi.pw) has been shut down and is no longer operating.
+
 Hello tenshi-tachi!
 
 We're excited to announce the launch of our new Feedback Site! As you know, our Minecraft server has been live for a full day now, and we're sure you’ve had a chance to dive in and explore. Since we're constantly working to improve your experience, we want to hear from you!

@@ -8,6 +8,8 @@ author: troke12
 tag: other, ragnarok
 ---
 
+> **Note:** Datenshi Ragnarok (ro.datenshi.pw) has been shut down and is no longer operating.
+
 [![ragnarok](https://imgassets.datenshi.pw/Coming_soon_ragnarok.jpg)](https://ro.datenshi.pw)
 
 Coming soon our next game! Ragnarok!
