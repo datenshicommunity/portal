@@ -12,9 +12,34 @@ const withMDX = MDX({
   },
 });
 
+// Report-only: violations show up in the browser console without blocking anything.
+const reportOnlyCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://cdn.rollbar.com https://*.disqus.com https://*.disquscdn.com",
+  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.disquscdn.com",
+  "img-src 'self' data: https:",
+  "font-src 'self' data: https://cdn.jsdelivr.net",
+  "connect-src 'self' https://api.rollbar.com https://*.disqus.com",
+  "frame-src https://www.youtube.com https://docs.google.com https://www.desmos.com https://disqus.com https://*.disqus.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "Content-Security-Policy-Report-Only", value: reportOnlyCsp },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   pageExtensions: ["js", "jsx", "mdx", "md", "ts", "tsx"],
   images: {
     remotePatterns: [

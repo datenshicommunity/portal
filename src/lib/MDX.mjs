@@ -225,9 +225,9 @@ async function convertFrontmatter(input, path) {
           day: "numeric",
         },
       );
-      head.push(`export const ${key} = "${date}";`);
+      head.push(`export const ${key} = ${JSON.stringify(date)};`);
     } else {
-      head.push(`export const ${key} = "${frontmatter[key]}";`);
+      head.push(`export const ${key} = ${JSON.stringify(String(frontmatter[key]))};`);
     }
   });
 
@@ -285,11 +285,7 @@ async function generateRSS() {
       date: new Date(post.date),
     });
   });
-  const result = feed
-    .xml(true)
-    .replace(/&/g, "&amp;")
-    .replaceAll(/<!\[CDATA\[|\]\]>/g, "");
-  return fs.writeFile(FeedDir, result, { flag: "w+" });
+  return fs.writeFile(FeedDir, feed.xml(true), { flag: "w+" });
 }
 
 export default async function init() {
