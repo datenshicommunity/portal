@@ -19,6 +19,7 @@ export const OGHead = ({
       <title key="title">{title}</title>
       <meta key="meta:title" name="title" content={title} />
       <meta key="meta:description" name="description" content={description} />
+      <link key="canonical" rel="canonical" href={url} />
 
       {/*/!*Open Graph / Facebook*!/*/}
       <meta key="og:type" property="og:type" content="website" />

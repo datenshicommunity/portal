@@ -64,17 +64,20 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden md:grid grid-flow-col auto-cols-max grow gap-8 mx-12 items-center h-full">
-          <Link href="/" className="hover:bg-white/25 rounded-full px-4 h-10 grid place-items-center transition-colors">
+        <div className="hidden md:grid grid-flow-col auto-cols-max grow gap-1 mx-2 lg:gap-8 lg:mx-12 items-center h-full">
+          <Link href="/" className="hover:bg-white/25 px-3 rounded-full h-10 grid place-items-center transition-colors whitespace-nowrap">
             Home
           </Link>
-          <Link href="/community" className="hover:bg-white/25 px-4 rounded-full h-10 grid place-items-center transition-colors">
+          <Link href="/play" className="hover:bg-white/25 px-3 rounded-full h-10 grid place-items-center transition-colors whitespace-nowrap">
+            How to Play
+          </Link>
+          <Link href="/community" className="hover:bg-white/25 px-3 rounded-full h-10 grid place-items-center transition-colors whitespace-nowrap">
             Community
           </Link>
-          <Link href="/blog" className="hover:bg-white/25 px-4 rounded-full h-10 grid place-items-center transition-colors">
+          <Link href="/blog" className="hover:bg-white/25 px-3 rounded-full h-10 grid place-items-center transition-colors whitespace-nowrap">
             Blog
           </Link>
-          <Link href="/about" className="hover:bg-white/25 px-4 rounded-full h-10 grid place-items-center transition-colors">
+          <Link href="/about" className="hover:bg-white/25 px-3 rounded-full h-10 grid place-items-center transition-colors whitespace-nowrap">
             About
           </Link>
         </div>
@@ -94,6 +97,9 @@ const Navbar = () => {
             <Link href="/" onClick={closeMenu} className="hover:bg-white/25 w-full py-2 text-left">
               Home
             </Link>
+            <Link href="/play" onClick={closeMenu} className="hover:bg-white/25 w-full py-2 text-left">
+              How to Play
+            </Link>
             <Link href="/community" onClick={closeMenu} className="hover:bg-white/25 w-full py-2 text-left">
               Community
             </Link>
@@ -107,7 +113,7 @@ const Navbar = () => {
         </div>
 
         <div
-          className="max-md:hidden flex gap-1 items-center w-[300px] h-10 bg-white/25 hover:bg-white/40 rounded-full px-4 transition-colors duration-300 cursor-pointer"
+          className="max-md:hidden flex gap-1 items-center w-10 shrink-0 overflow-hidden whitespace-nowrap lg:w-[300px] h-10 bg-white/25 hover:bg-white/40 rounded-full px-2 lg:px-4 transition-colors duration-300 cursor-pointer"
           onClick={() => setIsOpenModalSearch(true)}
         >
           <MdOutlineSearch size={24} />

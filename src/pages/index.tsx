@@ -8,6 +8,15 @@ import Posts from "@/lib/MDXfm.json";
 import Link from "next/link";
 import HeaderImage from "@/components/ui/headerImage";
 
+const features = [
+  { title: "Three ways to play", text: "Vanilla, Relax and ScoreV2, each with its own leaderboards." },
+  { title: "Leaderboards", text: "Compete on global, country and beatmap rankings." },
+  { title: "Free osu!direct", text: "Download beatmaps from inside the game at no cost." },
+  { title: "Multiplayer", text: "Create rooms and play matches with friends." },
+  { title: "Spectating", text: "Watch other players in real time." },
+  { title: "Ranking requests", text: "Submit beatmaps you want to see ranked." },
+];
+
 export default function Home() {
   return (
     <main>
@@ -23,11 +32,15 @@ export default function Home() {
           <h1 className="text-h2 font-bold whitespace-nowrap leading-tight text-wrap md:text-h0">
             Bringing Games to <br className="md:hidden" />Everyone’s Life
           </h1>
-          <p className="text-b1">Indonesian gaming community for a wonderful gaming experience </p>
-          <Link href={"/discord"}>
-          <Button size="lg">Join our discord
+          <p className="text-b1">An osu! private server with Vanilla, Relax and ScoreV2 leaderboards</p>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button asChild size="lg">
+              <Link href="/play">Play now</Link>
             </Button>
-            </Link>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/discord">Join our Discord</Link>
+            </Button>
+          </div>
         </div>
       </section>
       <section>
@@ -64,6 +77,22 @@ export default function Home() {
               <p className="text-b2 font-light">Join and compete in the events!</p>
             </CardBenefit>
           </div>
+        </div>
+      </section>
+      <section>
+        <div className="max-w-7xl px-8 mx-auto flex flex-col items-center gap-8 py-16">
+          <h2 className="text-h3 font-bold text-center md:text-h1">Why play on Datenshi</h2>
+          <div className="grid grid-cols-1 gap-4 w-full md:grid-cols-3">
+            {features.map((feature) => (
+              <div key={feature.title} className="bg-card rounded-2xl p-6">
+                <h3 className="text-h4 font-bold mb-2">{feature.title}</h3>
+                <p className="text-b2">{feature.text}</p>
+              </div>
+            ))}
+          </div>
+          <Button asChild size="lg">
+            <Link href="/play">How to join</Link>
+          </Button>
         </div>
       </section>
       <section>
