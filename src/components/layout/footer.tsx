@@ -1,143 +1,116 @@
 import Link from "next/link";
 import React from "react";
 import Image from "@/components/ui/image";
-import { FaGithub } from "react-icons/fa6";
-import { FaFacebook } from "react-icons/fa6";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaYoutube } from "react-icons/fa6";
+import { FaDiscord, FaFacebook, FaGithub, FaXTwitter, FaYoutube } from "react-icons/fa6";
+
+const socials = [
+  { label: "Discord", href: "/discord", icon: FaDiscord },
+  { label: "Facebook", href: "https://www.facebook.com/datenshigamesid", icon: FaFacebook },
+  { label: "X", href: "https://x.com/datenshi_org", icon: FaXTwitter },
+  { label: "YouTube", href: "https://www.youtube.com/@datenshicommunity", icon: FaYoutube },
+  { label: "GitHub", href: "https://github.com/datenshicommunity", icon: FaGithub },
+];
+
+const columns = [
+  {
+    title: "Play",
+    links: [
+      { label: "How to Play", href: "/play" },
+      { label: "osu! server", href: "https://osu.datenshi.pw" },
+      { label: "Documentation", href: "https://docs.datenshi.pw" },
+      { label: "Community", href: "/community" },
+    ],
+  },
+  {
+    title: "Blog",
+    links: [
+      { label: "All posts", href: "/blog" },
+      { label: "osu!", href: "/blog?tag=osu" },
+      { label: "Events", href: "/blog?tag=events" },
+      { label: "RSS feed", href: "/feed.xml" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "Careers", href: "/careers" },
+    ],
+  },
+  {
+    title: "Support us",
+    links: [
+      { label: "Trakteer", href: "https://trakteer.id/datenshi" },
+      { label: "Ko-fi", href: "https://ko-fi.com/datenshicommunity" },
+    ],
+  },
+];
+
+const linkClass = "text-b2 text-primary-50/70 hover:text-primary-200 transition-colors w-fit";
 
 const Footer = () => {
   return (
-    <nav className="bg-background flex-justify-center">
-      <div className="max-w-7xl w-11/12 h-full flex flex-col pt-10 px-8 pb-2 gap-12 md:px-10 md:mx-auto md:gap-16">
-        <div className="flex flex-col gap-2 md:hidden">
-          <div className="flex gap-5">
-            <Link
-              href="https://www.facebook.com/datenshigamesid"
-              className="aspect-square fa6 hover:text-fuchsia-600"
-            >
-              <FaFacebook size={32} />
+    <footer className="mt-16 border-t border-white/10 bg-card/40">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 py-12 flex flex-col gap-10">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1 flex flex-col gap-4">
+            <Link href="/" className="flex items-center gap-3 w-fit">
+              <Image
+                alt=""
+                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+                width={48}
+                height={48}
+              />
+              <span className="text-h4 font-bold">DATENSHI</span>
             </Link>
-            <Link
-              href="https://x.com/datenshi_org"
-              className="aspect-square hover:text-fuchsia-600"
-            >
-              <FaXTwitter size={32} />
-            </Link>
-            <Link
-              href="https://www.youtube.com/@datenshicommunity"
-              className="aspect-square hover:text-fuchsia-600"
-            >
-              <FaYoutube size={32} />
-            </Link>
-            <Link
-              href="https://github.com/datenshicommunity"
-              className="aspect-square hover:text-fuchsia-600"
-            >
-              <FaGithub size={32} />
-            </Link>
+            <p className="text-b2 text-primary-50/70 max-w-xs">
+              An osu! private server and gaming community from Indonesia.
+            </p>
+            <div className="flex gap-2">
+              {socials.map(({ label, href, icon: Icon }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  className="grid size-10 place-items-center rounded-full border border-white/15 hover:bg-primary-500 transition-colors"
+                >
+                  <Icon size={18} />
+                </Link>
+              ))}
+            </div>
           </div>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title} className="flex flex-col gap-3">
+              <h2 className="text-b2 font-bold uppercase tracking-wider">{column.title}</h2>
+              {column.links.map((link) => (
+                <Link key={link.href} href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          ))}
         </div>
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-6 md:gap-6">
-          <Image
-            alt="Logo"
-            src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
-            width={120}
-            height={120}
-            className="hidden md:block"
-          />
-          <div className="flex flex-col gap-2">
-            <h4 className="text-b1 font-bold">Community</h4>
-            <Link href="https://osu.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
-              osu!
-            </Link>
-            <Link href="https://docs.datenshi.pw" className="text-b2 hover:text-fuchsia-500">
-              Documentation
-            </Link>
-            <Link href="/play" className="text-b2 hover:text-fuchsia-500">
-              How to Play
-            </Link>
-            <Link href="/discord" className="text-b2 hover:text-fuchsia-500">
-              Discord
-            </Link>
+
+        <div className="flex flex-col gap-4 border-t border-white/10 pt-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-1 text-b3 text-primary-50/50">
+            <p suppressHydrationWarning>
+              © 2020 - {new Date().getFullYear()} PT Datenshi Games Indonesia
+            </p>
+            <p>Not affiliated with or endorsed by ppy Pty Ltd. “osu!” belongs to its owner.</p>
           </div>
-          <div className="flex flex-col gap-2">
-            <h4 className="text-b1 font-bold">Blog</h4>
-            <Link href="/blog?tag=osu" className="text-b2 hover:text-fuchsia-500">
-              osu!
-            </Link>
-            <Link href="/blog?tag=events" className="text-b2 hover:text-fuchsia-500">
-              Events
-            </Link>
-            <Link href="/feed.xml" className="text-b2 hover:text-fuchsia-500">
-              Feed
-            </Link>
-          </div>
-          <div className="flex flex-col gap-2">
-            <h4 className="text-b1 font-bold">Company</h4>
-            <Link href="/about" className="text-b2 hover:text-fuchsia-500">
-              About
-            </Link>
-            <Link href="/contact" className="text-b2 hover:text-fuchsia-500">
-              Contact
-            </Link>
-            <Link href="/careers" className="text-b2 hover:text-fuchsia-500">
-              Careers
-            </Link>
-            <Link href="/terms-of-service" className="text-b2 hover:text-fuchsia-500">
+          <div className="flex gap-6 shrink-0 whitespace-nowrap">
+            <Link href="/terms-of-service" className={linkClass}>
               Terms of Service
             </Link>
-            <Link href="/privacy-policy" className="text-b2 hover:text-fuchsia-500">
+            <Link href="/privacy-policy" className={linkClass}>
               Privacy Policy
             </Link>
           </div>
-          <div className="flex flex-col gap-2">
-            <h4 className="text-b1 font-bold">Support us!</h4>
-            <Link href="https://trakteer.id/datenshi" className="text-b2 hover:text-fuchsia-500">
-              Trakteer
-            </Link>
-            <Link
-              href="https://ko-fi.com/datenshicommunity"
-              className="text-b2 hover:text-fuchsia-500"
-            >
-              Ko-fi
-            </Link>
-          </div>
-          <div className="flex-col gap-2 hidden md:flex">
-            <h4 className="text-b1 font-bold">Follow us!</h4>
-            <div className="flex gap-2">
-              <Link
-                href="https://www.facebook.com/datenshigamesid"
-                className="aspect-square w-8 fa6 hover:text-fuchsia-600"
-              >
-                <FaFacebook size={30} />
-              </Link>
-              <Link
-                href="https://x.com/datenshi_org"
-                className="aspect-square w-8 hover:text-fuchsia-600"
-              >
-                <FaXTwitter size={30} />
-              </Link>
-              <Link
-                href="https://www.youtube.com/@datenshicommunity"
-                className="aspect-square w-8 hover:text-fuchsia-600"
-              >
-                <FaYoutube size={30} />
-              </Link>
-              <Link
-                href="https://github.com/datenshicommunity"
-                className="aspect-square  w-8 hover:text-fuchsia-600"
-              >
-                <FaGithub size={30} />
-              </Link>
-            </div>
-          </div>
         </div>
-        <p className="text-center text-b2 text-neutral-mid" suppressHydrationWarning>
-          © 2020 - {new Date().getFullYear()} PT Datenshi Games Indonesia
-        </p>
       </div>
-    </nav>
+    </footer>
   );
 };
 
