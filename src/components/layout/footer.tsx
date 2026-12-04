@@ -41,6 +41,7 @@ const columns = [
   {
     title: "Support us",
     links: [
+      { label: "Donate", href: "https://osu.datenshi.pw/donate" },
       { label: "Trakteer", href: "https://trakteer.id/datenshi" },
       { label: "Ko-fi", href: "https://ko-fi.com/datenshicommunity" },
     ],
