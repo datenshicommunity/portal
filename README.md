@@ -75,21 +75,22 @@ Open a pull request against `master`. Report security problems privately to cont
 
 ## Credits
 
-### UI/UX Design
+Thank you to the team who designed and built this site.
 
-[**Elvania Christie**](https://www.linkedin.com/in/elvaniachristie/)
-
-### Maintainer
-
-| <a href="https://github.com/troke12"><img src="https://github.com/troke12.png?size=128" width="64" alt="troke12"><br><sub><b>troke12</b></sub></a> |
-|:---:|
-
-### The team who built the portal
-
-Thank you to the team who designed and built this site together.
-
-| <a href="https://github.com/miukyo"><img src="https://github.com/miukyo.png?size=128" width="64" alt="miukyo"><br><sub><b>miukyo</b></sub></a> | <a href="https://github.com/Retiishia"><img src="https://github.com/Retiishia.png?size=128" width="64" alt="Retiishia"><br><sub><b>Retiishia</b></sub></a> | <a href="https://github.com/Nekolicious"><img src="https://github.com/Nekolicious.png?size=128" width="64" alt="Nekolicious"><br><sub><b>Nekolicious</b></sub></a> | <a href="https://github.com/ixfloma"><img src="https://github.com/ixfloma.png?size=128" width="64" alt="ixfloma"><br><sub><b>ixfloma</b></sub></a> | <a href="https://github.com/Rankioto"><img src="https://github.com/Rankioto.png?size=128" width="64" alt="Rankioto"><br><sub><b>Rankioto</b></sub></a> | <a href="https://github.com/afighufran"><img src="https://github.com/afighufran.png?size=128" width="64" alt="afighufran"><br><sub><b>afighufran</b></sub></a> |
-|:---:|:---:|:---:|:---:|:---:|:---:|
+<table>
+<tr>
+<td align="center" width="25%"><a href="https://github.com/troke12"><img src="https://github.com/troke12.png?size=128" width="64" alt="troke12"><br><b>troke12</b></a><br><sub>Product Manager</sub></td>
+<td align="center" width="25%"><a href="https://www.linkedin.com/in/elvaniachristie/"><img src="docs/team/elvania-christie.svg" width="64" alt="Elvania Christie"><br><b>Elvania Christie</b></a><br><sub>UI/UX Designer</sub></td>
+<td align="center" width="25%"><a href="https://github.com/miukyo"><img src="https://github.com/miukyo.png?size=128" width="64" alt="miukyo"><br><b>miukyo</b></a><br><sub>Frontend Lead</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Retiishia"><img src="https://github.com/Retiishia.png?size=128" width="64" alt="Retiishia"><br><b>Retiishia</b></a><br><sub>Frontend</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="https://github.com/Nekolicious"><img src="https://github.com/Nekolicious.png?size=128" width="64" alt="Nekolicious"><br><b>Nekolicious</b></a><br><sub>Frontend</sub></td>
+<td align="center" width="25%"><a href="https://github.com/ixfloma"><img src="https://github.com/ixfloma.png?size=128" width="64" alt="ixfloma"><br><b>ixfloma</b></a><br><sub>Frontend</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Rankioto"><img src="https://github.com/Rankioto.png?size=128" width="64" alt="Rankioto"><br><b>Rankioto</b></a><br><sub>Frontend</sub></td>
+<td align="center" width="25%"><a href="https://github.com/afighufran"><img src="https://github.com/afighufran.png?size=128" width="64" alt="afighufran"><br><b>afighufran</b></a><br><sub>DevOps</sub></td>
+</tr>
+</table>
 
 ## License
 
