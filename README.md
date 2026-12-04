@@ -36,3 +36,13 @@ All fields are required. `slug` and `url` are generated; do not add them. Remote
 ## Deployment
 
 Vercel, through `.github/workflows/deploy-vercel.yml`. Pushing to `master` deploys production; pull requests get a preview.
+
+Pull requests from forks are not deployed, so they get no preview.
+
+## Contributing
+
+Open a pull request against `master`. Report security problems privately to contact@datenshi.pw, not in a public issue.
+
+## License
+
+Source code is [MIT](LICENSE). Brand assets, articles and company texts are excluded; see [NOTICE.md](NOTICE.md).
