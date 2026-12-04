@@ -13,11 +13,13 @@ const ASSETS = "https://raw.githubusercontent.com/datenshicommunity/assets/maste
 const closed = [
   {
     name: "Minecraft",
+    launched: "April 27, 2021",
     logo: `${ASSETS}/datenshi-minecraft-500.png`,
     text: "Our Minecraft server was closed on September 3, 2025.",
   },
   {
     name: "Ragnarok",
+    launched: "October 1, 2024",
     logo: `${ASSETS}/Ragnarok_Logo.png`,
     text: "Datenshi Ragnarok was closed on October 30, 2025.",
   },
@@ -45,6 +47,7 @@ export default function Community() {
             </div>
             <h2 className="text-h4 font-bold">Main Community</h2>
             <p className="text-b2 text-primary-50/70">osu! private server. Open now.</p>
+            <p className="text-b3 text-primary-50/50">Launched April 12, 2020</p>
             <Button asChild className="mt-auto">
               <Link href="/play">How to join</Link>
             </Button>
@@ -59,6 +62,7 @@ export default function Community() {
               </div>
               <h2 className="text-h4 font-bold">{community.name}</h2>
               <p className="text-b2 text-primary-50/70">{community.text}</p>
+              <p className="text-b3 text-primary-50/50">Launched {community.launched}</p>
               <span className="mt-auto rounded-full border border-white/20 px-4 py-1 text-b3 font-bold text-neutral-mid">
                 Closed
               </span>
