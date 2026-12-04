@@ -8,7 +8,7 @@ author: troke12
 tag: events, osu, std
 ---
 
-> **Note:** The Datenshi Minecraft server (mc.datenshi.pw) has been shut down and is no longer operating.
+> **Note:** The Datenshi Minecraft server (mc.datenshi.pw) was shut down on September 3, 2025 and is no longer operating.
 
 ![img](https://imgassets.datenshi.pw/kurosawa/876632431124414495/All_Event_Update_Banner_2-02.jpg)
 

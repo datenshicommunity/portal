@@ -1,96 +1,103 @@
-import HeaderImage from "@/components/ui/headerImage";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { MdOutlineSportsEsports } from "react-icons/md";
-import { HiOutlineDotsHorizontal } from "react-icons/hi";
-import Moments from "@/components/ui/moments";
+import { MdOutlineGridView, MdOutlineSportsEsports } from "react-icons/md";
 import { FaDiscord } from "react-icons/fa6";
+import Moments from "@/components/ui/moments";
+import PageHero from "@/components/ui/pageHero";
+import SectionHeading from "@/components/ui/sectionHeading";
 
 export default function Community() {
-    return (
-        <main className="grow">
-            <HeaderImage className="!top-0" />
-            <div className="max-w-7xl mx-auto flex flex-col">
-                {/* Title */}
-                <section className="flex flex-col justify-center items-center text-center gap-5 my-16">
-                    <h1 className="text-h3 md:text-h0 font-bold">Inside Datenshi</h1>
-                    <p className="text-b2 md:text-b1">Discover what is inside our community! </p>
-                    <Link href={"/discord"}>
-                        <Button size="lg">Discover Datenshi</Button>
-                    </Link>
-                </section>
-                {/* Community */}
-                <section className="grid grow-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex flex-col items-center gap-12 my-16">
-                        <h1 className="text-h4 md:text-h2 font-bold leading-none">Main Community</h1>
-                        <div className="relative h-[180px] w-[180px] mx-auto">
-                            <Image
-                                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
-                                alt="Datenshi Logo"
-                                fill
-                            ></Image>
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-center gap-12 my-16">
-                        <h1 className="text-h4 md:text-h2 font-bold leading-none">Coming Soon</h1>
-                        <div className="bg-gradient-radial from-[#660093] via-[#660093] to-[#8D30B9] flex flex-col items-center justify-center h-[180px] w-[180px] border border-[#D682EA] rounded-[140px] mx-auto">
-                            <MdOutlineSportsEsports size={72} />
-                            <div className="flex gap-3 mt-4 bouncing">
-                                <span className="size-3 bg-white rounded-full"></span>
-                                <span className="size-3 bg-white rounded-full"></span>
-                                <span className="size-3 bg-white rounded-full"></span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                {/* Moments */}
-                <section className="flex flex-col items-center my-16 text-center">
-                    <h1 className="text-h4 md:text-h1 font-bold py-3">Moments in Datenshi</h1>
-                    <Moments />
-                </section>
-                {/* Youtube */}
-                <section className="flex flex-col md:flex-row my-16 gap-4 md:gap-0">
-                    <div className="basis-1/2 place-content-center text-center">
-                        <h1 className="text-h4 md:text-h1 font-bold">Curious with our game play?</h1>
-                        <h4 className="text-b2 md:text-h4">Check out our videos on YouTube!</h4>
-                        <Link href={"/youtube"}>
-                            <Button size="lg" className="mt-8">
-                                Go to YouTube
-                            </Button>
-                        </Link>
-                    </div>
-                    <div className="basis-1/2 place-content-center">
-                        <div className="relative w-full max-w-[608px] max-h-[321px] md:h-auto p-4"
-                        style={{ aspectRatio: '16 / 9' }}>
-                            <iframe
-                                src="https://www.youtube.com/embed/8snOfti9dsQ"
-                                className="size-full overflow-hidden rounded-[16px]"
-                            ></iframe>
-                        </div>
-                    </div>
+  return (
+    <main className="grow">
+      <PageHero title="Inside Datenshi" subtitle="Discover what is inside our community!">
+        <Button asChild size="lg">
+          <Link href="/discord">Discover Datenshi</Link>
+        </Button>
+      </PageHero>
 
-                </section>
+      <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col gap-16 md:gap-24 pb-16 md:pb-24">
+        {/* One card per community, so a new game only needs another card */}
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          <div className="flex flex-col items-center gap-5 rounded-2xl bg-card border border-secondary-300/20 p-8 text-center">
+            <div className="relative size-32">
+              <Image
+                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+                alt="Datenshi Logo"
+                fill
+              />
             </div>
-            {/* Discord */}
-            <section className="relative md:mt-16 py-16 md:py-24">
-                <Image
-                    src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/bg-section5.png"
-                    alt=""
-                    fill
-                    objectFit="cover"
-                    className="-z-10 opacity-10"
-                />
-                <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6">
-                    <h1 className="text-h4 md:text-h1 font-bold text-wrap leading-tight">Ready to Game On?</h1>
-                    <Link href={"/discord"}>
-                        <Button size="lg">
-                            <FaDiscord size={20} className="mr-2" />
-                            I&apos;m ready
-                        </Button>
-                    </Link>
-                </div>
-            </section>
-        </main>
-    );
+            <h2 className="text-h4 font-bold">Main Community</h2>
+            <p className="text-b2 text-primary-50/70">osu! private server. Open now.</p>
+            <Button asChild className="mt-auto">
+              <Link href="/play">How to join</Link>
+            </Button>
+          </div>
+          <div className="flex flex-col items-center gap-5 rounded-2xl bg-card border border-white/10 p-8 text-center">
+            <div className="grid place-items-center size-32 rounded-full bg-white/5 text-neutral-mid">
+              <MdOutlineGridView size={56} />
+            </div>
+            <h2 className="text-h4 font-bold">Minecraft</h2>
+            <p className="text-b2 text-primary-50/70">Our Minecraft server was closed on September 3, 2025.</p>
+            <span className="mt-auto rounded-full border border-white/20 px-4 py-1 text-b3 font-bold text-neutral-mid">
+              Closed
+            </span>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-5 rounded-2xl border border-dashed border-white/20 p-8 text-center">
+            <div className="grid place-items-center size-32 rounded-full bg-primary-500/40">
+              <MdOutlineSportsEsports size={56} />
+              <div className="flex gap-2 -mt-6 bouncing" aria-hidden>
+                <span className="size-2 bg-white rounded-full"></span>
+                <span className="size-2 bg-white rounded-full"></span>
+                <span className="size-2 bg-white rounded-full"></span>
+              </div>
+            </div>
+            <h2 className="text-h4 font-bold">Coming Soon</h2>
+            <p className="text-b2 text-primary-50/70">More games may join Datenshi.</p>
+          </div>
+        </section>
+
+        <section className="flex flex-col items-center gap-8">
+          <SectionHeading title="Moments in Datenshi" />
+          <Moments />
+        </section>
+
+        <section className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
+          <div className="flex flex-col gap-4 items-center text-center md:items-start md:text-left">
+            <h2 className="text-h3 md:text-h2 font-bold leading-tight text-balance">Curious with our game play?</h2>
+            <p className="text-b2 md:text-b1 text-primary-50/70">Check out our videos on YouTube!</p>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/youtube">Go to YouTube</Link>
+            </Button>
+          </div>
+          <iframe
+            title="Datenshi gameplay video"
+            src="https://www.youtube.com/embed/8snOfti9dsQ"
+            loading="lazy"
+            allowFullScreen
+            className="w-full aspect-video rounded-2xl"
+          />
+        </section>
+      </div>
+
+      <section className="relative py-16 md:py-24">
+        <Image
+          src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/bg-section5.png"
+          alt=""
+          fill
+          className="-z-10 opacity-10 object-cover"
+        />
+        <div className="max-w-7xl px-8 mx-auto flex flex-col items-center gap-6 text-center">
+          <h2 className="text-h3 md:text-h2 font-bold leading-tight">Ready to Game On?</h2>
+          <Button asChild size="lg">
+            <Link href="/discord">
+              <FaDiscord size={24} className="mr-3" />
+              I&apos;m ready
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </main>
+  );
 }
