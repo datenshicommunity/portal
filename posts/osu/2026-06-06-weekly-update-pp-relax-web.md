@@ -2,7 +2,7 @@
 date: 2026-06-06 08:37:24
 title: "Weekly Update — PP Relax & Web"
 description: "Fix PP relax dari laporan dothxeva, CTB dan Taiko relax sudah bisa submit, plus update web."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Weekly%20Update%20%E2%80%94%20PP%20Relax%20%26%20Web
+image: /covers/2026-06-06-weekly-update-pp-relax-web.jpg
 category: osu
 author: troke12
 tag: osu, pp, relax

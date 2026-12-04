@@ -2,7 +2,7 @@
 date: 2026-06-03 07:52:57
 title: "Introducing Hakamori — Beatmap Mirror Lokal Pertama Indonesia"
 description: "Hakamori hadir sebagai osu! beatmap mirror pertama yang di-host di Indonesia untuk kecepatan download optimal."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Introducing%20Hakamori%20%E2%80%94%20Beatmap%20Mirror%20Lokal%20Pertama%20Indonesia
+image: /covers/2026-06-03-hakamori-beatmap-mirror.jpg
 category: osu
 author: troke12
 tag: osu, beatmap

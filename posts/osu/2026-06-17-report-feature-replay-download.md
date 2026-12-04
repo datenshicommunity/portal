@@ -2,7 +2,7 @@
 date: 2026-06-17 23:38:49
 title: "Report Feature & Replay Download"
 description: "Fitur report user dan download replay score kini tersedia di web."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Report%20Feature%20%26%20Replay%20Download
+image: /covers/2026-06-17-report-feature-replay-download.jpg
 category: osu
 author: troke12
 tag: osu, web
