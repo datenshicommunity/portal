@@ -69,7 +69,7 @@ const Footer = () => {
             <Link href="/blog?c=minecraft" className="text-b2 hover:text-fuchsia-500">
               Minecraft
             </Link>
-            <Link href="/blog?c=other" className="text-b2 hover:text-fuchsia-500">
+            <Link href="/blog?c=events" className="text-b2 hover:text-fuchsia-500">
               Events
             </Link>
             <Link href="/feed.xml" className="text-b2 hover:text-fuchsia-500">

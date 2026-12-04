@@ -116,6 +116,7 @@ function BlogLists({
     { label: "ALL", value: "all" },
     { label: "osu!", value: "osu" },
     { label: "MINECRAFT", value: "minecraft" },
+    { label: "EVENTS", value: "events" },
     { label: "OTHER", value: "other" },
   ];
 
@@ -160,7 +161,7 @@ function BlogLists({
                 ref={dropdownRef}
                 className={`absolute z-10 flex flex-col left-1/2 transform -translate-x-1/2 mt-10 w-48 bg-primary-500 rounded-md shadow-lg transition-transform duration-300 ease-in-out 
                   ${isOpen ? "opacity-100 translate-y-2" : "opacity-0 translate-y-0"}`}
-                style={{ maxHeight: isOpen ? "200px" : "0", overflow: "hidden" }}
+                style={{ maxHeight: isOpen ? "260px" : "0", overflow: "hidden" }}
               >
                 {categories.map((cat) => (
                   <Button
@@ -218,7 +219,7 @@ function BlogLists({
                           day: "numeric",
                         },
                       )}
-                      <Link href={`/blog?q=${post.category}`}>
+                      <Link href={`/blog?c=${post.category}`}>
                         <span className="ml-2 text-primary-200 hover:underline">
                           {post.category.toLocaleUpperCase()}
                         </span>
