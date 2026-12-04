@@ -80,7 +80,7 @@ Thank you to the team who designed and built this site.
 <table>
 <tr>
 <td align="center" width="25%"><a href="https://github.com/troke12"><img src="https://github.com/troke12.png?size=128" width="64" alt="troke12"><br><b>troke12</b></a><br><sub>Product Manager</sub></td>
-<td align="center" width="25%"><a href="https://www.linkedin.com/in/elvaniachristie/"><img src="docs/team/elvania-christie.svg" width="64" alt="Elvania Christie"><br><b>Elvania Christie</b></a><br><sub>UI/UX Designer</sub></td>
+<td align="center" width="25%"><a href="https://www.linkedin.com/in/elvaniachristie/"><img src="https://i.postimg.cc/1RCFMsk7/1697255524327.jpg" width="64" alt="Elvania Christie"><br><b>Elvania Christie</b></a><br><sub>UI/UX Designer</sub></td>
 <td align="center" width="25%"><a href="https://github.com/miukyo"><img src="https://github.com/miukyo.png?size=128" width="64" alt="miukyo"><br><b>miukyo</b></a><br><sub>Frontend Lead</sub></td>
 <td align="center" width="25%"><a href="https://github.com/Retiishia"><img src="https://github.com/Retiishia.png?size=128" width="64" alt="Retiishia"><br><b>Retiishia</b></a><br><sub>Frontend</sub></td>
 </tr>
