@@ -18,13 +18,13 @@ const Custom404: React.FC = () => {
                     </div>
                     <div className="flex-col hidden md:flex">
                         <h4 className="text-h4 font-bold">Some other pages to visit</h4>
-                        <Link href="home" className="text-b2 mt-4 hover:text-primary-200">
+                        <Link href="/" className="text-b2 mt-4 hover:text-primary-200">
                             Home
                         </Link>
-                        <Link href="community" className="text-b2 mt-3 hover:text-primary-200">
+                        <Link href="/community" className="text-b2 mt-3 hover:text-primary-200">
                             Community
                         </Link>
-                        <Link href="blog" className="text-b2 mt-3 hover:text-primary-200">
+                        <Link href="/blog" className="text-b2 mt-3 hover:text-primary-200">
                             Blogs
                         </Link>
                     </div>
