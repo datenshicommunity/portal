@@ -63,10 +63,10 @@ const Footer = () => {
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-b1 font-bold">Blog</h4>
-            <Link href="/blog?c=osu" className="text-b2 hover:text-fuchsia-500">
+            <Link href="/blog?tag=osu" className="text-b2 hover:text-fuchsia-500">
               osu!
             </Link>
-            <Link href="/blog?c=events" className="text-b2 hover:text-fuchsia-500">
+            <Link href="/blog?tag=events" className="text-b2 hover:text-fuchsia-500">
               Events
             </Link>
             <Link href="/feed.xml" className="text-b2 hover:text-fuchsia-500">

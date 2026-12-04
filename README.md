@@ -23,7 +23,7 @@ The website of [Datenshi](https://datenshi.pw), an osu! private server with Vani
 ## Features
 
 - Landing page and a step-by-step guide to joining the server
-- Markdown blog with categories, tags, search and an RSS feed
+- Markdown blog with tag filtering, search and an RSS feed
 - Disqus comments, loaded only when the reader asks for them
 - SEO: per-page metadata, canonical URLs and a generated sitemap
 - Security headers and a report-only Content Security Policy
@@ -45,7 +45,7 @@ npm run lint
 
 ## Writing a post
 
-Add a Markdown file to `posts/<category>/`, named `YYYY-MM-DD-title.md`. Categories used by the blog filter: `osu`, `events`, `other`.
+Add a Markdown file to a folder in `posts/`, named `YYYY-MM-DD-title.md`. The folder only keeps files organised. The blog filter is built from `tag`: any tag used by at least three posts gets its own button.
 
 ```yaml
 ---
@@ -53,7 +53,6 @@ date: 2026-01-01 12:00:00
 title: "Title"
 description: "Short summary"
 image: https://placehold.co/1200x630.png
-category: osu
 author: yourname
 tag: osu, news
 ---
