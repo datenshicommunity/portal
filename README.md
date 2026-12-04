@@ -79,10 +79,17 @@ Open a pull request against `master`. Report security problems privately to cont
 
 [**Elvania Christie**](https://www.linkedin.com/in/elvaniachristie/)
 
-### Contributors
+### Maintainer
 
-| <a href="https://github.com/troke12"><img src="https://github.com/troke12.png?size=128" width="64" alt="troke12"><br><sub><b>troke12</b></sub></a> | <a href="https://github.com/miukyo"><img src="https://github.com/miukyo.png?size=128" width="64" alt="miukyo"><br><sub><b>miukyo</b></sub></a> | <a href="https://github.com/Retiishia"><img src="https://github.com/Retiishia.png?size=128" width="64" alt="Retiishia"><br><sub><b>Retiishia</b></sub></a> | <a href="https://github.com/Nekolicious"><img src="https://github.com/Nekolicious.png?size=128" width="64" alt="Nekolicious"><br><sub><b>Nekolicious</b></sub></a> | <a href="https://github.com/ixfloma"><img src="https://github.com/ixfloma.png?size=128" width="64" alt="ixfloma"><br><sub><b>ixfloma</b></sub></a> | <a href="https://github.com/Rankioto"><img src="https://github.com/Rankioto.png?size=128" width="64" alt="Rankioto"><br><sub><b>Rankioto</b></sub></a> | <a href="https://github.com/afighufran"><img src="https://github.com/afighufran.png?size=128" width="64" alt="afighufran"><br><sub><b>afighufran</b></sub></a> |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| <a href="https://github.com/troke12"><img src="https://github.com/troke12.png?size=128" width="64" alt="troke12"><br><sub><b>troke12</b></sub></a> |
+|:---:|
+
+### The team who built the portal
+
+Thank you to the team who designed and built this site together.
+
+| <a href="https://github.com/miukyo"><img src="https://github.com/miukyo.png?size=128" width="64" alt="miukyo"><br><sub><b>miukyo</b></sub></a> | <a href="https://github.com/Retiishia"><img src="https://github.com/Retiishia.png?size=128" width="64" alt="Retiishia"><br><sub><b>Retiishia</b></sub></a> | <a href="https://github.com/Nekolicious"><img src="https://github.com/Nekolicious.png?size=128" width="64" alt="Nekolicious"><br><sub><b>Nekolicious</b></sub></a> | <a href="https://github.com/ixfloma"><img src="https://github.com/ixfloma.png?size=128" width="64" alt="ixfloma"><br><sub><b>ixfloma</b></sub></a> | <a href="https://github.com/Rankioto"><img src="https://github.com/Rankioto.png?size=128" width="64" alt="Rankioto"><br><sub><b>Rankioto</b></sub></a> | <a href="https://github.com/afighufran"><img src="https://github.com/afighufran.png?size=128" width="64" alt="afighufran"><br><sub><b>afighufran</b></sub></a> |
+|:---:|:---:|:---:|:---:|:---:|:---:|
 
 ## License
 
