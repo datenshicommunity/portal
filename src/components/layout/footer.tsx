@@ -84,6 +84,9 @@ const Footer = () => {
             <Link href="/terms-of-service" className="text-b2 hover:text-fuchsia-500">
               Terms of Service
             </Link>
+            <Link href="/privacy-policy" className="text-b2 hover:text-fuchsia-500">
+              Privacy Policy
+            </Link>
           </div>
           <div className="flex flex-col gap-2">
             <h4 className="text-h4 font-bold">Support us!</h4>
