@@ -27,7 +27,7 @@ function Search() {
 
   return (
     <main className="max-w-7xl mx-auto px-8 py-4">
-      <div className="my-2 md:my-8">
+      <div className="mt-2 mb-6 md:my-8">
         <h1 className="font-bold text-b2 md:text-h3">
           Search result for <span className="text-primary-200">{searchValue}</span>
         </h1>
