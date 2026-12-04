@@ -2,7 +2,7 @@
 date: 2026-05-28 07:26:09
 title: "Datenshi Resmi Kembali ke osu! Private Server Scene"
 description: "Datenshi officially completely back — score permanent, donasi dibuka, dan selamat ulang tahun ke-6!"
-image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Datenshi%20Resmi%20Kembali%20ke%20osu%21%20Private%20Server%20Scene
+image: /covers/2026-05-28-datenshi-kembali.jpg
 category: osu
 author: troke12
 tag: osu

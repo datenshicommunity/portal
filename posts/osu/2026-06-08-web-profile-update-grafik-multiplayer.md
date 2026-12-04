@@ -2,7 +2,7 @@
 date: 2026-06-08 15:13:42
 title: "Web Update: Profile Graph & Multiplayer Fix"
 description: "Grafik rank dan play history di profil, serta fix permission command multiplayer."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Web%20Update%3A%20Profile%20Graph%20%26%20Multiplayer%20Fix
+image: /covers/2026-06-08-web-profile-update-grafik-multiplayer.jpg
 category: osu
 author: troke12
 tag: osu, web

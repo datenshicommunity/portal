@@ -2,7 +2,7 @@
 date: 2026-05-21 02:22:38
 title: "Transparansi Biaya Server Datenshi"
 description: "Pengeluaran operasional server Datenshi diumumkan secara terbuka — total mencapai Rp 582.423/bulan."
-image: https://placehold.co/1200x630/6D28D9/FFFFFF.png?text=Transparansi%20Biaya%20Server%20Datenshi
+image: /covers/2026-05-21-transparansi-biaya-server.jpg
 category: other
 author: troke12
 tag: info, server
