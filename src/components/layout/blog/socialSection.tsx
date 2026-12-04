@@ -65,10 +65,10 @@ const SocialSection: React.FC<DisqusProps> = ({ title, slug, tags }) => {
         ) : (
           <div className="flex flex-col items-start gap-2">
             <Button variant="outline" onClick={() => setOpenSlug(slug)}>
-              Tampilkan komentar
+              Show comments
             </Button>
             <p className="text-b3 text-neutral-mid">
-              Komentar disediakan oleh Disqus, yang dapat memasang cookie dan pelacak.
+              Comments are provided by Disqus, which may set cookies and trackers.
             </p>
           </div>
         )}
