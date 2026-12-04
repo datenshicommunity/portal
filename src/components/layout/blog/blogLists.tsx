@@ -121,7 +121,7 @@ function BlogLists({
           ))}
         </div>
       )}
-      <div className={`grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-y-6 ${showFilter ? "mt-12" : "mt-4"}`}>
+      <div className={`grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-y-6 ${showFilter ? "mt-12" : ""}`}>
         {hasMounted &&
           filteredPosts.map((post, index) => (
             <div

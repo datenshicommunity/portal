@@ -108,14 +108,17 @@ export default function Home() {
       <section>
         <div className="max-w-7xl px-6 md:px-8 mx-auto flex flex-col items-center gap-8 py-16 md:py-24">
           <SectionHeading title="Check out our news update!" subtitle="Don’t miss the beat and our news!" />
-          <BlogLists
-            posts={Posts}
-            firstColumn={3}
-            limit={3}
-            infiniteScroll={false}
-            showTag={true}
-            showFilter={false}
-          />
+          {/* One wrapper, so the list's own helpers do not each add a flex gap */}
+          <div className="w-full">
+            <BlogLists
+              posts={Posts}
+              firstColumn={3}
+              limit={3}
+              infiniteScroll={false}
+              showTag={true}
+              showFilter={false}
+            />
+          </div>
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog`}>See more posts</Link>
           </Button>
