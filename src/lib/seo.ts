@@ -28,6 +28,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   "/careers": { title: "Careers | Datenshi", description: "Careers at Datenshi." },
   "/terms-of-service": { title: "Terms of Service | Datenshi", description: "The terms for using Datenshi services." },
   "/privacy-policy": { title: "Privacy Policy | Datenshi", description: "How Datenshi processes your personal data." },
+  "/404": { title: "Page not found | Datenshi", description: "This page does not exist." },
 };
 
 // Redirect stubs, search results and error pages stay out of search engines.
