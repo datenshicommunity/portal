@@ -42,7 +42,7 @@ const Navbar = () => {
         isOpen={isOpenModalSearch}
         handleClose={() => setIsOpenModalSearch(false)}
       />
-      <div className="w-screen md:max-w-7xl mx-auto px-4 flex justify-between items-center h-full">
+      <div className="w-full md:max-w-7xl mx-auto px-4 flex justify-between items-center h-full">
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center">
           <button onClick={toggleMenu} className="text-white focus:outline-none">
@@ -113,11 +113,11 @@ const Navbar = () => {
         </div>
 
         <div
-          className="max-md:hidden flex gap-1 items-center w-10 shrink-0 overflow-hidden whitespace-nowrap lg:w-[300px] h-10 bg-white/25 hover:bg-white/40 rounded-full px-2 lg:px-4 transition-colors duration-300 cursor-pointer"
+          className="max-md:hidden flex gap-1 items-center w-10 shrink-0 overflow-hidden whitespace-nowrap justify-center lg:justify-start lg:w-[300px] h-10 bg-white/25 hover:bg-white/40 rounded-full px-2 lg:px-4 transition-colors duration-300 cursor-pointer"
           onClick={() => setIsOpenModalSearch(true)}
         >
-          <MdOutlineSearch size={24} />
-          <div className="italic flex items-center text-sm w-full">
+          <MdOutlineSearch size={24} className="shrink-0" />
+          <div className="italic hidden lg:flex items-center text-sm w-full">
             Search keywords or #hashtags
           </div>
         </div>
