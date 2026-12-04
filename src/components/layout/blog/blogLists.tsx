@@ -115,7 +115,6 @@ function BlogLists({
   const categories = [
     { label: "ALL", value: "all" },
     { label: "osu!", value: "osu" },
-    { label: "MINECRAFT", value: "minecraft" },
     { label: "EVENTS", value: "events" },
     { label: "OTHER", value: "other" },
   ];
