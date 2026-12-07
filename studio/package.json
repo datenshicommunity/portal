@@ -10,7 +10,7 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "migrate:posts": "node scripts/migrate-posts.ts",
-    "import:posts": "sanity dataset import migration/posts.ndjson production --replace"
+    "import:posts": "sanity dataset import migration/posts.ndjson --dataset production --replace"
   },
   "dependencies": {
     "@sanity/table": "^4.0.0",
