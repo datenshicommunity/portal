@@ -28,5 +28,18 @@
     "jsdom": "^31.0.1",
     "marked": "^18.4.0",
     "typescript": "^5"
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "js-yaml": "^3.15.2",
+    "@vercel/frameworks": {
+      "smol-toml": "^1.9.0"
+    },
+    "@oclif/core": {
+      "minimatch": "^11.0.8"
+    },
+    "@module-federation/dts-plugin": {
+      "ws": "^8.23.0"
+    }
   }
 }
