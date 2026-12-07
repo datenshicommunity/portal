@@ -27,10 +27,29 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   let slug: unknown;
+  let probe = false;
   try {
-    slug = JSON.parse(body).slug;
+    ({ slug, probe = false } = JSON.parse(body));
   } catch {
     return res.status(400).json({ message: "Invalid body" });
+  }
+
+  // Temporary diagnostic: shows who answers the server-to-server requests that revalidation makes
+  // on this host (Cloudflare or Vercel), without revalidating anything.
+  if (probe === true) {
+    const url = `https://${req.headers.host}/blog`;
+    const attempts = await Promise.all(
+      [{}, { "x-prerender-revalidate": "probe" }].map(async (headers) => {
+        const r = await fetch(url, { method: "HEAD", headers });
+        const pick = ["server", "cf-ray", "cf-mitigated", "x-vercel-id", "x-vercel-cache"];
+        return {
+          headers,
+          status: r.status,
+          response: Object.fromEntries(pick.map((h) => [h, r.headers.get(h)])),
+        };
+      }),
+    );
+    return res.json({ host: req.headers.host, attempts });
   }
 
   const paths = ["/", "/blog", "/blog/search"];
