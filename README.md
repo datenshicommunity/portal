@@ -30,7 +30,7 @@ The website of [Datenshi](https://datenshi.pw), an osu! private server with Vani
 
 ## Tech stack
 
-[Next.js 15](https://nextjs.org) (Pages Router) · React 18 · TypeScript · Tailwind CSS · MDX · Framer Motion · Vercel
+[Next.js 15](https://nextjs.org) (Pages Router) · React 18 · TypeScript · Tailwind CSS · Sanity · MDX · Framer Motion · Vercel
 
 ## Development
 
@@ -38,37 +38,30 @@ Requires Node.js 24.
 
 ```bash
 npm ci
-npm run dev     # http://localhost:3000, regenerates posts on change
+npm run dev     # http://localhost:3000
 npm run build
 npm run lint
 ```
 
 ## Writing a post
 
-Add a Markdown file to a folder in `posts/`, named `YYYY-MM-DD-title.md`. The folder only keeps files organised. The blog filter is built from `tag`: any tag used by at least three posts gets its own button.
+Posts live in Sanity. Write and publish them in the Studio at https://datenshi.sanity.studio (ask an admin for an invite). The portal reads published posts from Sanity, so publishing needs no code change or deploy:
 
-```yaml
----
-date: 2026-01-01 12:00:00
-title: "Title"
-description: "Short summary"
-image: https://placehold.co/1200x630.png
-author: yourname
-tag: osu, news
----
-```
+- The Sanity webhook calls `/api/revalidate`, which updates the home page, the blog and the post at once.
+- Without the webhook, pages still update within an hour (`REVALIDATE_SECONDS` in `src/lib/sanity.ts`).
+- `/feed.xml` and `/sitemap.xml` are generated from Sanity and cached for 10 minutes and 1 hour.
 
-All fields are required. `slug` and `url` are generated; do not add them. Remote images must come from a host listed in `next.config.mjs`.
+Every field in the Studio form is required except the forum thread id. The blog filter is built from tags: any tag used by at least three posts gets its own button. Keep the slug as it is after publishing, since it is the post's address.
 
-No artwork for the post? Generate a cover. This writes `public/covers/<post name>.jpg` and updates the `image` line:
+No artwork for the post? Generate a cover, then upload it as the cover image in the Studio:
 
 ```bash
-npm run cover -- posts/osu/2026-01-01-title.md
+npm run cover -- --title "Title" --tags "osu, pp" --date 2026-01-01 --out cover.jpg
 ```
 
-It needs Chrome, Edge or Chromium installed (set `CHROME_PATH` if it is not found) and a network connection for the logo. The colour and label follow the post's tags. Running it again replaces the cover, so do that after changing the title or date.
+It needs Chrome, Edge or Chromium installed (set `CHROME_PATH` if it is not found) and a network connection for the logo. The colour and label follow the tags.
 
-`src/lib/MDX.mjs` turns posts into `src/pages/blog/*.mdx`, `src/lib/MDXfm.json` and `public/feed.xml`. These are generated and ignored by git.
+The Studio itself is in `studio/`, its own npm package. See its schema in `studio/schemaTypes/`.
 
 ## Deployment
 

@@ -5,10 +5,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 import BackToTopButton from "@/components/ui/backToTop";
 import { formatPostDate } from "@/lib/postDate";
+import { getTags, type PostSummary } from "@/lib/posts";
 
 const MIN_POSTS_PER_CHIP = 3;
-
-const getTags = (tag: string) => tag.split(",").map((el) => el.trim().toLowerCase());
 
 // Every post is in the server-rendered HTML, so crawlers can follow a link to each one.
 function BlogLists({
@@ -22,15 +21,7 @@ function BlogLists({
   firstColumn?: number;
   limit?: number;
   showTag?: boolean;
-  posts: {
-    date: string;
-    title: string;
-    description?: string;
-    image: string;
-    author: string;
-    tag: string;
-    slug: string;
-  }[];
+  posts: PostSummary[];
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -41,7 +32,7 @@ function BlogLists({
   const activeTag = searchParams?.get("tag") || searchParams?.get("c") || "all";
 
   const filteredPosts = posts
-    .filter((post) => activeTag === "all" || getTags(post.tag).includes(activeTag))
+    .filter((post) => activeTag === "all" || getTags(post).includes(activeTag))
     .slice(0, limit);
 
   const handleTagChange = (tag: string) => {
@@ -56,7 +47,7 @@ function BlogLists({
   // Chips come from the posts themselves, so a new topic needs no code change.
   const tagCounts = new Map<string, number>();
   posts.forEach((post) =>
-    getTags(post.tag).forEach((tag) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)),
+    getTags(post).forEach((tag) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)),
   );
   const filterTags = [...tagCounts]
     .filter(([tag, count]) => count >= MIN_POSTS_PER_CHIP && tag !== "other")
@@ -97,19 +88,19 @@ function BlogLists({
               <Link href={`/blog/${post.slug}`} className="rounded-xl overflow-hidden">
                 <Image
                   className="aspect-[16/9] w-full object-cover group-hover:scale-105 duration-300"
-                  key={post.image}
+                  key={post.cover.url}
                   alt={post.title}
-                  src={post.image}
+                  src={post.cover.url}
                   width={index > 1 ? 400 : 600}
                   height={index > 1 ? 250 : 375}
                 />
               </Link>
               <div className="flex flex-col gap-1">
                 <p className="text-b3 text-neutral-mid">
-                  <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-                  <Link href={`/blog?tag=${encodeURIComponent(getTags(post.tag)[0])}`}>
+                  <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
+                  <Link href={`/blog?tag=${encodeURIComponent(getTags(post)[0])}`}>
                     <span className="ml-2 font-bold text-primary-200 hover:underline">
-                      #{getTags(post.tag)[0]}
+                      #{getTags(post)[0]}
                     </span>
                   </Link>
                 </p>
@@ -121,7 +112,7 @@ function BlogLists({
               </div>
               {showTag && (
                 <div className="flex gap-2 flex-wrap mt-auto">
-                  {post.tag.split(",").map((el) => (
+                  {post.tags.map((el) => (
                     <Link
                       className="text-primary-50/80 hover:text-white px-3 py-0.5 text-b3 rounded-full border border-white/25 hover:bg-primary-500 cursor-pointer transition-colors"
                       key={el}

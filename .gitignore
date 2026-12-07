@@ -7,10 +7,6 @@
 .yarn/install-state.gz
 pnpm-lock.yaml
 bun.lockb
-/src/lib/MDXfm.json
-/src/pages/blog/*.mdx
-/public/feed.xml
-/public/sitemap.xml
 .eslintcache
 # testing
 /coverage
@@ -43,3 +39,6 @@ next-env.d.ts
 
 #editor
 .idea
+
+# Claude Code / oh-my-claudecode session state
+.omc/

@@ -1,0 +1,32 @@
+{
+  "name": "datenshi-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "migrate:posts": "node scripts/migrate-posts.ts",
+    "import:posts": "sanity dataset import migration/posts.ndjson --dataset production --replace"
+  },
+  "dependencies": {
+    "@sanity/table": "^4.0.0",
+    "@sanity/vision": "^6.27.0",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@portabletext/block-tools": "^6.0.9",
+    "@sanity/schema": "^6.27.0",
+    "@types/jsdom": "^30.0.0",
+    "gray-matter": "^4.0.3",
+    "jsdom": "^31.0.1",
+    "marked": "^18.4.0",
+    "typescript": "^5"
+  }
+}

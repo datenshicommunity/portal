@@ -1,10 +1,12 @@
 import React, { Suspense } from "react";
-import Posts from "@/lib/MDXfm.json";
 import { useSearchParams } from "next/navigation";
 import NotFound from "@/components/layout/blog/notFound";
 import BlogLists from "@/components/layout/blog/blogLists";
+import type { GetStaticProps } from "next";
+import { getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import type { PostSummary } from "@/lib/posts";
 
-function Search() {
+function Search({ posts }: { posts: PostSummary[] }) {
   const param = useSearchParams();
   const searchValue = param?.get("q") as string;
 
@@ -12,10 +14,10 @@ function Search() {
     return <NotFound searchValue={searchValue}></NotFound>;
   }
 
-  const filteredPosts = Posts.filter((post) => {
+  const filteredPosts = posts.filter((post) => {
     if (searchValue.startsWith("#")) {
       const wanted = searchValue.slice(1).toLowerCase();
-      return post.tag.split(",").some((tag) => tag.trim().toLowerCase() === wanted);
+      return post.tags.some((tag) => tag.trim().toLowerCase() === wanted);
     }
 
     return post.title.toLowerCase().includes(searchValue!.toLowerCase());
@@ -38,3 +40,8 @@ function Search() {
 }
 
 export default Search;
+
+export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
+  props: { posts: await getPostSummaries() },
+  revalidate: REVALIDATE_SECONDS,
+});
