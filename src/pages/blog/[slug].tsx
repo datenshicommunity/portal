@@ -7,7 +7,7 @@ import PostBody from "@/components/layout/blog/postBody";
 import RelatedPosts from "@/components/layout/blog/relatedPosts";
 import SocialSection from "@/components/layout/blog/socialSection";
 import { SITE_URL } from "@/lib/seo";
-import { getPost, getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import { getPost, getPostSummaries, isOnDemand, REVALIDATE_SECONDS } from "@/lib/sanity";
 import { findRelated, type Post, type PostSummary } from "@/lib/posts";
 import { renderMath } from "@/lib/renderMath";
 
@@ -52,8 +52,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
   return { paths: posts.map((post) => ({ params: { slug: post.slug } })), fallback: "blocking" };
 };
 
-export const getStaticProps: GetStaticProps<Props, { slug: string }> = async ({ params }) => {
-  const [post, posts] = await Promise.all([getPost(params!.slug), getPostSummaries()]);
+export const getStaticProps: GetStaticProps<Props, { slug: string }> = async (context) => {
+  const fresh = isOnDemand(context);
+  const [post, posts] = await Promise.all([
+    getPost(context.params!.slug, fresh),
+    getPostSummaries(fresh),
+  ]);
   if (!post) return { notFound: true, revalidate: REVALIDATE_SECONDS };
   return {
     props: { post: { ...post, body: renderMath(post.body) }, related: findRelated(post, posts) },

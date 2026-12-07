@@ -8,7 +8,7 @@ import BlogLists from "@/components/layout/blog/blogLists";
 import Link from "next/link";
 import HeaderImage from "@/components/ui/headerImage";
 import type { GetStaticProps } from "next";
-import { getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import { getPostSummaries, isOnDemand, REVALIDATE_SECONDS } from "@/lib/sanity";
 import type { PostSummary } from "@/lib/posts";
 
 const pillars = [
@@ -188,7 +188,7 @@ export default function Home({ posts }: { posts: PostSummary[] }) {
   );
 }
 
-export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
-  props: { posts: (await getPostSummaries()).slice(0, 3) },
+export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async (context) => ({
+  props: { posts: (await getPostSummaries(isOnDemand(context))).slice(0, 3) },
   revalidate: REVALIDATE_SECONDS,
 });

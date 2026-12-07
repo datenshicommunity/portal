@@ -3,7 +3,7 @@ import { useSearchParams } from "next/navigation";
 import NotFound from "@/components/layout/blog/notFound";
 import BlogLists from "@/components/layout/blog/blogLists";
 import type { GetStaticProps } from "next";
-import { getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import { getPostSummaries, isOnDemand, REVALIDATE_SECONDS } from "@/lib/sanity";
 import type { PostSummary } from "@/lib/posts";
 
 function Search({ posts }: { posts: PostSummary[] }) {
@@ -41,7 +41,7 @@ function Search({ posts }: { posts: PostSummary[] }) {
 
 export default Search;
 
-export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
-  props: { posts: await getPostSummaries() },
+export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async (context) => ({
+  props: { posts: await getPostSummaries(isOnDemand(context)) },
   revalidate: REVALIDATE_SECONDS,
 });
