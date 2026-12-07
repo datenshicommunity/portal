@@ -67,6 +67,8 @@ The Studio itself is in `studio/`, its own npm package. See its schema in `studi
 
 Vercel, through `.github/workflows/deploy-vercel.yml`. Pushing to `master` deploys production; pull requests get a preview.
 
+`datenshi.pw` and `www` are DNS-only in Cloudflare (grey cloud): Vercel serves them directly. Keep it that way. Revalidation makes Vercel request the site's own pages, and Cloudflare's Bot Fight Mode (which a Free plan cannot skip) answers those requests with a 403, so new posts would stop appearing at once.
+
 Pull requests from forks are not deployed, so they get no preview.
 
 ## Contributing

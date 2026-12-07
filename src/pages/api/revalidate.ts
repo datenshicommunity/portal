@@ -27,36 +27,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   let slug: unknown;
-  let probe = false;
   try {
-    ({ slug, probe = false } = JSON.parse(body));
+    slug = JSON.parse(body).slug;
   } catch {
     return res.status(400).json({ message: "Invalid body" });
-  }
-
-  // Temporary diagnostic: shows who answers the server-to-server requests that revalidation makes
-  // on this host (Cloudflare or Vercel), without revalidating anything.
-  if (probe === true) {
-    const url = `https://${req.headers.host}/blog`;
-    const attempts = await Promise.all(
-      ([{}, { "x-prerender-revalidate": "probe" }] as Record<string, string>[]).map(
-        async (headers) => {
-          const r = await fetch(url, { method: "HEAD", headers });
-          const pick = ["server", "cf-ray", "cf-mitigated", "x-vercel-id", "x-vercel-cache"];
-          return {
-            headers,
-            status: r.status,
-            response: Object.fromEntries(pick.map((h) => [h, r.headers.get(h)])),
-          };
-        },
-      ),
-    );
-    return res.json({ host: req.headers.host, attempts });
   }
 
   const paths = ["/", "/blog", "/blog/search"];
   if (typeof slug === "string" && /^[\w-]+$/.test(slug)) paths.push(`/blog/${slug}`);
 
+  // res.revalidate re-requests each page on this request's host from Vercel's servers. Keep
+  // datenshi.pw DNS-only in Cloudflare: Bot Fight Mode challenges those requests (403).
   // Each path on its own, so one failure does not hide which pages did refresh. Only a caller
   // with a valid signature gets this far, so the reasons can be reported back to Sanity.
   const results = await Promise.allSettled(paths.map((path) => res.revalidate(path)));
