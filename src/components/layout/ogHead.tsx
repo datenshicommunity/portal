@@ -1,5 +1,4 @@
 import React from "react";
-// eslint-disable-next-line @next/next/no-document-import-in-page
 import Head from "next/head";
 import { SITE_NAME, SITE_URL, TWITTER_HANDLE } from "@/lib/seo";
 
