@@ -36,11 +36,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const paths = ["/", "/blog", "/blog/search"];
   if (typeof slug === "string" && /^[\w-]+$/.test(slug)) paths.push(`/blog/${slug}`);
 
-  try {
-    await Promise.all(paths.map((path) => res.revalidate(path)));
-  } catch (error) {
-    console.error("revalidate failed", paths, error);
-    return res.status(500).json({ message: "Revalidation failed" });
+  // Each path on its own, so one failure does not hide which pages did refresh. Only a caller
+  // with a valid signature gets this far, so the reasons can be reported back to Sanity.
+  const results = await Promise.allSettled(paths.map((path) => res.revalidate(path)));
+  const failed = results.flatMap((result, i) =>
+    result.status === "rejected" ? [{ path: paths[i], reason: String(result.reason) }] : [],
+  );
+  if (failed.length > 0) {
+    console.error("revalidate failed", failed);
+    return res.status(500).json({ message: "Revalidation failed", failed });
   }
   return res.json({ revalidated: paths });
 }
