@@ -34,6 +34,19 @@ const requiredFrontmatter = [
 
 const DatenshiURL = "https://datenshi.pw";
 
+// Posts are written in Indonesian or English. A `lang` frontmatter value wins;
+// otherwise the language with more common function words in the post is used.
+const LangWords = {
+  id: /\b(yang|dan|untuk|kami|dengan|akan|ini|sudah|bisa|tidak|di|ke|dari|kamu|kembali|sekarang|setelah|baru)\b/g,
+  en: /\b(the|and|for|with|will|this|you|our|is|are|to|of|in)\b/g,
+};
+
+function detectLang(raw) {
+  const text = `${raw.data.title} ${raw.data.description} ${raw.content}`.toLowerCase();
+  const count = (re) => (text.match(re) || []).length;
+  return count(LangWords.id) > count(LangWords.en) ? "id" : "en";
+}
+
 async function watchPosts() {
   try {
     const watcher = fs.watch(PostsDir, { recursive: true });
@@ -194,6 +207,7 @@ async function convertFrontmatter(input, path) {
     ...raw.data,
     slug: path.split("/")[2].replace(".md", ""),
     url: `${DatenshiURL}/blog/${path.split("/")[2].replace(".md", "")}`,
+    lang: raw.data.lang || detectLang(raw),
   };
 
   const missingFrontmatter = requiredFrontmatter.filter(
@@ -215,20 +229,10 @@ async function convertFrontmatter(input, path) {
   }
 
   const head = [];
-  Object.keys(frontmatter).forEach((key, i) => {
-    if (key === "date") {
-      const date = new Date(raw.data[key]).toLocaleDateString(
-        Intl.NumberFormat().resolvedOptions().locale,
-        {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        },
-      );
-      head.push(`export const ${key} = ${JSON.stringify(date)};`);
-    } else {
-      head.push(`export const ${key} = ${JSON.stringify(String(frontmatter[key]))};`);
-    }
+  Object.keys(frontmatter).forEach((key) => {
+    // The date stays machine-readable; the page formats it for display.
+    const value = key === "date" ? new Date(raw.data.date).toISOString() : String(frontmatter[key]);
+    head.push(`export const ${key} = ${JSON.stringify(value)};`);
   });
 
   // Hide the header cover when the article body already shows the same image.
@@ -251,10 +255,14 @@ async function writeFrontmatter() {
       console.log(e);
     }
   }
-  return await fs.writeFile(FrontmatterDir, JSON.stringify(results.sort((a, b) => (+a.date < +b.date ? 1 : -1))), {
-    encoding: "utf8",
-    flag: "w+",
-  });
+  return await fs.writeFile(
+    FrontmatterDir,
+    JSON.stringify(results.sort((a, b) => (+a.date < +b.date ? 1 : -1))),
+    {
+      encoding: "utf8",
+      flag: "w+",
+    },
+  );
 }
 
 async function deleteDir() {
@@ -280,8 +288,17 @@ const SitemapPages = [
 ];
 
 async function generateSitemap(posts) {
-  const urls = [...SitemapPages.map((page) => `${DatenshiURL}${page}`), ...posts.map((post) => post.url)];
-  const entries = urls.map((url) => `  <url><loc>${encodeURI(url).replace(/&/g, "&amp;")}</loc></url>`);
+  const urls = [
+    ...SitemapPages.map((page) => ({ loc: `${DatenshiURL}${page}` })),
+    ...posts.map((post) => ({
+      loc: post.url,
+      lastmod: new Date(post.date).toISOString().slice(0, 10),
+    })),
+  ];
+  const entries = urls.map(
+    ({ loc, lastmod }) =>
+      `  <url><loc>${encodeURI(loc).replace(/&/g, "&amp;")}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`,
+  );
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

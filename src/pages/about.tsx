@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "@/components/ui/image";
+import Image from "next/image";
 import PageHero from "@/components/ui/pageHero";
 import { Button } from "@/components/ui/button";
 

@@ -34,11 +34,27 @@ const securityHeaders = [
   { key: "Content-Security-Policy-Report-Only", value: reportOnlyCsp },
 ];
 
+// Short links to our social accounts. Temporary (307), so a changed invite link takes effect at once.
+const socialRedirects = {
+  "/discord": "https://discord.com/invite/mPJWMYmsFw",
+  "/facebook": "https://www.facebook.com/datenshigamesid",
+  "/linkedin": "https://www.linkedin.com/company/datenshi-games-id",
+  "/twitch": "https://twitch.tv/datenshicommunity",
+  "/youtube": "https://www.youtube.com/channel/UCKwyGpWAD17sVpKwlRDhisw",
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return Object.entries(socialRedirects).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: false,
+    }));
   },
   pageExtensions: ["js", "jsx", "mdx", "md", "ts", "tsx"],
   images: {

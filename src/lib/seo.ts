@@ -1,38 +1,58 @@
 export const SITE_URL = "https://datenshi.pw";
+export const SITE_NAME = "Datenshi";
+export const TWITTER_HANDLE = "@datenshi_org";
+export const DEFAULT_OG_IMAGE =
+  "https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png";
 
 const DEFAULT = {
-  title: "Datenshi: osu! Private Server",
+  title: "Datenshi | osu! Private Server Indonesia",
   description:
-    "Datenshi is an osu! private server with Vanilla, Relax and ScoreV2 leaderboards. Join the community and start playing.",
+    "Datenshi is an osu! private server from Indonesia with Vanilla, Relax and ScoreV2 leaderboards for all four modes. Free osu!direct, no patched client.",
 };
 
 const PAGES: Record<string, { title: string; description: string }> = {
   "/": DEFAULT,
   "/play": {
-    title: "How to Play | Datenshi osu! Server",
-    description: "Create an account, add -devserver datenshi.pw to your osu! shortcut and start playing on Datenshi.",
+    title: "How to Play on Datenshi | osu! Private Server Indonesia",
+    description:
+      "Create a free account, add -devserver datenshi.pw to your osu! shortcut and play on Datenshi. No switcher or patched client needed.",
   },
   "/blog": {
-    title: "News & Events | Datenshi osu! Server",
-    description: "News, events and announcements from the Datenshi osu! private server.",
+    title: "News & Events | Datenshi osu! Private Server",
+    description:
+      "News, PP updates, events and announcements from Datenshi, the osu! private server from Indonesia.",
   },
   "/community": {
-    title: "Join the Datenshi osu! Community",
-    description: "Meet the Datenshi community on Discord and see moments from our events.",
+    title: "Datenshi Community | osu! Private Server Indonesia",
+    description:
+      "Meet the Datenshi osu! community on Discord, join our events and see moments from Indonesia's osu! private server.",
   },
   "/about": {
-    title: "About Datenshi",
-    description: "About PT Datenshi Games Indonesia and the Datenshi osu! private server.",
+    title: "About Datenshi | PT Datenshi Games Indonesia",
+    description:
+      "PT Datenshi Games Indonesia runs Datenshi, an osu! private server from Indonesia with over 2000 registered players.",
   },
-  "/contact": { title: "Contact | Datenshi", description: "How to contact Datenshi." },
-  "/careers": { title: "Careers | Datenshi", description: "Careers at Datenshi." },
-  "/terms-of-service": { title: "Terms of Service | Datenshi", description: "The terms for using Datenshi services." },
-  "/privacy-policy": { title: "Privacy Policy | Datenshi", description: "How Datenshi processes your personal data." },
+  "/contact": {
+    title: "Contact | Datenshi",
+    description: "Questions about the Datenshi osu! private server? Email contact@datenshi.pw.",
+  },
+  "/careers": {
+    title: "Careers | Datenshi",
+    description: "Careers at PT Datenshi Games Indonesia.",
+  },
+  "/terms-of-service": {
+    title: "Terms of Service | Datenshi",
+    description: "The terms for using Datenshi services.",
+  },
+  "/privacy-policy": {
+    title: "Privacy Policy | Datenshi",
+    description: "How Datenshi processes your personal data.",
+  },
   "/404": { title: "Page not found | Datenshi", description: "This page does not exist." },
 };
 
-// Redirect stubs, search results and error pages stay out of search engines.
-const NOINDEX = ["/404", "/_error", "/blog/search", "/discord", "/facebook", "/linkedin", "/twitch", "/youtube"];
+// Search results and error pages stay out of search engines.
+const NOINDEX = ["/404", "/_error", "/blog/search"];
 
 export function pageSeo(pathname: string) {
   return {

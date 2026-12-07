@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-// next/image directly: the fading wrapper stays invisible if the file loads before hydration.
 import Image from "next/image";
 import Posts from "@/lib/MDXfm.json";
 

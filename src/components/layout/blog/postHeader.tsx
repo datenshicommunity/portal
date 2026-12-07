@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
-// next/image directly: the fading wrapper stays invisible if the file loads before hydration.
 import Image from "next/image";
+import { formatPostDate } from "@/lib/postDate";
 
 interface PostHeaderProps {
   title: string;
@@ -32,7 +32,7 @@ function PostHeader({ title, date, author, tags, image, hideCover = false }: Pos
       </div>
       <h1 className="font-bold leading-tight text-balance">{title}</h1>
       <div className="text-b2 text-primary-50/60">
-        {date} · by {author}
+        <time dateTime={date}>{formatPostDate(date)}</time> · by {author}
       </div>
       {!hideCover && (
         <Image
