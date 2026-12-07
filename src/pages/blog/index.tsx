@@ -2,7 +2,7 @@ import React from "react";
 import BlogLists from "@/components/layout/blog/blogLists";
 import HeaderImage from "@/components/ui/headerImage";
 import type { GetStaticProps } from "next";
-import { getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import { getPostSummaries, isOnDemand, REVALIDATE_SECONDS } from "@/lib/sanity";
 import type { PostSummary } from "@/lib/posts";
 
 function Index({ posts }: { posts: PostSummary[] }) {
@@ -22,7 +22,7 @@ function Index({ posts }: { posts: PostSummary[] }) {
 
 export default Index;
 
-export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
-  props: { posts: await getPostSummaries() },
+export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async (context) => ({
+  props: { posts: await getPostSummaries(isOnDemand(context)) },
   revalidate: REVALIDATE_SECONDS,
 });
