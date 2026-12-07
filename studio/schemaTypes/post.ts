@@ -70,5 +70,17 @@ export const post: DocumentDefinition = {
     },
   ],
   orderings: [{ title: "Newest first", name: "publishedDesc", by: [{ field: "publishedAt", direction: "desc" }] }],
-  preview: { select: { title: "title", subtitle: "publishedAt", media: "cover" } },
+  preview: {
+    select: { title: "title", date: "publishedAt", language: "language", media: "cover" },
+    prepare: ({ title, date, language, media }: Record<string, any>) => ({
+      title,
+      media,
+      subtitle: [
+        date ? new Date(date).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "No date",
+        language?.toUpperCase(),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    }),
+  },
 };
