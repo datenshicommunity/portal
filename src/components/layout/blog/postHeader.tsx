@@ -2,25 +2,17 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { formatPostDate } from "@/lib/postDate";
-
-interface PostHeaderProps {
-  title: string;
-  date: string;
-  author: string;
-  tags: string;
-  image: string;
-  hideCover?: boolean;
-}
+import type { PostSummary } from "@/lib/posts";
 
 // Uses spans and divs on purpose: the post typography styles every <p> as body text.
-function PostHeader({ title, date, author, tags, image, hideCover = false }: PostHeaderProps) {
+function PostHeader({ post, hideCover = false }: { post: PostSummary; hideCover?: boolean }) {
   return (
     <header className="post-header not-prose flex flex-col gap-4 mt-4 mb-8">
       <Link href="/blog" className="text-b2 text-primary-200 hover:underline w-fit">
         ← Blog
       </Link>
       <div className="flex flex-wrap gap-2">
-        {tags.split(",").map((tag) => (
+        {post.tags.map((tag) => (
           <Link
             key={tag}
             href={`/blog?tag=${encodeURIComponent(tag.trim().toLowerCase())}`}
@@ -30,16 +22,17 @@ function PostHeader({ title, date, author, tags, image, hideCover = false }: Pos
           </Link>
         ))}
       </div>
-      <h1 className="font-bold leading-tight text-balance">{title}</h1>
+      <h1 className="font-bold leading-tight text-balance">{post.title}</h1>
       <div className="text-b2 text-primary-50/60">
-        <time dateTime={date}>{formatPostDate(date)}</time> · by {author}
+        <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time> · by{" "}
+        {post.author}
       </div>
       {!hideCover && (
         <Image
-          src={image}
-          alt={title}
-          width={1200}
-          height={630}
+          src={post.cover.url}
+          alt={post.cover.alt || post.title}
+          width={post.cover.width}
+          height={post.cover.height}
           priority
           className="!h-auto !mb-0 rounded-2xl"
         />

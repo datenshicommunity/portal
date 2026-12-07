@@ -31,7 +31,15 @@ export const blockContent: ArrayDefinition = {
             name: "link",
             title: "Link",
             type: "object",
-            fields: [{ name: "href", title: "URL", type: "url", validation: (rule) => rule.required().uri({ allowRelative: true, scheme: ["http", "https", "mailto"] }) }],
+            fields: [
+              {
+                name: "href",
+                title: "URL",
+                type: "url",
+                validation: (rule) =>
+                  rule.required().uri({ allowRelative: true, scheme: ["http", "https", "mailto"] }),
+              },
+            ],
           },
         ],
       },
@@ -40,11 +48,17 @@ export const blockContent: ArrayDefinition = {
       type: "image",
       options: { hotspot: true },
       fields: [
-        { name: "alt", title: "Alt text", type: "string", description: "Describe the image for screen readers and search engines." },
+        {
+          name: "alt",
+          title: "Alt text",
+          type: "string",
+          description: "Describe the image for screen readers and search engines.",
+        },
         { name: "caption", title: "Caption", type: "string" },
       ],
     },
     { type: "embed" },
     { type: "table" },
+    { type: "math" },
   ],
 };

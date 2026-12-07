@@ -1,6 +1,6 @@
-// Renders a 1200x630 post cover and points the post's `image` field at it.
+// Renders a 1200x630 post cover to upload as the post's cover image in Sanity Studio.
 //
-//   npm run cover -- posts/osu/2026-01-01-my-post.md
+//   npm run cover -- --title "My post" --tags "osu, pp" [--date 2026-01-01] [--out cover.jpg]
 //
 // Needs an installed Chrome, Edge or Chromium (or set CHROME_PATH). The Datenshi
 // logo is fetched from GitHub, so it also needs a network connection.
@@ -10,12 +10,14 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { promisify } from "node:util";
-import matter from "gray-matter";
+import { parseArgs, promisify } from "node:util";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const font = path.join(root, "node_modules/@fontsource-variable/exo/files/exo-latin-wght-normal.woff2");
+const font = path.join(
+  root,
+  "node_modules/@fontsource-variable/exo/files/exo-latin-wght-normal.woff2",
+);
 const logo = "https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png";
 
 // label: [accent, background start]
@@ -27,11 +29,12 @@ const themes = {
   RAGNAROK: ["#FF9A8B", "#46121f"],
 };
 
-function pickLabel(tags, folder) {
+function pickLabel(tags) {
   if (tags.includes("ragnarok")) return "RAGNAROK";
   if (tags.includes("pp")) return "PP SYSTEM";
-  if (tags.includes("events") || tags.includes("event") || folder === "events") return "EVENTS";
-  if (tags.some((tag) => ["web", "feature", "bot", "beatmap", "development"].includes(tag))) return "UPDATE";
+  if (tags.includes("events") || tags.includes("event")) return "EVENTS";
+  if (tags.some((tag) => ["web", "feature", "bot", "beatmap", "development"].includes(tag)))
+    return "UPDATE";
   return "ANNOUNCEMENT";
 }
 
@@ -48,7 +51,10 @@ function template({ title, label, date }) {
     [930, 500, 52, 3, 0.28],
     [1150, 420, 40, 8, 0.22],
   ]
-    .map(([x, y, r, w, o]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${accent}" stroke-width="${w}" opacity="${o}"/>`)
+    .map(
+      ([x, y, r, w, o]) =>
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${accent}" stroke-width="${w}" opacity="${o}"/>`,
+    )
     .join("");
 
   return `<!doctype html><meta charset="utf-8"><style>
@@ -70,7 +76,9 @@ h1{font-size:${size}px;line-height:1.12;font-weight:800;max-width:880px;text-wra
 
 function findBrowser() {
   const { CHROME_PATH, PROGRAMFILES, LOCALAPPDATA } = process.env;
-  const programFiles = [PROGRAMFILES, process.env["PROGRAMFILES(X86)"], LOCALAPPDATA].filter(Boolean);
+  const programFiles = [PROGRAMFILES, process.env["PROGRAMFILES(X86)"], LOCALAPPDATA].filter(
+    Boolean,
+  );
   const browser = [
     CHROME_PATH,
     ...programFiles.flatMap((dir) => [
@@ -118,42 +126,44 @@ async function screenshot(html, workDir) {
   return fs.readFile(shot);
 }
 
-async function makeCover(file) {
-  const raw = await fs.readFile(file, "utf8");
-  const { data } = matter(raw);
-  if (!data.title || !data.date || !data.tag) throw new Error(`${file}: needs title, date and tag`);
-  if (!/^image:.*$/m.test(raw)) throw new Error(`${file}: add an "image:" line to the frontmatter`);
-
-  const slug = path.basename(file, ".md");
-  const tags = String(data.tag).split(",").map((tag) => tag.trim().toLowerCase());
-  const date = new Date(data.date).toLocaleDateString("en-US", {
+async function makeCover({ title, tags, date, out }) {
+  const label = pickLabel(tags.split(",").map((tag) => tag.trim().toLowerCase()));
+  const shownDate = new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
     timeZone: "UTC",
   });
-  const html = template({ title: String(data.title), label: pickLabel(tags, path.basename(path.dirname(path.resolve(file)))), date });
+  const html = template({ title, label, date: shownDate });
 
   const workDir = await fs.mkdtemp(path.join(os.tmpdir(), "cover-"));
   try {
     const png = await screenshot(html, workDir);
-    await fs.mkdir(path.join(root, "public/covers"), { recursive: true });
     await sharp(png)
       .extract({ left: 0, top: 0, width: 1200, height: 630 })
       .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: "4:4:4" })
-      .toFile(path.join(root, "public/covers", `${slug}.jpg`));
+      .toFile(out);
   } finally {
     // The browser may still hold its profile for a moment; leftovers in tmp are harmless.
-    await fs.rm(workDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }).catch(() => {});
+    await fs
+      .rm(workDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 })
+      .catch(() => {});
   }
-
-  await fs.writeFile(file, raw.replace(/^image:[^\r\n]*/m, `image: /covers/${slug}.jpg`));
-  console.log(`public/covers/${slug}.jpg`);
+  console.log(out);
 }
 
-const files = process.argv.slice(2);
-if (files.length === 0) {
-  console.error("Usage: npm run cover -- posts/<folder>/<post>.md [more posts]");
+const { values } = parseArgs({
+  options: {
+    title: { type: "string" },
+    tags: { type: "string", default: "" },
+    date: { type: "string", default: new Date().toISOString().slice(0, 10) },
+    out: { type: "string", default: "cover.jpg" },
+  },
+});
+if (!values.title) {
+  console.error(
+    'Usage: npm run cover -- --title "My post" --tags "osu, pp" [--date 2026-01-01] [--out cover.jpg]',
+  );
   process.exit(1);
 }
-for (const file of files) await makeCover(file);
+await makeCover({ ...values, out: path.resolve(values.out) });

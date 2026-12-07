@@ -5,9 +5,11 @@ import SectionHeading from "@/components/ui/sectionHeading";
 import { MdOutlineEmojiEvents, MdOutlineGroup, MdOutlineSportsEsports } from "react-icons/md";
 import { FaDiscord } from "react-icons/fa6";
 import BlogLists from "@/components/layout/blog/blogLists";
-import Posts from "@/lib/MDXfm.json";
 import Link from "next/link";
 import HeaderImage from "@/components/ui/headerImage";
+import type { GetStaticProps } from "next";
+import { getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import type { PostSummary } from "@/lib/posts";
 
 const pillars = [
   {
@@ -44,7 +46,7 @@ const joinSteps = [
   <>Launch osu! from that shortcut and log in with your Datenshi account.</>,
 ];
 
-export default function Home() {
+export default function Home({ posts }: { posts: PostSummary[] }) {
   return (
     <main>
       <section className="relative h-[calc(100svh-4rem)] min-h-[34rem] max-h-[52rem]">
@@ -156,7 +158,7 @@ export default function Home() {
           />
           {/* One wrapper, so the list's own helpers do not each add a flex gap */}
           <div className="w-full">
-            <BlogLists posts={Posts} firstColumn={3} limit={3} showTag={true} showFilter={false} />
+            <BlogLists posts={posts} firstColumn={3} limit={3} showTag={true} showFilter={false} />
           </div>
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog`}>See more posts</Link>
@@ -185,3 +187,8 @@ export default function Home() {
     </main>
   );
 }
+
+export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
+  props: { posts: (await getPostSummaries()).slice(0, 3) },
+  revalidate: REVALIDATE_SECONDS,
+});

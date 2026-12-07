@@ -22,7 +22,7 @@ export const OGHead = ({
   type?: "website" | "article";
   lang?: string;
   publishedTime?: string;
-  tags?: string;
+  tags?: string[];
 }) => {
   // Crawlers need a full address, while post covers are written as site paths.
   const imageUrl = image.startsWith("/") ? `${SITE_URL}${image}` : image;
@@ -47,11 +47,7 @@ export const OGHead = ({
           content={publishedTime}
         />
       )}
-      {tags
-        ?.split(",")
-        .map((tag) => (
-          <meta key={`article:tag:${tag.trim()}`} property="article:tag" content={tag.trim()} />
-        ))}
+      {tags?.map((tag) => <meta key={`article:tag:${tag}`} property="article:tag" content={tag} />)}
 
       <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
       <meta key="twitter:site" name="twitter:site" content={TWITTER_HANDLE} />

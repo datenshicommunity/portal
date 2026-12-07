@@ -1,9 +1,11 @@
 import React from "react";
-import Posts from "@/lib/MDXfm.json";
 import BlogLists from "@/components/layout/blog/blogLists";
 import HeaderImage from "@/components/ui/headerImage";
+import type { GetStaticProps } from "next";
+import { getPostSummaries, REVALIDATE_SECONDS } from "@/lib/sanity";
+import type { PostSummary } from "@/lib/posts";
 
-function Index() {
+function Index({ posts }: { posts: PostSummary[] }) {
   return (
     <main className="max-w-7xl mx-auto px-4 md:px-8 py-4">
       <HeaderImage />
@@ -13,9 +15,14 @@ function Index() {
           Updates, PP changes, events and announcements from the Datenshi osu! private server.
         </p>
       </div>
-      <BlogLists posts={Posts} />
+      <BlogLists posts={posts} />
     </main>
   );
 }
 
 export default Index;
+
+export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
+  props: { posts: await getPostSummaries() },
+  revalidate: REVALIDATE_SECONDS,
+});

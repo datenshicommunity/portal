@@ -5,7 +5,12 @@ export const post: DocumentDefinition = {
   title: "Post",
   type: "document",
   fields: [
-    { name: "title", title: "Title", type: "string", validation: (rule) => rule.required().max(120) },
+    {
+      name: "title",
+      title: "Title",
+      type: "string",
+      validation: (rule) => rule.required().max(120),
+    },
     {
       name: "slug",
       title: "Slug",
@@ -69,14 +74,26 @@ export const post: DocumentDefinition = {
       description: "Set automatically once the announcement thread exists on osu.datenshi.pw.",
     },
   ],
-  orderings: [{ title: "Newest first", name: "publishedDesc", by: [{ field: "publishedAt", direction: "desc" }] }],
+  orderings: [
+    {
+      title: "Newest first",
+      name: "publishedDesc",
+      by: [{ field: "publishedAt", direction: "desc" }],
+    },
+  ],
   preview: {
     select: { title: "title", date: "publishedAt", language: "language", media: "cover" },
     prepare: ({ title, date, language, media }: Record<string, any>) => ({
       title,
       media,
       subtitle: [
-        date ? new Date(date).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "No date",
+        date
+          ? new Date(date).toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })
+          : "No date",
         language?.toUpperCase(),
       ]
         .filter(Boolean)

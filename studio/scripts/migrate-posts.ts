@@ -1,5 +1,7 @@
-// Converts the portal's markdown posts into Sanity documents (migration/posts.ndjson).
-// Run: npm run migrate:posts            (add --skip-image-check to work offline)
+// One-time migration: converts the portal's old markdown posts into Sanity documents
+// (migration/posts.ndjson). The markdown was removed from the repo once Sanity took over, so
+// point PORTAL_DIR at a checkout that still has posts/ and public/covers/ (e.g. commit e2cea95).
+// Run: PORTAL_DIR=/path/to/old/portal npm run migrate:posts   (add --skip-image-check offline)
 // Then: npm run import:posts            (uploads the images and writes the documents)
 import fs from "node:fs";
 import path from "node:path";
@@ -12,8 +14,12 @@ import { builtinTypes } from "@sanity/schema/_internal";
 import { htmlToBlocks } from "@portabletext/block-tools";
 import { schemaTypes } from "../schemaTypes/index.ts";
 
+type Block = Record<string, any>;
+
 const here = path.dirname(fileURLToPath(import.meta.url));
-const portalDir = path.resolve(here, "../..");
+const portalDir = process.env.PORTAL_DIR
+  ? path.resolve(process.env.PORTAL_DIR)
+  : path.resolve(here, "../..");
 const postsDir = path.join(portalDir, "posts");
 const outFile = path.resolve(here, "../migration/posts.ndjson");
 const SITE = "https://datenshi.pw";
@@ -25,15 +31,23 @@ const schema = Schema.compile({
   types: [
     ...builtinTypes,
     ...schemaTypes,
-    { name: "table", type: "object", fields: [{ name: "rows", type: "array", of: [{ type: "tableRow" }] }] },
-    { name: "tableRow", type: "object", fields: [{ name: "cells", type: "array", of: [{ type: "string" }] }] },
+    {
+      name: "table",
+      type: "object",
+      fields: [{ name: "rows", type: "array", of: [{ type: "tableRow" }] }],
+    },
+    {
+      name: "tableRow",
+      type: "object",
+      fields: [{ name: "cells", type: "array", of: [{ type: "string" }] }],
+    },
   ],
 });
 const blockContentType = schema.get("blockContent");
 
 const ALLOWED_STYLES = new Set(["normal", "h2", "h3", "h4", "blockquote"]);
 const ALLOWED_MARKS = new Set(["strong", "em", "code", "strike-through"]);
-const ALLOWED_BLOCKS = new Set(["block", "image", "embed", "table"]);
+const ALLOWED_BLOCKS = new Set(["block", "image", "embed", "table", "math"]);
 
 // Same heuristic the portal used: more common Indonesian words than English ones means Indonesian.
 const LangWords = {
@@ -48,7 +62,9 @@ function detectLang(title: string, description: string, content: string) {
 
 // Unknown "tags" such as `!stats <playername>` are text, not HTML.
 const HTML_TAGS = new Set(
-  "a abbr b blockquote br center code del div em h1 h2 h3 h4 h5 h6 hr i iframe img li ol p pre s small span strong sub sup table tbody td th thead tr u ul".split(" "),
+  "a abbr b blockquote br center code del div em h1 h2 h3 h4 h5 h6 hr i iframe img li ol p pre s small span strong sub sup table tbody td th thead tr u ul".split(
+    " ",
+  ),
 );
 // Inline code (odd entries after the split) already shows `<` literally, so it is left alone.
 function escapeUnknownTags(markdown: string) {
@@ -93,12 +109,30 @@ function hoistMedia(html: string) {
   return doc.body.innerHTML;
 }
 
+// `$...$` LaTeX (rendered with KaTeX by the old site) is swapped for tokens before Markdown
+// runs, so backslashes and underscores reach Sanity exactly as written.
+const MATH_TOKEN = /@@MATH(\d+)@@/g;
+function protectMath(markdown: string) {
+  const tex: string[] = [];
+  const text = markdown.replace(
+    /(?<!\$)\$(?!\$)([^$]+?)\$/g,
+    (_, inner: string) => `@@MATH${tex.push(inner.trim()) - 1}@@`,
+  );
+  return { text, tex };
+}
+const restoreMath = (value: string, tex: string[]) =>
+  value.replace(MATH_TOKEN, (_, i) => `$${tex[Number(i)]}$`);
+
 function convertBody(markdown: string, keyPrefix: string) {
   let n = 0;
   const key = () => `${keyPrefix}${(n++).toString(36)}`;
-  const html = hoistMedia(marked.parse(escapeUnknownTags(markdown), { gfm: true, async: false }) as string);
+  const { text, tex } = protectMath(markdown);
+  // A paragraph that is only a formula becomes a math block; formulas inside text stay as $...$.
+  const html = hoistMedia(
+    marked.parse(escapeUnknownTags(text), { gfm: true, async: false }) as string,
+  ).replace(/<p>\s*@@MATH(\d+)@@\s*<\/p>/g, '<div data-math="$1"></div>');
 
-  return htmlToBlocks(html, blockContentType, {
+  const blocks = htmlToBlocks(html, blockContentType, {
     parseHtml: (input) => new JSDOM(input).window.document,
     keyGenerator: key,
     unstable_whitespaceOnPasteMode: "normalize",
@@ -108,7 +142,11 @@ function convertBody(markdown: string, keyPrefix: string) {
           if (!isElement(el) || el.tagName.toLowerCase() !== "img") return undefined;
           const src = el.getAttribute("src");
           if (!src) return undefined;
-          return block({ _type: "image", _sanityAsset: assetRef(src), alt: el.getAttribute("alt") || undefined });
+          return block({
+            _type: "image",
+            _sanityAsset: assetRef(src),
+            alt: el.getAttribute("alt") || undefined,
+          });
         },
       },
       {
@@ -123,20 +161,34 @@ function convertBody(markdown: string, keyPrefix: string) {
       },
       {
         deserialize(el, _next, block) {
+          if (!isElement(el) || !el.hasAttribute("data-math")) return undefined;
+          return block({ _type: "math", tex: tex[Number(el.getAttribute("data-math"))] });
+        },
+      },
+      {
+        deserialize(el, _next, block) {
           if (!isElement(el) || el.tagName.toLowerCase() !== "table") return undefined;
           const rows = [...el.querySelectorAll("tr")].map((tr) => ({
             _type: "tableRow",
             _key: key(),
-            cells: [...tr.querySelectorAll("th, td")].map((cell) => (cell.textContent ?? "").trim()),
+            cells: [...tr.querySelectorAll("th, td")].map((cell) =>
+              (cell.textContent ?? "").trim(),
+            ),
           }));
           return block({ _type: "table", rows });
         },
       },
     ],
-  });
-}
+  }) as Block[];
 
-type Block = Record<string, any>;
+  for (const b of blocks) {
+    if (b._type === "block")
+      for (const child of b.children) if (child.text) child.text = restoreMath(child.text, tex);
+    if (b._type === "table")
+      for (const row of b.rows) row.cells = row.cells.map((cell: string) => restoreMath(cell, tex));
+  }
+  return blocks;
+}
 
 function plainText(blocks: Block[]) {
   return blocks
@@ -145,14 +197,18 @@ function plainText(blocks: Block[]) {
         ? b.children.map((c: Block) => c.text ?? "").join("")
         : b._type === "table"
           ? b.rows.map((r: Block) => r.cells.join(" ")).join(" ")
-          : "",
+          : b._type === "math"
+            ? b.tex
+            : "",
     )
     .join(" ");
 }
 
 function sourceText(markdown: string) {
-  const html = marked.parse(escapeUnknownTags(markdown), { gfm: true, async: false }) as string;
-  return new JSDOM(`<body>${html}</body>`).window.document.body.textContent ?? "";
+  const { text, tex } = protectMath(markdown);
+  const html = marked.parse(escapeUnknownTags(text), { gfm: true, async: false }) as string;
+  const plain = new JSDOM(`<body>${html}</body>`).window.document.body.textContent ?? "";
+  return plain.replace(MATH_TOKEN, (_, i) => tex[Number(i)]);
 }
 
 const squash = (s: string) => s.replace(/\s+/g, "");
@@ -163,7 +219,9 @@ function checkBlocks(blocks: Block[]) {
     if (!ALLOWED_BLOCKS.has(b._type)) problems.push(`block type ${b._type}`);
     if (b._type === "block") {
       if (!ALLOWED_STYLES.has(b.style)) problems.push(`style ${b.style}`);
-      const linkKeys = new Set((b.markDefs ?? []).filter((m: Block) => m._type === "link").map((m: Block) => m._key));
+      const linkKeys = new Set(
+        (b.markDefs ?? []).filter((m: Block) => m._type === "link").map((m: Block) => m._key),
+      );
       for (const child of b.children) {
         if (child._type !== "span") problems.push(`inline ${child._type}`);
         for (const mark of child.marks ?? []) {
@@ -206,7 +264,7 @@ for (const file of files) {
     }
   }
 
-  const body = convertBody(raw.content, `${slug.slice(0, 8)}`) as Block[];
+  const body = convertBody(raw.content, `${slug.slice(0, 8)}`);
   const problems = checkBlocks(body);
   const kept = squash(plainText(body)).length;
   const source = squash(sourceText(raw.content)).length;
@@ -243,7 +301,9 @@ for (const file of files) {
 }
 
 if (checkImages) {
-  const results = await Promise.all([...remoteImages].map(async (url) => [url, await urlStatus(url)] as const));
+  const results = await Promise.all(
+    [...remoteImages].map(async (url) => [url, await urlStatus(url)] as const),
+  );
   for (const [url, status] of results) {
     if (status !== 200) {
       report.push(`FAIL image ${status}: ${url}`);
