@@ -8,8 +8,10 @@ function Index() {
     <main className="max-w-7xl mx-auto px-4 md:px-8 py-4">
       <HeaderImage />
       <div className="my-16">
-        <h1 className="text-center font-bold text-h0">Blog</h1>
-        <p className="text-center text-b1">Discover our blog collections here!</p>
+        <h1 className="text-center font-bold text-h0">News & Events</h1>
+        <p className="text-center text-b1">
+          Updates, PP changes, events and announcements from the Datenshi osu! private server.
+        </p>
       </div>
       <BlogLists posts={Posts} />
     </main>

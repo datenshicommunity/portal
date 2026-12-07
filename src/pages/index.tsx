@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import Image from "@/components/ui/image";
+import Image from "next/image";
 import CardBenefit from "@/components/ui/cardBenefit";
 import SectionHeading from "@/components/ui/sectionHeading";
 import { MdOutlineEmojiEvents, MdOutlineGroup, MdOutlineSportsEsports } from "react-icons/md";
@@ -30,6 +30,20 @@ const pillars = [
   },
 ];
 
+const joinSteps = [
+  <>
+    Register a free account on{" "}
+    <a href="https://osu.datenshi.pw/register" className="underline">
+      osu.datenshi.pw
+    </a>{" "}
+    and verify your email.
+  </>,
+  <>
+    Add <code>-devserver datenshi.pw</code> to the Target box of your osu! shortcut.
+  </>,
+  <>Launch osu! from that shortcut and log in with your Datenshi account.</>,
+];
+
 export default function Home() {
   return (
     <main>
@@ -37,16 +51,21 @@ export default function Home() {
         <HeaderImage className="!top-0" />
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-5 relative z-10 text-center">
           <Image
-            alt="Logo"
+            alt="Datenshi logo"
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
             width={160}
             height={160}
+            priority
           />
+          <p className="text-b2 md:text-b1 font-bold uppercase tracking-wider text-primary-200">
+            Bringing games to everyone’s life
+          </p>
           <h1 className="max-w-4xl text-h2 md:text-h0 font-bold leading-tight text-balance">
-            Bringing Games to Everyone’s Life
+            The osu! private server from Indonesia
           </h1>
           <p className="max-w-xl text-b2 md:text-b1 text-primary-50/80 text-balance">
-            An osu! private server with Vanilla, Relax and ScoreV2 leaderboards
+            Vanilla, Relax and ScoreV2 leaderboards for osu!standard, taiko, catch and mania. Free
+            to play, no patched client.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button asChild size="lg">
@@ -80,15 +99,39 @@ export default function Home() {
               <CardBenefit key={pillar.title} {...pillar} />
             ))}
           </div>
-          <Button asChild size="lg">
-            <Link href="/play">How to join</Link>
+        </div>
+      </section>
+      <section>
+        <div className="max-w-3xl px-6 md:px-8 mx-auto flex flex-col items-center gap-8 py-16">
+          <SectionHeading
+            title="Play osu! on Datenshi"
+            subtitle="Datenshi has run an osu! private server for Indonesian players since 2020, and everyone is welcome to join."
+          />
+          <p className="text-b2 md:text-b1 text-primary-50/80 text-center">
+            You keep your normal osu! client. One launch flag connects it to our server, and opening
+            osu! the normal way takes you back to the official one.
+          </p>
+          <ol className="flex flex-col gap-4 w-full">
+            {joinSteps.map((step, i) => (
+              <li key={i} className="flex items-center gap-4 bg-card rounded-2xl p-5">
+                <span className="grid place-items-center shrink-0 size-10 rounded-full bg-primary-500 font-bold">
+                  {i + 1}
+                </span>
+                <p className="text-b2 text-primary-50/80">{step}</p>
+              </li>
+            ))}
+          </ol>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/play">Full guide and FAQ</Link>
           </Button>
         </div>
       </section>
       <section>
         <div className="max-w-7xl px-6 md:px-8 mx-auto grid grid-cols-1 items-center gap-8 py-16 md:grid-cols-2 md:gap-16">
           <div className="flex flex-col gap-4 items-center text-center md:items-start md:text-left">
-            <h2 className="text-h3 md:text-h2 font-bold leading-tight text-balance">Explore the Community</h2>
+            <h2 className="text-h3 md:text-h2 font-bold leading-tight text-balance">
+              Explore the Community
+            </h2>
             <p className="max-w-md text-b2 md:text-b1 text-primary-50/70">
               Wondering about the community? Check out our activities to know us better!
             </p>
@@ -107,17 +150,13 @@ export default function Home() {
       </section>
       <section>
         <div className="max-w-7xl px-6 md:px-8 mx-auto flex flex-col items-center gap-8 py-16 md:py-24">
-          <SectionHeading title="Check out our news update!" subtitle="Don’t miss the beat and our news!" />
+          <SectionHeading
+            title="Check out our news update!"
+            subtitle="Don’t miss the beat and our news!"
+          />
           {/* One wrapper, so the list's own helpers do not each add a flex gap */}
           <div className="w-full">
-            <BlogLists
-              posts={Posts}
-              firstColumn={3}
-              limit={3}
-              infiniteScroll={false}
-              showTag={true}
-              showFilter={false}
-            />
+            <BlogLists posts={Posts} firstColumn={3} limit={3} showTag={true} showFilter={false} />
           </div>
           <Button asChild size="lg" variant="outline">
             <Link href={`/blog`}>See more posts</Link>
@@ -129,8 +168,7 @@ export default function Home() {
           src="https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home/bg-section5.png"
           alt=""
           fill
-          objectFit="cover"
-          className="-z-10 opacity-10"
+          className="-z-10 opacity-10 object-cover"
         />
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-6">
           <h2 className="text-h3 md:text-h2 font-bold leading-tight text-center text-balance">

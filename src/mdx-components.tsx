@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import Image from "./components/ui/image";
+import Image from "next/image";
 import { ImageProps } from "next/image";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {

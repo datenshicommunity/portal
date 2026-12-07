@@ -3,7 +3,7 @@ import Link from "next/link";
 import React, { useRef, useState, useEffect } from "react";
 import SpotlightSearch from "./searchModal";
 import { MdOutlineSearch, MdMenu, MdClose } from "react-icons/md";
-import Image from "@/components/ui/image";
+import Image from "next/image";
 
 const Navbar = () => {
   const [isOpenModalSearch, setIsOpenModalSearch] = useState<boolean>(false);
@@ -54,7 +54,7 @@ const Navbar = () => {
         <div className="flex grow md:grow-0 items-center justify-center">
           <Link href="/" className="px-4 h-10 grid grid-flow-col place-items-center gap-2">
             <Image
-              alt="Logo"
+              alt=""
               src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
               width={32}
               height={32}

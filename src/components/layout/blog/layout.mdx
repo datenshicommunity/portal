@@ -1,9 +1,11 @@
 import PostHeader from "@/components/layout/blog/postHeader";
+import PostSchema from "@/components/layout/blog/postSchema";
 import RelatedPosts from "@/components/layout/blog/relatedPosts";
 import SocialSection from "@/components/layout/blog/socialSection";
 import { OGHead } from "@/components/layout/ogHead";
 
-<OGHead title={title + " | Datenshi"} description={description} image={image} url={url} />
+<OGHead title={title + " | Datenshi"} description={description} image={image} url={url} type="article" lang={lang} publishedTime={date} tags={tag} />
+<PostSchema title={title} description={description} date={date} author={author} image={image} url={url} lang={lang} tags={tag} />
 <PostHeader title={title} date={date} author={author} tags={tag} image={image} hideCover={hideCover} />
 {children}
 <RelatedPosts slug={slug} tags={tag} />

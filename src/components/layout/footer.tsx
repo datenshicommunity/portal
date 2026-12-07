@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import Image from "@/components/ui/image";
+import Image from "next/image";
 import { FaDiscord, FaFacebook, FaGithub, FaXTwitter, FaYoutube } from "react-icons/fa6";
 
 const socials = [
