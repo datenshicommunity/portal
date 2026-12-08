@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { sanityLoader } from "@/lib/sanityImage";
 import { formatPostDate } from "@/lib/postDate";
 import type { PostSummary } from "@/lib/posts";
 
@@ -29,6 +30,7 @@ function PostHeader({ post, hideCover = false }: { post: PostSummary; hideCover?
       </div>
       {!hideCover && (
         <Image
+          loader={sanityLoader}
           src={post.cover.url}
           alt={post.cover.alt || post.title}
           width={post.cover.width}

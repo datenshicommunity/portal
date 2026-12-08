@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { sanityLoader } from "@/lib/sanityImage";
 import Link from "next/link";
 import {
   PortableText,
@@ -35,6 +36,7 @@ const components: PortableTextComponents = {
       value.url && value.width && value.height ? (
         <figure>
           <Image
+            loader={sanityLoader}
             src={value.url}
             alt={value.alt ?? ""}
             width={value.width}
