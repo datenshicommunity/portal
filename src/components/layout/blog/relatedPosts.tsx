@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { sanityLoader } from "@/lib/sanityImage";
 import type { PostSummary } from "@/lib/posts";
 
 function RelatedPosts({ posts }: { posts: PostSummary[] }) {
@@ -17,6 +18,7 @@ function RelatedPosts({ posts }: { posts: PostSummary[] }) {
             className="group flex flex-col gap-2 rounded-2xl bg-card p-3"
           >
             <Image
+              loader={sanityLoader}
               src={post.cover.url}
               alt={post.title}
               width={400}

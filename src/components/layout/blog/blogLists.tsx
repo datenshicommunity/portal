@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { sanityLoader } from "@/lib/sanityImage";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import React from "react";
@@ -90,6 +91,7 @@ function BlogLists({
                   className="aspect-[16/9] w-full object-cover group-hover:scale-105 duration-300"
                   key={post.cover.url}
                   alt={post.title}
+                  loader={sanityLoader}
                   src={post.cover.url}
                   width={index > 1 ? 400 : 600}
                   height={index > 1 ? 250 : 375}

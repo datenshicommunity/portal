@@ -57,7 +57,15 @@ const nextConfig = {
     }));
   },
   pageExtensions: ["js", "jsx", "mdx", "md", "ts", "tsx"],
+  // Vercel's Hobby plan includes only 5k image transformations a month, and each cache miss or
+  // expiry costs one. Sanity images skip the optimizer (src/lib/sanityImage.ts). For the rest,
+  // keep results for 31 days instead of following GitHub's 5-minute Cache-Control, and allow
+  // fewer widths and one quality so each image has fewer variants.
   images: {
+    minimumCacheTTL: 2678400,
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
+    qualities: [75],
     remotePatterns: [
       {
         protocol: "https",
