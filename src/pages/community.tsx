@@ -40,7 +40,7 @@ export default function Community() {
           <div className="flex flex-col items-center gap-5 rounded-2xl bg-card border border-secondary-300/20 p-8 text-center">
             <div className="relative size-32">
               <Image
-                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png?v=2"
                 alt="Datenshi Logo"
                 fill
               />

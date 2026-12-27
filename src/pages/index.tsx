@@ -54,7 +54,7 @@ export default function Home({ posts }: { posts: PostSummary[] }) {
         <div className="max-w-7xl px-8 mx-auto h-full flex flex-col justify-center items-center gap-5 relative z-10 text-center">
           <Image
             alt="Datenshi logo"
-            src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+            src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png?v=2"
             width={160}
             height={160}
             priority

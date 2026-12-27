@@ -59,7 +59,7 @@ const Footer = () => {
             <Link href="/" className="flex items-center gap-3 w-fit">
               <Image
                 alt=""
-                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+                src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png?v=2"
                 width={48}
                 height={48}
               />
