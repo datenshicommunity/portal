@@ -55,7 +55,7 @@ const Navbar = () => {
           <Link href="/" className="px-4 h-10 grid grid-flow-col place-items-center gap-2">
             <Image
               alt=""
-              src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png"
+              src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png?v=2"
               width={32}
               height={32}
             />
