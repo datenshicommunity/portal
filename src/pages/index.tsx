@@ -41,9 +41,13 @@ const joinSteps = [
     and verify your email.
   </>,
   <>
-    Add <code>-devserver datenshi.pw</code> to the Target box of your osu! shortcut.
+    Install the{" "}
+    <a href="https://osu.datenshi.pw/download" className="underline">
+      Datenshi client
+    </a>
+    , or add <code className="whitespace-nowrap">-devserver datenshi.pw</code> to the Target box of your osu! stable shortcut.
   </>,
-  <>Launch osu! from that shortcut and log in with your Datenshi account.</>,
+  <>Open the client, or osu! from that shortcut, and log in with your Datenshi account.</>,
 ];
 
 export default function Home({ posts }: { posts: PostSummary[] }) {
@@ -67,7 +71,7 @@ export default function Home({ posts }: { posts: PostSummary[] }) {
           </h1>
           <p className="max-w-xl text-b2 md:text-b1 text-primary-50/80 text-balance">
             Vanilla, Relax and ScoreV2 leaderboards for osu!standard, taiko, catch and mania. Free
-            to play, no patched client.
+            to play, on our own client or on osu! stable.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button asChild size="lg">
@@ -110,8 +114,8 @@ export default function Home({ posts }: { posts: PostSummary[] }) {
             subtitle="Datenshi has run an osu! private server for Indonesian players since 2020, and everyone is welcome to join."
           />
           <p className="text-b2 md:text-b1 text-primary-50/80 text-center">
-            You keep your normal osu! client. One launch flag connects it to our server, and opening
-            osu! the normal way takes you back to the official one.
+            Get our own client for Windows and Linux, or keep osu! stable and connect it to our server
+            with one launch flag. Your account and scores are the same in both.
           </p>
           <ol className="flex flex-col gap-4 w-full">
             {joinSteps.map((step, i) => (
