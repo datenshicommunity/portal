@@ -1,8 +1,7 @@
 export const SITE_URL = "https://datenshi.pw";
 export const SITE_NAME = "Datenshi";
 export const TWITTER_HANDLE = "@datenshi_org";
-export const DEFAULT_OG_IMAGE =
-  "https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png";
+export const DEFAULT_OG_IMAGE = "/static/images/og.jpg";
 
 const DEFAULT = {
   title: "Datenshi | osu! Private Server Indonesia",
