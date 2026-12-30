@@ -107,7 +107,7 @@ export function readAnswers({ ladder, firsts, stats }: Answers): ServerData {
           .map((score) => ({
             player: player(score.user),
             pp: Math.round(score.pp),
-            accuracy: score.accuracy ?? 0,
+            accuracy: Number(score.accuracy) || 0,
             mode: score.mode,
             style: score.smode,
             beatmap: score.beatmap.beatmap_id,
