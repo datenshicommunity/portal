@@ -1,0 +1,147 @@
+.belt {
+  margin-top: 40px;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: move linear infinite;
+}
+
+.track li {
+  flex: none;
+  padding-right: 18px;
+}
+
+.belt:hover .track,
+.belt:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* A moving row could carry the focused card off the screen. Standing still, the browser scrolls to it. */
+.belt:has(:focus-visible) .track {
+  animation: none;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 430px;
+  height: 236px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.card:focus-visible {
+  outline-offset: -4px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background: #2a1c52 center / cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .cover {
+  transform: scale(1.07);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(201 176 255 / 0.22);
+  background: linear-gradient(0deg, rgb(11 7 24 / 0.96) 12%, rgb(11 7 24 / 0.45) 58%, transparent);
+}
+
+.info {
+  position: absolute;
+  z-index: 1;
+  inset: auto 20px 18px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.info img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2a1c52;
+  box-shadow: 0 0 0 2px #ffcf5a;
+}
+
+.info b,
+.info span span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info b {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.info span span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #d9cff0;
+}
+
+.info strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: right;
+  color: #ffcf5a;
+}
+
+.info small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #d9cff0;
+}
+
+@keyframes move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    width: 310px;
+    height: 200px;
+  }
+
+  .info {
+    inset: auto 14px 14px;
+    gap: 11px;
+  }
+
+  .info img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .info strong {
+    font-size: 21px;
+  }
+}
+
+:global(html[data-motion="off"]) .belt {
+  overflow-x: auto;
+}
+
+:global(html[data-motion="off"]) .copy {
+  display: none;
+}

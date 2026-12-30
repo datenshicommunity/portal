@@ -14,48 +14,38 @@ const config: Config = {
       //   "8xl": "1440px",
       // },
       fontFamily: {
-        exo: ["Exo Variable", "sans-serif"],
+        exo: ['"Exo 2 Variable"', "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
+      // The night sky of the site. The purples are those of osu.datenshi.pw.
       colors: {
         primary: {
-          50: "#FEF0FF",
-          100: "#F7C7F9",
-          200: "#E992F4",
-          300: "#C759DE",
-          400: "#9C2FBE",
-          500: "#5F0387",
+          50: "#EEEAF6",
+          100: "#DCCBF7",
+          200: "#BC8CFF",
+          300: "#A95EFF",
+          400: "#7A2BD6",
+          500: "#9140F0",
         },
         secondary: {
-          50: "#FDF5FF",
-          100: "#F9D6FB",
-          200: "#EEAEF8",
-          300: "#D682EA",
-          400: "#B65ED5",
-          500: "#8D30B9",
-        },
-        tertiary: {
-          50: "#F3F0FF",
-          100: "#DCD3FA",
-          200: "#B9A8F5",
-          300: "#8C78E2",
-          400: "#6651C5",
-          500: "#37239F",
+          300: "#A95EFF",
+          400: "#A050FF",
         },
         neutral: {
           light: "#F4F4F4",
-          mid: "#8C8282",
-          dark: "#423838",
+          mid: "#9A93AB",
+          dark: "#3A3552",
         },
-        background: "#18191A",
-        success: "#4F9731",
-        info: "#336FDA",
-        warning: "#F6C944",
-        danger: "#CA414C",
-        card: "#232526",
+        background: "#0B0718",
+        card: "#1A1038",
+        muted: "#2A1C52",
+        // The halo. Only for the halo itself, the rails and rungs, and first places.
+        halo: "#FFCF5A",
+        success: "#20C45F",
+        danger: "#E5606B",
       },
       fontSize: {
         //heading
@@ -93,30 +83,6 @@ const config: Config = {
               fontSize: 20,
             },
           },
-        },
-      },
-      animation: {
-        bouncyy: "bouncyy 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite",
-        fadeIn: 'fadeIn 0.3s forwards',
-        fadeOut: 'fadeOut 0.3s forwards',
-        slideUp: 'slideUp 0.3s forwards',
-      },
-      keyframes: {
-        bouncyy: {
-          "0%, 100%": { transform: "scaleY(1) scaleX(1)" },
-          "50%": { transform: "scaleY(0.85) scale(0.9)" },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        fadeOut: {
-          '0%': { opacity: '1' },
-          '100%': { opacity: '0' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(100%)' },
-          '100%': { transform: 'translateY(0)' },
         },
       },
     },

@@ -1,12 +1,16 @@
 import "../globals.css";
-import "@fontsource-variable/exo";
+import "@fontsource-variable/exo-2";
 import type { AppProps } from "next/app";
+import Sky from "@/components/sky/sky";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { DEFAULT_OG_IMAGE, pageSeo, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { OGHead } from "@/components/layout/ogHead";
+
+// Pages to read, not to look at.
+const CALM = ["/blog/[slug]", "/blog/search", "/privacy-policy", "/terms-of-service"];
 
 const siteSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -67,6 +71,7 @@ export default function App({ Component, pageProps }: AppProps) {
           dangerouslySetInnerHTML={{ __html: siteSchema }}
         />
       </Head>
+      <Sky calm={CALM.includes(pathname)} />
       <Navbar />
       <div className="markdown">
         <Component {...pageProps} />

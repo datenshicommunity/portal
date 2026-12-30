@@ -1,0 +1,73 @@
+.section {
+  scroll-margin-top: 4.5rem;
+}
+
+.pin {
+  padding: 72px 0;
+  overflow: clip;
+}
+
+.point {
+  position: relative;
+  padding-left: 32px;
+}
+
+/* A small halo instead of a bullet. */
+.point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 19px;
+  height: 8px;
+  border: 2px solid #ffcf5a;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.table {
+  position: relative;
+  height: min(620px, 72vw);
+  perspective: 1700px;
+}
+
+.deck {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.deck img {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgb(201 176 255 / 0.28),
+    0 50px 90px -30px rgb(0 0 0 / 0.9);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    height: 190vh;
+  }
+
+  /* Without motion there is nothing to wait for. */
+  :global(html[data-motion="off"]) .section {
+    height: auto;
+  }
+
+  .pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+  }
+
+  .table {
+    height: 640px;
+  }
+}

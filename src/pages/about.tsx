@@ -1,20 +1,20 @@
-import React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import PageHero from "@/components/ui/pageHero";
+import Link from "next/link";
+import React from "react";
 import { Button } from "@/components/ui/button";
+import PageHero from "@/components/ui/pageHero";
 
 export default function About() {
   return (
     <main>
-      <PageHero title="About Datenshi" />
+      <PageHero title="About Datenshi" subtitle="Bringing games to everyone’s life." art="angel" />
 
-      <div className="max-w-5xl mx-auto px-6 md:px-8 pb-16 md:pb-24 flex flex-col gap-16">
-        <section className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-          <div className="flex flex-col gap-4 text-b2 md:text-b1 text-primary-50/80">
-            <h2 className="text-h3 font-bold text-primary-50">Who we are</h2>
+      <div className="relative mx-auto flex max-w-[1360px] flex-col gap-20 px-6 py-16 md:gap-28 md:px-14 md:py-24">
+        <section className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-2">
+          <div className="flex max-w-prose flex-col gap-4 text-lg text-primary-50/80">
+            <h2 className="text-3xl font-extrabold leading-tight text-primary-50 md:text-[40px]">Who we are</h2>
             <p>
-              PT Datenshi Games Indonesia runs a private osu! server with over 2000 registered users, and still growing.
+              PT Datenshi Games Indonesia runs a private osu! server with over 3000 registered users, and still growing.
               We plan to expand to more games in the future.
             </p>
             <p>
@@ -23,34 +23,32 @@ export default function About() {
             </p>
           </div>
           <Image
-            alt="Datenshi community"
+            alt="Many cursors of players following the same slider in osu!"
             src="https://imgassets.datenshi.pw/158611068_569834543934365_8324020022516229099_n.jpg"
-            width={600}
-            height={360}
-            className="w-full h-auto aspect-[5/3] object-cover rounded-2xl"
+            width={1593}
+            height={896}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="h-auto w-full rounded-2xl border border-white/10"
           />
         </section>
 
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
-          <div className="rounded-2xl bg-card p-6 md:p-8">
-            <h2 className="text-h4 font-bold mb-3">Our goal</h2>
-            <p className="text-b2 text-primary-50/80">
-              Gaming is more than a hobby. It brings people together. We want to give players a reliable place to play and to connect with each other, wherever they are in the world.
+        <section className="grid gap-x-12 gap-y-10 border-t border-white/10 pt-12 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-extrabold">Our goal</h2>
+            <p className="mt-3 max-w-prose text-lg text-primary-50/80 text-pretty">
+              Gaming is more than a hobby. It brings people together. We want to give players a reliable place to play and to
+              connect with each other, wherever they are in the world.
             </p>
           </div>
-          <div className="rounded-2xl bg-card p-6 md:p-8">
-            <h2 className="text-h4 font-bold mb-3">Our commitment</h2>
-            <p className="text-b2 text-primary-50/80">
+          <div>
+            <h2 className="text-2xl font-extrabold">Our commitment</h2>
+            <p className="mt-3 max-w-prose text-lg text-primary-50/80 text-pretty">
               We keep improving our services so that playing on Datenshi stays a good experience.
             </p>
+            <Button asChild size="lg" className="mt-8">
+              <Link href="/play">Play with us</Link>
+            </Button>
           </div>
-        </section>
-
-        <section className="flex flex-col items-center gap-6 text-center">
-          <p className="max-w-2xl text-b2 md:text-b1 text-primary-50/80">Want to play with us? Join the community today.</p>
-          <Button asChild size="lg">
-            <Link href="/play">Play now</Link>
-          </Button>
         </section>
       </div>
     </main>

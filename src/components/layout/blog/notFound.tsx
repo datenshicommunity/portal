@@ -16,7 +16,7 @@ const NotFound = ({ searchValue }: { searchValue?: string }) => {
           Search result for <span className="text-primary-200">{searchValue}</span>
         </h1>
         <div className="grid place-items-center my-52">
-          <h1 className="text-h4 font-bold mb-4">Here comes nothing</h1>
+          <h2 className="text-h4 font-bold mb-4">Here comes nothing</h2>
           <p className="text-b2">
             There’s no result for <span className="font-bold">{searchValue}</span>. Try to search
             these instead:

@@ -1,13 +1,12 @@
 export const SITE_URL = "https://datenshi.pw";
 export const SITE_NAME = "Datenshi";
 export const TWITTER_HANDLE = "@datenshi_org";
-export const DEFAULT_OG_IMAGE =
-  "https://raw.githubusercontent.com/datenshicommunity/assets/master/anggara/banner.png";
+export const DEFAULT_OG_IMAGE = "/static/images/og.jpg";
 
 const DEFAULT = {
   title: "Datenshi | osu! Private Server Indonesia",
   description:
-    "Datenshi is an osu! private server from Indonesia with Vanilla, Relax and ScoreV2 leaderboards for all four modes. Free osu!direct, no patched client.",
+    "Datenshi is an osu! private server from Indonesia with Vanilla, Relax and ScoreV2 leaderboards for all four modes. Play on our own client or on osu! stable.",
 };
 
 const PAGES: Record<string, { title: string; description: string }> = {
@@ -15,7 +14,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   "/play": {
     title: "How to Play on Datenshi | osu! Private Server Indonesia",
     description:
-      "Create a free account, add -devserver datenshi.pw to your osu! shortcut and play on Datenshi. No switcher or patched client needed.",
+      "Create a free account and play on Datenshi with our own client for Windows and Linux, or add -devserver datenshi.pw to your osu! stable shortcut.",
   },
   "/blog": {
     title: "News & Events | Datenshi osu! Private Server",
@@ -30,7 +29,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   "/about": {
     title: "About Datenshi | PT Datenshi Games Indonesia",
     description:
-      "PT Datenshi Games Indonesia runs Datenshi, an osu! private server from Indonesia with over 2000 registered players.",
+      "PT Datenshi Games Indonesia runs Datenshi, an osu! private server from Indonesia with over 3000 registered players.",
   },
   "/contact": {
     title: "Contact | Datenshi",
