@@ -43,6 +43,8 @@ npm run build
 npm run lint
 ```
 
+`npm run dev` and `npm run build` first save the leaderboards of the osu! server to `src/data/server.json`. The home page starts with those, and the visitor's browser then fetches the newest ones.
+
 ## Writing a post
 
 Posts live in Sanity. Write and publish them in the Studio at https://datenshi.sanity.studio (ask an admin for an invite). The portal reads published posts from Sanity, so publishing needs no code change or deploy:

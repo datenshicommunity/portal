@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { GetStaticProps } from "next";
@@ -11,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import Drift from "@/components/ui/drift";
 import Finale from "@/components/ui/finale";
 import type { PostSummary } from "@/lib/posts";
-import { getPostSummaries, isOnDemand } from "@/lib/sanity";
-import { getServerData, REGISTER, type ServerData } from "@/lib/server";
+import { getPostSummaries, isOnDemand, REVALIDATE_SECONDS } from "@/lib/sanity";
+import { getLatest, readAnswers, REGISTER, type ServerData } from "@/lib/server";
+import answers from "@/data/server.json";
 
 const PHOTOS = "https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home";
 
@@ -30,7 +32,24 @@ interface Props {
   server: ServerData;
 }
 
-export default function Home({ posts, server }: Props) {
+export default function Home({ posts, server: atBuild }: Props) {
+  const [server, setServer] = useState(atBuild);
+
+  useEffect(() => {
+    let left = false;
+    getLatest().then(({ boards, firsts }) => {
+      if (left) return;
+      setServer((old) => ({
+        ...old,
+        boards: boards.length ? boards : old.boards,
+        firsts: firsts.length ? firsts : old.firsts,
+      }));
+    });
+    return () => {
+      left = true;
+    };
+  }, []);
+
   return (
     <main className="overflow-x-clip">
       <Hero server={server} />
@@ -130,14 +149,7 @@ export default function Home({ posts, server }: Props) {
   );
 }
 
-export const getStaticProps: GetStaticProps<Props> = async (context) => {
-  const [posts, server] = await Promise.all([getPostSummaries(isOnDemand(context)), getServerData()]);
-  const live = server.boards.length > 0 && server.firsts.length > 0;
-  // An error in a timed update keeps the page that is online, with its data. A published post goes online in any case.
-  if (!live && context.revalidateReason === "stale" && process.env.NODE_ENV === "production") throw new Error("No live data, keeping the last page");
-  return {
-    props: { posts: posts.slice(0, 5), server },
-    // Without live data, ask again soon.
-    revalidate: live ? 600 : 60,
-  };
-};
+export const getStaticProps: GetStaticProps<Props> = async (context) => ({
+  props: { posts: (await getPostSummaries(isOnDemand(context))).slice(0, 5), server: readAnswers(answers) },
+  revalidate: REVALIDATE_SECONDS,
+});

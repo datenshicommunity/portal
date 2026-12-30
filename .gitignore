@@ -18,6 +18,9 @@ bun.lockb
 # production
 /build
 
+# written before every build by scripts/server-data.mjs
+/src/data/
+
 # misc
 .DS_Store
 *.pem

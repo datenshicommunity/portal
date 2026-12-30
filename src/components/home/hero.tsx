@@ -29,7 +29,8 @@ export default function Hero({ server: { players, firsts } }: { server: ServerDa
         layer.style.transform = `translate3d(${-x * depth * 0.7}px,${-y * depth * 0.5}px,0)${tilt}`;
       }
     });
-  }, []);
+    // A new number of floating scores is a new set of layers.
+  }, [firsts.length]);
 
   return (
     <section ref={ref} className={styles.hero}>
