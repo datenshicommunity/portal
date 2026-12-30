@@ -2,9 +2,13 @@ import { type Frame, subscribeInView } from "./scene";
 
 type Uniforms = Record<string, number | [number, number]>;
 
-/** Prepares a canvas that is filled by one fragment shader. Null when the browser has no WebGL. */
+/**
+ * Prepares a canvas that is filled by one fragment shader. Colours have to be multiplied by their alpha: some graphics cards
+ * add the colour of a transparent pixel as light, even when the canvas asks for the other format.
+ * Null when the browser has no WebGL.
+ */
 function createShader(canvas: HTMLCanvasElement, source: string): ((uniforms: Uniforms) => void) | null {
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, powerPreference: "low-power" });
+  const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
 

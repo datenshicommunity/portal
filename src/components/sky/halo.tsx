@@ -12,11 +12,11 @@ void main(){
   vec2 p=(gl_FragCoord.xy*2.-r)/r.y;vec3 o=vec3(0,0,5.2),v=normalize(vec3(p*.62,-2.7));
   float z=3.6,k,near=1.;bool hit=false;
   for(int i=0;i<44;i++){k=d(o+v*z);near=min(near,k);if(k<.004){hit=true;break;}z+=k*.9;if(z>6.8)break;}
-  if(!hit){gl_FragColor=vec4(1.,.74,.3,smoothstep(.016,0.,near));return;}
+  if(!hit){gl_FragColor=vec4(1.,.74,.3,1.)*smoothstep(.016,0.,near);return;}
   vec3 q=o+v*z;vec2 h=vec2(.002,0);
   vec3 n=normalize(vec3(d(q+h.xyy)-d(q-h.xyy),d(q+h.yxy)-d(q-h.yxy),d(q+h.yyx)-d(q-h.yyx)));
   float f=pow(1.-max(dot(n,-v),0.),3.);
-  gl_FragColor=vec4(pow(e(reflect(v,n))+f*vec3(.6,.5,.36),vec3(.86)),1.);
+  gl_FragColor=vec4(clamp(pow(e(reflect(v,n))+f*vec3(.6,.5,.36),vec3(.86)),0.,1.),1.);
 }`;
 
 export default function Halo({ className }: { className?: string }) {

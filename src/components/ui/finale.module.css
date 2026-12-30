@@ -30,10 +30,14 @@
   animation: rise 8s ease-in-out infinite alternate;
 }
 
+/* Around the picture, because the mask would cut the light off at its edges. */
+.glow {
+  filter: drop-shadow(0 0 22px rgb(214 180 255 / 0.55));
+}
+
 .girl img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 22px rgb(214 180 255 / 0.55));
   /* The drawing ends at the skirt. She fades into the clouds before that. */
   mask: linear-gradient(#000 84%, transparent 99%);
 }

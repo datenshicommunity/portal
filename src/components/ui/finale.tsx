@@ -20,7 +20,9 @@ export default function Finale({ title, text, children }: { title: string; text:
           <Moon />
         </div>
         <div className={styles.girl}>
-          <Image src="/static/images/home/yohane-sky.webp" alt="" width={1700} height={1121} unoptimized />
+          <div className={styles.glow}>
+            <Image src="/static/images/home/yohane-sky.webp" alt="" width={1700} height={1121} unoptimized />
+          </div>
           <Halo className={styles.halo} />
         </div>
       </div>

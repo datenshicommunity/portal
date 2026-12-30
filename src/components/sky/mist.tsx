@@ -12,7 +12,8 @@ void main(){
   vec3 col=mix(vec3(.70,.52,1.),vec3(.20,.10,.44),smoothstep(0.,.42,d));
   col+=(b-.5)*vec3(.34,.24,.52);
   // The lowest part has the colour of the page, so the clouds have no lower edge.
-  gl_FragColor=vec4(mix(vec3(.043,.027,.094),col,smoothstep(0.,.5,u.y)),smoothstep(0.,.24,d));
+  float alpha=smoothstep(0.,.24,d);
+  gl_FragColor=vec4(clamp(mix(vec3(.043,.027,.094),col,smoothstep(0.,.5,u.y)),0.,1.)*alpha,alpha);
 }`;
 
 /** Clouds in front of a character. They cover the edge where the drawing ends. */
