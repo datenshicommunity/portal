@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import HeaderImage from "@/components/ui/headerImage";
 import { Button } from "@/components/ui/button";
 
 const suggestions = [
@@ -14,7 +13,6 @@ const suggestions = [
 const Custom404: React.FC = () => {
   return (
     <main className="max-w-7xl mx-auto px-6 md:px-8 min-h-[calc(100svh-4rem)] flex flex-col items-center justify-center gap-5 py-12 text-center">
-      <HeaderImage className="!top-0" />
       <Image
         src="/static/images/yohane-nyasar.gif"
         alt="Yohane looking lost"
@@ -24,10 +22,7 @@ const Custom404: React.FC = () => {
         priority
         unoptimized
       />
-      <span className="px-4 py-1 rounded-full border border-white/20 text-b3 font-bold tracking-[0.3em] text-primary-200">
-        ERROR 404
-      </span>
-      <h1 className="text-h3 md:text-h1 font-bold leading-tight text-balance">
+      <h1 className="text-4xl md:text-6xl font-extrabold leading-tight text-balance">
         Poof! The page is gone
       </h1>
       <p className="max-w-md text-b2 md:text-b1 text-primary-50/70 text-balance">

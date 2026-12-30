@@ -43,11 +43,11 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, handleClose }
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="top-0 left-0 fixed bg-white/10 backdrop-blur-sm w-screen h-screen z-10 flex justify-center"
+            className="top-0 left-0 fixed bg-background/80 w-screen h-screen z-10 flex justify-center"
             onClick={handleClose}
           >
             <motion.div
-              className="mt-[20vh] relative rounded-lg py-6 px-9 bg-[#18191A] h-fit drop-shadow-lg"
+              className="mt-[20vh] relative rounded-lg py-6 px-9 border border-white/10 bg-card h-fit shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               initial={{ translateY: 20, opacity: 0 }}
               animate={{ translateY: 0, opacity: 1 }}
@@ -66,7 +66,7 @@ const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, handleClose }
                 <Button type="submit">Search</Button>
               </div>
               <p
-                className={`ml-14 mt-2 text-b3 text-red-500 overflow-hidden transition-all duration-300 ${!error ? "max-h-0" : "max-h-5"}`}
+                className={`ml-14 mt-2 text-b3 text-danger overflow-hidden transition-all duration-300 ${!error ? "max-h-0" : "max-h-5"}`}
               >
                 Only Alphanumeric characters and &apos;#&apos; are allowed
               </p>

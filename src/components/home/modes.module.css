@@ -1,0 +1,295 @@
+.panels {
+  display: flex;
+  gap: 14px;
+  height: 560px;
+  margin: 52px -60px 0;
+  padding: 0 40px;
+}
+
+.panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #160c30;
+  transform: skewX(-8deg);
+  transition: flex 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(201 176 255 / 0.22);
+  background: linear-gradient(0deg, rgb(11 7 24 / 0.94) 4%, rgb(11 7 24 / 0.35) 46%, rgb(80 30 170 / 0.34));
+}
+
+.open {
+  flex: 3.6;
+}
+
+.open::after {
+  background: linear-gradient(0deg, rgb(11 7 24 / 0.96) 4%, rgb(11 7 24 / 0.2) 52%, transparent);
+}
+
+.media {
+  position: absolute;
+  inset: 0 -70px;
+  transform: skewX(8deg);
+}
+
+.media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.caption {
+  position: absolute;
+  z-index: 2;
+  inset: auto 34px 28px;
+  transform: skewX(8deg);
+}
+
+.panel:first-child .caption {
+  left: 104px;
+}
+
+.caption button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: font-size 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The whole closed panel can be pressed. */
+.panel:not(.open) .caption button::before {
+  content: "";
+  position: absolute;
+  inset: -600px -40px -40px;
+}
+
+.caption svg {
+  flex: none;
+  width: 34px;
+  color: #dccbf7;
+}
+
+.open .caption button {
+  font-size: 52px;
+}
+
+.open .caption svg {
+  width: 48px;
+}
+
+.leaders {
+  position: absolute;
+  inset: auto 0 0;
+  visibility: hidden;
+  opacity: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+  transform: translateY(16px);
+}
+
+.open .leaders {
+  position: static;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s 0.18s,
+    transform 0.45s 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leaders a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgb(26 14 58 / 0.86);
+  box-shadow: inset 0 0 0 1px rgb(201 176 255 / 0.22);
+  transition: background 0.2s;
+}
+
+.leaders a:hover {
+  background: rgb(76 38 160 / 0.95);
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+}
+
+.avatar img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2a1c52;
+}
+
+.avatar::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 7px;
+  top: -8px;
+  width: 32px;
+  height: 10px;
+  border: 2.5px solid #ffcf5a;
+  border-radius: 50%;
+  transform: rotate(-7deg);
+}
+
+.leaders small,
+.leaders b,
+.leaders strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaders small {
+  font-size: 13px;
+  line-height: 1.2;
+  color: #cfc4ea;
+}
+
+.leaders b {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.leaders strong {
+  font-size: 14px;
+  line-height: 1.2;
+  color: #ffcf5a;
+}
+
+@media (max-width: 1100px) {
+  .panels {
+    height: 520px;
+  }
+
+  .open {
+    flex: 5;
+  }
+
+  .panel:not(.open) .caption {
+    inset-inline: 20px;
+  }
+
+  .panel:not(.open) .caption button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 24px;
+  }
+
+  .panel:first-child:not(.open) .caption {
+    left: 72px;
+  }
+
+  .avatar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .panels {
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    margin: 34px 0 0;
+    padding: 0 24px;
+  }
+
+  .panel,
+  .open {
+    flex: none;
+    height: 92px;
+    transform: none;
+    transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .open {
+    height: 430px;
+  }
+
+  .media {
+    inset: 0;
+    transform: none;
+  }
+
+  .panel .caption,
+  .panel:first-child .caption,
+  .panel:first-child:not(.open) .caption,
+  .panel:not(.open) .caption {
+    inset: auto 18px 18px;
+    transform: none;
+  }
+
+  .panel:not(.open) .caption button {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+  }
+
+  .open .caption button {
+    font-size: 36px;
+  }
+
+  .open .caption svg {
+    width: 36px;
+  }
+
+  .leaders {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .leaders a {
+    padding: 8px 12px;
+  }
+
+  .avatar {
+    display: block;
+  }
+
+  .avatar img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .avatar::before {
+    left: 4px;
+    top: -7px;
+    width: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .caption button,
+  .open .leaders {
+    transition: none;
+  }
+}

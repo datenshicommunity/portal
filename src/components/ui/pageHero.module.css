@@ -1,0 +1,122 @@
+.hero {
+  position: relative;
+  overflow-x: clip;
+  padding: 72px 0 88px;
+}
+
+.scene {
+  display: none;
+}
+
+.mist {
+  height: 190px;
+  bottom: -70px;
+  opacity: 0.8;
+  mask: linear-gradient(to top, transparent, #000 45%);
+}
+
+.scene img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  /* Both drawings end above the feet. They fade before that, and the clouds cover it. */
+  mask: linear-gradient(#000 78%, transparent 96%);
+}
+
+/* All sizes below are parts of the width of the scene. */
+.moon,
+.yohane,
+.angel {
+  position: absolute;
+}
+
+.moon {
+  left: 8%;
+  top: 0;
+  width: 82%;
+  aspect-ratio: 1;
+}
+
+.yohane {
+  left: 0;
+  top: -1%;
+  width: 92%;
+}
+
+.angel {
+  left: -2%;
+  top: 6%;
+  width: 98%;
+}
+
+.halo {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 0 16px rgb(255 190 60 / 0.75));
+}
+
+.yohane .halo {
+  left: 54%;
+  top: -6.4%;
+  width: 48%;
+  transform: rotate(13deg);
+}
+
+.angel .halo {
+  left: 20.8%;
+  top: -7.6%;
+  width: 58%;
+  transform: rotate(7deg);
+}
+
+@media (max-width: 1023px) {
+  .alone {
+    padding-bottom: min(116vw, 560px);
+  }
+
+  .alone .scene {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    width: min(88vw, 440px);
+    height: min(92vw, 460px);
+    transform: translateX(-50%);
+  }
+
+  .alone .mist {
+    bottom: -40px;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 92px 0 120px;
+  }
+
+  .tall {
+    display: grid;
+    align-items: center;
+    height: 560px;
+    /* The scene reaches up behind the header. */
+    margin-top: -4.5rem;
+    padding: 4.5rem 0 40px;
+  }
+
+  .tall .mist {
+    height: 350px;
+    bottom: -90px;
+    opacity: 1;
+  }
+
+  .scene {
+    display: block;
+    position: absolute;
+    top: 84px;
+    --width: min(520px, 42vw);
+    left: min(max(56%, 50% + 120px), 100% - var(--width) - 24px);
+    width: var(--width);
+    height: 100%;
+  }
+}

@@ -5,23 +5,23 @@ import { cn } from "@/lib/uiUtils";
 import { Slot } from "@radix-ui/react-slot";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-xl font-bold transition-colors disabled:opacity-50 disabled:pointer-events-none",
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[14px] font-bold transition-colors disabled:opacity-50 disabled:pointer-events-none",
   {
     variants: {
       variant: {
         default:
-          "bg-primary-500 text-neutral-light hover:bg-secondary-400 active:bg-primary-400 disabled:bg-neutral-mid",
+          "bg-white text-[#241052] hover:bg-[#EFE6FF] active:bg-primary-100 disabled:bg-neutral-mid",
         outline:
-          "border border-primary-50 text-neutral-light hover:bg-primary-50 hover:text-primary-500 disabled:border-neutral-mid disabled:text-neutral-mid",
+          "bg-white/[0.07] text-neutral-light ring-1 ring-inset ring-white/25 hover:bg-white/15 disabled:text-neutral-mid",
         ghost: "text-neutral-light hover:text-primary-200 disabled:text-neutral-mid",
       },
       size: {
-        default: "py-2 px-5 rounded-xl text-b3",
-        sm: "py-1.5 px-4 rounded-xl text-b3",
-        lg: "py-4 px-10 rounded-[20px] text-b2",
-        icon: "h-10 w-10 rounded-xl",
-        smIcon: "h-8 w-8 rounded-xl",
-        lgIcon: "h-14 w-14 rounded-[20px]",
+        default: "py-2.5 px-5 text-sm",
+        sm: "py-1.5 px-4 text-[13px]",
+        lg: "py-4 px-7 text-[17px] leading-6",
+        icon: "h-10 w-10",
+        smIcon: "h-8 w-8",
+        lgIcon: "h-14 w-14",
       },
     },
     defaultVariants: {

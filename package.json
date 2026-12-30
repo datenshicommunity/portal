@@ -13,7 +13,7 @@
     "cover": "node scripts/make-cover.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/exo": "^5.0.19",
+    "@fontsource-variable/exo-2": "^6.0.1",
     "@mdx-js/loader": "^3.0.1",
     "@mdx-js/react": "^3.0.1",
     "@next/mdx": "^15.5.29",

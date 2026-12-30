@@ -60,12 +60,12 @@ function BlogLists({
     <>
       <BackToTopButton />
       {showFilter && (
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
+        <div className="flex flex-wrap gap-2 mb-8">
           {["all", ...filterTags].map((tag) => (
             <Button
               key={tag}
               onClick={() => handleTagChange(tag)}
-              variant={activeTag === tag ? "default" : "ghost"}
+              variant={activeTag === tag ? "default" : "outline"}
               size="sm"
               aria-pressed={activeTag === tag}
             >
@@ -75,7 +75,7 @@ function BlogLists({
         </div>
       )}
       <div
-        className={`grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-y-6 ${showFilter ? "mt-12" : ""}`}
+        className={`grid grid-cols-1 gap-y-10 md:-mx-4 md:grid-cols-12 md:gap-y-6 `}
       >
         {filteredPosts.map((post, index) => (
           <div

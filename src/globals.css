@@ -11,11 +11,28 @@
 
   html,
   body {
-    @apply overflow-x-hidden max-w-full;
+    /* Not `hidden`: that would make the body a scroll box, and nothing in it could stick to the window. */
+    @apply overflow-x-clip max-w-full;
   }
 
   body {
     @apply bg-background font-exo text-primary-50;
+  }
+
+  .section-title {
+    @apply text-[34px] font-extrabold leading-[1.06] tracking-[-0.022em] text-balance md:text-[clamp(40px,3.9vw,58px)];
+  }
+
+  .lead {
+    @apply mt-4 max-w-[34em] text-lg text-primary-50/80 text-pretty md:text-[19px] md:leading-8;
+  }
+
+  ::selection {
+    @apply bg-primary-500 text-white;
+  }
+
+  :is(a, button, summary, input):focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-primary-300;
   }
 
   @keyframes custom-bounce {
@@ -53,17 +70,17 @@
       @apply max-w-7xl mx-auto px-8 py-4 prose prose-zinc prose-invert [&_:is(iframe,img,video)]:rounded-xl
             [&_:is(iframe,img,video)]:w-full [&_:is(iframe)]:aspect-video [&_:is(iframe,img,video)]:h-full
             [&_:is(iframe,img,video)]:mb-6 [&_:is(table)]:border-separate [&_:is(table)]:border-spacing-0 [&_:is(table)]:rounded-xl [&_:is(table)]:overflow-hidden
-            [&_:is(thead)]:bg-neutral-700
-            [&_:is(tbody)]:bg-neutral-800 [&_:is(th>img)]:w-auto [&_:is(td,th,table)]:border [&_:is(td,th)]:border-neutral-500 [&_:is(td,th)]:border-opacity-30
-            [&_:is(table)]:border-neutral-600 [&_:is(td,th)]:text-center [&_:is(th)]:text-b2 [&_:is(th>img)]:mx-auto [&_:is(.katex)]:text-nowrap [&_:is(th)]:py-3
+            [&_:is(thead)]:bg-muted
+            [&_:is(tbody)]:bg-card [&_:is(th>img)]:w-auto [&_:is(td,th,table)]:border [&_:is(td,th)]:border-white/10
+            [&_:is(table)]:border-white/10 [&_:is(td,th)]:text-center [&_:is(th)]:text-b2 [&_:is(th>img)]:mx-auto [&_:is(.katex)]:text-nowrap [&_:is(th)]:py-3
             [&_:is(th)]:font-bold
             [&_:is(h1,h2,h3,h4)]:text-h4 [&_:is(h1,h2,h3,h4)]:md:text-h3
             [&_:is(p)]:text-b2 [&_:is(p)]:md:text-b1;
     }
   }
-  /* Blog posts: a narrow reading column with calmer headings */
-  .markdown:has(> .post-header) {
-    @apply max-w-3xl px-5 md:px-8;
+  /* Blog posts and legal texts: a narrow reading column with calmer headings */
+  .markdown:has(> :is(.post-header, .page-title)) {
+    @apply max-w-3xl px-5 pb-20 md:px-8;
 
     :is(h1, h2) {
       @apply text-h4 leading-snug mt-10 mb-4;
@@ -75,7 +92,13 @@
       @apply text-b2 md:text-[18px] md:leading-8;
     }
     .post-header h1 {
-      @apply text-h3 md:text-h2 leading-tight m-0;
+      @apply text-h3 md:text-h2 font-extrabold leading-tight tracking-[-0.01em] m-0;
+    }
+    .page-title {
+      @apply mb-8 border-b border-white/10 py-12 md:py-16;
+    }
+    .page-title h1 {
+      @apply text-[40px] md:text-[56px] font-extrabold leading-[1.05] tracking-[-0.02em] m-0;
     }
   }
 
@@ -84,6 +107,6 @@
     &::after {
       @apply !content-none;
     }
-    @apply bg-neutral-700 px-1 py-0.5 border border-neutral-600 rounded !font-normal;
+    @apply bg-muted px-1.5 py-0.5 rounded !font-normal;
   }
 }

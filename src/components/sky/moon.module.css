@@ -1,0 +1,35 @@
+.moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #fff 0, #eadcff 22%, #b98bff 52%, #7a35e0 78%, #5a1fc0);
+  box-shadow: 0 0 140px 30px rgb(150 90 255 / 0.5);
+}
+
+.moon svg {
+  position: absolute;
+  inset: -11%;
+  width: 122%;
+}
+
+.turn {
+  transform-origin: 400px 400px;
+  animation: turn 90s linear infinite;
+}
+
+.back {
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn {
+    animation: none;
+  }
+}
