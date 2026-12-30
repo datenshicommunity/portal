@@ -6,7 +6,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: move 110s linear infinite;
+  animation: move linear infinite;
 }
 
 .track li {
@@ -17,6 +17,11 @@
 .belt:hover .track,
 .belt:focus-within .track {
   animation-play-state: paused;
+}
+
+/* A moving row could carry the focused card off the screen. Standing still, the browser scrolls to it. */
+.belt:has(:focus-visible) .track {
+  animation: none;
 }
 
 .card {
@@ -133,16 +138,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .belt {
-    overflow-x: auto;
-  }
+:global(html[data-motion="off"]) .belt {
+  overflow-x: auto;
+}
 
-  .track {
-    animation: none;
-  }
-
-  .copy {
-    display: none;
-  }
+:global(html[data-motion="off"]) .copy {
+  display: none;
 }

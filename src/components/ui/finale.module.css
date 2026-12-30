@@ -8,43 +8,43 @@
 
 .scene {
   position: absolute;
-  left: 71%;
+  left: 70.5%;
   bottom: 0;
-  width: min(100svh, 58vw, 900px);
-  aspect-ratio: 1100 / 946;
+  width: min(58vw, 108svh, 960px);
+  aspect-ratio: 1700 / 1121;
   transform: translateX(-50%);
 }
 
 .moon {
   position: absolute;
-  left: 53%;
-  top: 9%;
-  width: 78%;
+  left: 51%;
+  top: -14%;
+  width: 76%;
   aspect-ratio: 1;
   transform: translateX(-50%);
 }
 
-.angel {
+.girl {
   position: absolute;
   inset: 0;
   animation: rise 8s ease-in-out infinite alternate;
 }
 
-.angel img {
+.girl img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 18px rgb(255 235 255 / 0.55));
-  /* The drawing ends at the waist. She fades into the clouds before that. */
-  mask: linear-gradient(#000 82%, transparent 98%);
+  filter: drop-shadow(0 0 22px rgb(214 180 255 / 0.55));
+  /* The drawing ends at the skirt. She fades into the clouds before that. */
+  mask: linear-gradient(#000 84%, transparent 99%);
 }
 
 .halo {
   position: absolute;
-  left: 20.8%;
-  top: -7.6%;
-  width: 58%;
+  left: 30.5%;
+  top: -19%;
+  width: 42%;
   height: auto;
-  transform: rotate(7deg);
+  transform: rotate(-5deg);
   filter: drop-shadow(0 0 20px rgb(255 190 60 / 0.8));
 }
 
@@ -118,21 +118,21 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .finale {
     height: auto;
     min-height: 0;
-    padding: 72px 0 106vw;
+    padding: 72px 0 min(96vw, 640px);
   }
 
   .scene {
     left: 50%;
-    bottom: 4vw;
-    width: 98vw;
+    bottom: min(9vw, 56px);
+    width: min(100vw, 680px);
   }
 
   .mist {
-    height: 52vw;
+    height: min(50vw, 330px);
   }
 
   .copy {
@@ -142,12 +142,5 @@
 
   .copy > * {
     max-width: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .angel,
-  .beams i {
-    animation: none;
   }
 }

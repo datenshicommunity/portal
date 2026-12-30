@@ -5,7 +5,7 @@ import Mist from "@/components/sky/mist";
 import Moon from "@/components/sky/moon";
 import styles from "./finale.module.css";
 
-/** Last scene of a page: the fallen angel as a shadow in front of the moon, standing in the clouds. */
+/** Last scene of a page: Yohane with her arms spread like wings, coming out of the clouds in front of the moon. */
 export default function Finale({ title, text, children }: { title: string; text: string; children: React.ReactNode }) {
   return (
     <section className={styles.finale}>
@@ -19,8 +19,8 @@ export default function Finale({ title, text, children }: { title: string; text:
         <div className={styles.moon}>
           <Moon />
         </div>
-        <div className={styles.angel}>
-          <Image src="/static/images/home/angel.webp" alt="" width={1100} height={946} unoptimized />
+        <div className={styles.girl}>
+          <Image src="/static/images/home/yohane-sky.webp" alt="" width={1700} height={1121} unoptimized />
           <Halo className={styles.halo} />
         </div>
       </div>

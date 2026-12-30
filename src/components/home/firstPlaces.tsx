@@ -3,14 +3,16 @@ import { beatmapUrl, coverStyle, type FirstPlace, MODES, STYLES } from "@/lib/se
 import { cn } from "@/lib/uiUtils";
 import styles from "./firstPlaces.module.css";
 
-const COPIES = 4;
-
 /** An endless row of the newest number ones. It stops under the mouse and while a card has the focus. */
 export default function FirstPlaces({ scores }: { scores: FirstPlace[] }) {
+  // The row moves by half its length and starts over. Six cards are wider than any usual screen.
+  const half = Math.ceil(6 / scores.length);
+
   return (
-    <div className={styles.belt}>
-      <ul className={styles.track}>
-        {Array.from({ length: COPIES }, (_, copy) =>
+    // Moving to a focused card scrolls the row. It goes back when the focus leaves.
+    <div className={styles.belt} onBlur={(e) => (e.currentTarget.scrollLeft = 0)}>
+      <ul className={styles.track} style={{ animationDuration: `${half * scores.length * 11}s` }}>
+        {Array.from({ length: half * 2 }, (_, copy) =>
           scores.map((score, i) => (
             // Only the first copy is real. The others keep the row full while it moves.
             <li key={`${copy}-${i}`} aria-hidden={copy > 0} className={cn(copy > 0 && styles.copy)}>
@@ -22,7 +24,8 @@ export default function FirstPlaces({ scores }: { scores: FirstPlace[] }) {
                     <b>{score.player.username}</b>
                     <span>{score.title}</span>
                     <span>
-                      {MODES[score.mode]?.name} {STYLES[score.style]?.name}, {score.difficulty}
+                      {MODES[score.mode]?.name} {STYLES[score.style]?.name}
+                      {score.difficulty && `, ${score.difficulty}`}
                     </span>
                   </span>
                   <strong>

@@ -16,6 +16,13 @@ import { getServerData, REGISTER, type ServerData } from "@/lib/server";
 
 const PHOTOS = "https://raw.githubusercontent.com/datenshicommunity/assets/master/portal-assets/home";
 
+const ON_THE_SERVER = [
+  { name: "Country and beatmap rankings", text: "See where you stand at home and on every single map." },
+  { name: "Multiplayer", text: "Our client and osu! stable meet in the same rooms." },
+  { name: "Spectating", text: "Watch other players live while they play." },
+  { name: "Rank requests", text: "Ask us to rank a beatmap that has no leaderboard yet." },
+];
+
 const wrap = "mx-auto max-w-[1360px] px-6 md:px-14";
 
 interface Props {
@@ -34,6 +41,14 @@ export default function Home({ posts, server }: Props) {
           <p className="lead">Every mode has its own leaderboards, and a Relax score never sits on the Vanilla one.</p>
         </div>
         <Modes boards={server.boards} />
+        <dl className={`${wrap} mt-14 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4`}>
+          {ON_THE_SERVER.map((item) => (
+            <div key={item.name}>
+              <dt className="text-lg font-bold">{item.name}</dt>
+              <dd className="mt-1 text-primary-50/75 text-pretty">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {server.firsts.length > 0 && (
@@ -117,9 +132,12 @@ export default function Home({ posts, server }: Props) {
 
 export const getStaticProps: GetStaticProps<Props> = async (context) => {
   const [posts, server] = await Promise.all([getPostSummaries(isOnDemand(context)), getServerData()]);
+  const live = server.boards.length > 0 && server.firsts.length > 0;
+  // An error keeps the page that is online, and that one still has its data.
+  if (!live && context.revalidateReason === "stale") throw new Error("No live data, keeping the last page");
   return {
     props: { posts: posts.slice(0, 5), server },
     // Without live data, ask again soon.
-    revalidate: server.boards.length && server.firsts.length ? 600 : 60,
+    revalidate: live ? 600 : 60,
   };
 };

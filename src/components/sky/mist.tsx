@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/uiUtils";
-import { struggling, subscribeInView } from "@/lib/scene";
-import { createShader, NOISE } from "@/lib/shader";
+import { struggling } from "@/lib/scene";
+import { NOISE, runShader } from "@/lib/shader";
 
 const MIST = `precision highp float;uniform vec2 r;uniform float t;${NOISE}
 void main(){
@@ -21,17 +21,15 @@ export default function Mist({ className }: { className?: string }) {
 
   useEffect(() => {
     const canvas = ref.current!;
-    const draw = createShader(canvas, MIST);
-    if (!draw) return;
     let next = 0;
-    return subscribeInView(canvas, ({ time }) => {
-      if (time < next || (struggling && next)) return;
+    return runShader(canvas, MIST, ({ time, still }) => {
+      if (!still && (time < next || (struggling && next))) return null;
       next = time + 1 / 31;
       const width = Math.round(canvas.clientWidth * 0.4);
       const height = Math.round(canvas.clientHeight * 0.4);
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
-      draw({ r: [width, height], t: time });
+      return { r: [width, height], t: time };
     });
   }, []);
 

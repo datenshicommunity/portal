@@ -1,7 +1,9 @@
+import { type Frame, subscribeInView } from "./scene";
+
 type Uniforms = Record<string, number | [number, number]>;
 
 /** Prepares a canvas that is filled by one fragment shader. Null when the browser has no WebGL. */
-export function createShader(canvas: HTMLCanvasElement, source: string): ((uniforms: Uniforms) => void) | null {
+function createShader(canvas: HTMLCanvasElement, source: string): ((uniforms: Uniforms) => void) | null {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, powerPreference: "low-power" });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
@@ -35,6 +37,39 @@ export function createShader(canvas: HTMLCanvasElement, source: string): ((unifo
       else gl.uniform2f(location, value[0], value[1]);
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
+
+/**
+ * Draws a shader while its canvas is near the screen. `uniforms` is asked on every frame, and `null` keeps the last picture.
+ * The browser allows few WebGL contexts, so one is only made for a canvas somebody sees, and given back after that.
+ */
+export function runShader(
+  canvas: HTMLCanvasElement,
+  source: string,
+  uniforms: (frame: Frame) => Uniforms | null,
+): () => void {
+  let draw: ReturnType<typeof createShader> | undefined;
+  const onLost = (e: Event) => {
+    e.preventDefault();
+    draw = null;
+  };
+  const onRestored = () => {
+    draw = undefined;
+  };
+  canvas.addEventListener("webglcontextlost", onLost);
+  canvas.addEventListener("webglcontextrestored", onRestored);
+  const stop = subscribeInView(canvas, (frame) => {
+    if (draw === undefined) draw = createShader(canvas, source);
+    const values = draw && uniforms(frame);
+    if (values) draw!(values);
+  });
+  return () => {
+    stop();
+    canvas.removeEventListener("webglcontextlost", onLost);
+    canvas.removeEventListener("webglcontextrestored", onRestored);
+    // Strict mode runs effects twice on the same canvas, and that one is still needed.
+    if (draw && !canvas.isConnected) canvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
   };
 }
 

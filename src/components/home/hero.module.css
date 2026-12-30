@@ -65,6 +65,11 @@
   height: auto;
   transform: rotate(13deg);
   filter: drop-shadow(0 0 22px rgb(255 190 60 / 0.75));
+  animation: land 1s 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lit {
+  animation: light 0.9s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .mist {
@@ -82,8 +87,13 @@
   opacity: 0;
 }
 
+.approach {
+  animation: approach 1.15s cubic-bezier(0.4, 0, 0.9, 0.7) both;
+}
+
 .burst {
   border-color: #ffcf5a;
+  animation: burst 0.8s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hit {
@@ -96,6 +106,7 @@
   letter-spacing: -0.03em;
   color: #ffcf5a;
   opacity: 0;
+  animation: hit 1s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .copy {
@@ -232,34 +243,6 @@
 
   .copy > p {
     font-size: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .approach {
-    animation: approach 1.15s cubic-bezier(0.4, 0, 0.9, 0.7) both;
-  }
-
-  .burst {
-    animation: burst 0.8s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .hit {
-    animation: hit 1s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .lit {
-    animation: light 0.9s 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .halo {
-    animation: land 1s 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .float {
-    animation: none;
   }
 }
 

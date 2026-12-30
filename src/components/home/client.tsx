@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { Button } from "@/components/ui/button";
 import ConnectFlag from "@/components/ui/connectFlag";
-import { prefersStill, subscribeInView } from "@/lib/scene";
+import { subscribeInView } from "@/lib/scene";
 import { DOWNLOAD } from "@/lib/server";
 import styles from "./client.module.css";
 
@@ -31,16 +31,16 @@ export default function Client() {
   const deck = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersStill()) return;
     const root = section.current!;
-    const screens = [...deck.current!.children] as HTMLElement[];
-    return subscribeInView(root, ({ x, y }) => {
+    const pile = deck.current!;
+    const screens = [...pile.children] as HTMLElement[];
+    return subscribeInView(root, ({ x, y, still }) => {
       const height = window.innerHeight;
       // From `lg` up the section stays on screen while the pile rises. Below that it rises as it scrolls in.
       const pinned = window.innerWidth >= 1024;
-      const box = (pinned ? root : deck.current!).getBoundingClientRect();
+      const box = (pinned ? root : pile).getBoundingClientRect();
       const way = pinned ? (height * 0.35 - box.top) / (box.height - height * 0.75) : (height - box.top) / (height * 0.7);
-      const lift = 1 - (1 - Math.min(1, Math.max(0, way))) ** 3;
+      const lift = still ? 1 : 1 - (1 - Math.min(1, Math.max(0, way))) ** 3;
       screens.forEach((screen, i) => (screen.style.transform = pose(i, lift, x, y, pinned ? 1 : 0.45)));
     });
   }, []);

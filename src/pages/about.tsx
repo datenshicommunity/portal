@@ -14,7 +14,7 @@ export default function About() {
           <div className="flex max-w-prose flex-col gap-4 text-lg text-primary-50/80">
             <h2 className="text-3xl font-extrabold leading-tight text-primary-50 md:text-[40px]">Who we are</h2>
             <p>
-              PT Datenshi Games Indonesia runs a private osu! server with over 2000 registered users, and still growing.
+              PT Datenshi Games Indonesia runs a private osu! server with over 3000 registered users, and still growing.
               We plan to expand to more games in the future.
             </p>
             <p>

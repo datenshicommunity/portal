@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaDiscord } from "react-icons/fa6";
 import { MdClose, MdMenu, MdSearch } from "react-icons/md";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ const iconButton =
 
 const Navbar = () => {
   const pathname = usePathname();
+  const header = useRef<HTMLElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -35,14 +36,22 @@ const Navbar = () => {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onPress = (e: PointerEvent) => !header.current?.contains(e.target as Node) && setMenuOpen(false);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPress);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPress);
+    };
   }, [menuOpen]);
+
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   const isCurrent = (href: string) => pathname === href || !!pathname?.startsWith(`${href}/`);
 
   return (
     <header
+      ref={header}
       className={cn(
         "sticky top-0 z-50 border-b border-transparent transition-colors duration-300",
         (scrolled || menuOpen) && "border-white/10 bg-background/90",
@@ -62,7 +71,7 @@ const Navbar = () => {
           {menuOpen ? <MdClose size={24} /> : <MdMenu size={24} />}
         </button>
 
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 md:mr-4 lg:mr-8" onClick={() => setMenuOpen(false)}>
+        <Link href="/" aria-label="Datenshi" className="flex shrink-0 items-center gap-2.5 md:mr-4 lg:mr-8">
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png?v=2"
@@ -105,7 +114,7 @@ const Navbar = () => {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-white/10 bg-background px-4 pb-4 pt-2 md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-background px-4 pb-4 pt-2 md:hidden">
           {[{ label: "Home", href: "/" }, ...LINKS, { label: "Discord", href: "/discord" }].map(({ label, href }) => (
             <Link
               key={href}

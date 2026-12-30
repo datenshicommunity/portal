@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { prefersStill } from "@/lib/scene";
+import { useStill } from "@/lib/motion";
 import { type Board, hasBoard, MODES, SERVER, STYLES } from "@/lib/server";
 import { cn } from "@/lib/uiUtils";
 import styles from "./modes.module.css";
@@ -23,11 +23,12 @@ export default function Modes({ boards }: { boards: Board[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(0);
   const [plays, setPlays] = useState(false);
+  const still = useStill();
 
   useEffect(() => {
     const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (prefersStill() || connection?.saveData) return;
-    const observer = new IntersectionObserver(([entry]) => setPlays(entry.isIntersecting), { threshold: 0.15 });
+    if (connection?.saveData) return;
+    const observer = new IntersectionObserver((entries) => setPlays(!!entries.at(-1)?.isIntersecting), { threshold: 0.15 });
     observer.observe(ref.current!);
     return () => observer.disconnect();
   }, []);
@@ -44,7 +45,7 @@ export default function Modes({ boards }: { boards: Board[] }) {
           >
             <div className={styles.media}>
               <Image src={`/static/images/home/${mode.slug}.webp`} alt="" fill unoptimized className="object-cover" />
-              {active && plays && (
+              {active && plays && !still && (
                 <video
                   src={`/static/images/home/${mode.slug}.webm`}
                   autoPlay
@@ -79,7 +80,7 @@ export default function Modes({ boards }: { boards: Board[] }) {
                         )}
                         <span className="min-w-0">
                           <small>{style.name}</small>
-                          <b>{first ? first.username : "Open the leaderboard"}</b>
+                          <b>{first ? first.username : "See who leads"}</b>
                           {first && <strong>{first.pp.toLocaleString("en-US")}pp</strong>}
                         </span>
                       </a>

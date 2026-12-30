@@ -48,61 +48,75 @@ export interface ServerData {
   firsts: FirstPlace[];
 }
 
-type Raw<T> = T & { smode: number };
+interface Ladder {
+  boards: { mode: number; smode: number; first?: (Player & { pp: number }) | null }[];
+}
 
-async function get<T>(path: string): Promise<Partial<T>> {
+interface Firsts {
+  scores: {
+    user: Player;
+    pp: number;
+    accuracy: number;
+    mode: number;
+    smode: number;
+    beatmap: { beatmap_id: number; beatmapset_id: number; song_name: string };
+  }[];
+}
+
+/** Asks the server and picks from the answer what the page shows. The fallback is used for every kind of failure. */
+async function get<T, R>(path: string, pick: (answer: T) => R, fallback: R): Promise<R> {
   try {
     const res = await fetch(`${SERVER}/api/v1/${path}`, { signal: AbortSignal.timeout(5000) });
-    return res.ok ? await res.json() : {};
-  } catch {
-    return {};
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    return pick(await res.json());
+  } catch (error) {
+    console.error(`No live data from ${path}:`, error instanceof Error ? error.message : error);
+    return fallback;
   }
 }
 
-const player = ({ id, username, avatar }: Player): Player => ({ id, username, avatar });
+const player = ({ id, username, avatar }: Player): Player => ({ id, username, avatar: avatar ?? `https://a.datenshi.pw/${id}` });
 
 /** "Artist - Title [Difficulty]" as the server sends it. */
 function parseSong(name: string) {
-  const match = /^.*? - (.*) \[(.*)\]$/.exec(name);
+  const match = /^.*? - (.*?) \[(.*)\]$/.exec(name);
   return { title: match?.[1] ?? name, difficulty: match?.[2] ?? "" };
 }
 
-/**
- * Live data of the osu! server for the home page. Every part is empty when the server does not answer, so the page never
- * depends on it. Fetched while the page is built, because the browser may not call the API from this domain.
- */
+/** Live data of the osu! server for the home page. Every part is empty when it can't be had, so the page never depends on it. */
 export async function getServerData(): Promise<ServerData> {
-  const [ladder, firsts, stats] = await Promise.all([
-    get<{ boards: Raw<{ mode: number; first: (Player & { pp: number }) | null }>[] }>("home/ladder"),
-    get<{
-      scores: Raw<{
-        user: Player;
-        pp: number;
-        accuracy: number;
-        mode: number;
-        beatmap: { beatmap_id: number; beatmapset_id: number; song_name: string };
-      }>[];
-    }>("home/firsts"),
-    get<{ registered_players: number }>("stats"),
+  const [boards, firsts, players] = await Promise.all([
+    get<Ladder, Board[]>(
+      "home/ladder",
+      (answer) =>
+        answer.boards.map(({ mode, smode, first }) => ({
+          mode,
+          style: smode,
+          first: first ? { ...player(first), pp: Math.round(first.pp) } : null,
+        })),
+      [],
+    ),
+    get<Firsts, FirstPlace[]>(
+      "home/firsts",
+      (answer) =>
+        answer.scores
+          // A beatmap the server does not know has no cover and no page.
+          .filter((score) => score.user && score.beatmap?.beatmapset_id > 0 && score.beatmap.song_name)
+          .map((score) => ({
+            player: player(score.user),
+            pp: Math.round(score.pp),
+            accuracy: score.accuracy ?? 0,
+            mode: score.mode,
+            style: score.smode,
+            beatmap: score.beatmap.beatmap_id,
+            set: score.beatmap.beatmapset_id,
+            ...parseSong(score.beatmap.song_name),
+          })),
+      [],
+    ),
+    get<{ registered_players?: number }, number | null>("stats", (answer) => answer.registered_players ?? null, null),
   ]);
-  return {
-    players: stats.registered_players ?? null,
-    boards: (ladder.boards ?? []).map(({ mode, smode, first }) => ({
-      mode,
-      style: smode,
-      first: first && { ...player(first), pp: Math.round(first.pp) },
-    })),
-    firsts: (firsts.scores ?? []).map((score) => ({
-      player: player(score.user),
-      pp: Math.round(score.pp),
-      accuracy: score.accuracy,
-      mode: score.mode,
-      style: score.smode,
-      beatmap: score.beatmap.beatmap_id,
-      set: score.beatmap.beatmapset_id,
-      ...parseSong(score.beatmap.song_name),
-    })),
-  };
+  return { players, boards, firsts };
 }
 
 export const beatmapUrl = ({ set, mode, beatmap }: FirstPlace) =>

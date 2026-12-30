@@ -15,13 +15,9 @@ function BlogLists({
   posts,
   showFilter = true,
   firstColumn = 2,
-  limit,
-  showTag = false,
 }: {
   showFilter?: boolean;
   firstColumn?: number;
-  limit?: number;
-  showTag?: boolean;
   posts: PostSummary[];
 }) {
   const router = useRouter();
@@ -32,9 +28,7 @@ function BlogLists({
   // The query is empty during hydration, so the first render matches the static HTML.
   const activeTag = searchParams?.get("tag") || searchParams?.get("c") || "all";
 
-  const filteredPosts = posts
-    .filter((post) => activeTag === "all" || getTags(post).includes(activeTag))
-    .slice(0, limit);
+  const filteredPosts = posts.filter((post) => activeTag === "all" || getTags(post).includes(activeTag));
 
   const handleTagChange = (tag: string) => {
     router.replace(
@@ -112,19 +106,6 @@ function BlogLists({
                   </h3>
                 </Link>
               </div>
-              {showTag && (
-                <div className="flex gap-2 flex-wrap mt-auto">
-                  {post.tags.map((el) => (
-                    <Link
-                      className="text-primary-50/80 hover:text-white px-3 py-0.5 text-b3 rounded-full border border-white/25 hover:bg-primary-500 cursor-pointer transition-colors"
-                      key={el}
-                      href={"/blog/search?q=%23" + el.trim()}
-                    >
-                      #{el.trim()}
-                    </Link>
-                  ))}
-                </div>
-              )}
             </div>
           </div>
         ))}

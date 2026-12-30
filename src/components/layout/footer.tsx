@@ -1,6 +1,8 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
+import { MdPause, MdPlayArrow } from "react-icons/md";
+import { setStill, useStill } from "@/lib/motion";
 import { FaDiscord, FaFacebook, FaGithub, FaXTwitter, FaYoutube } from "react-icons/fa6";
 
 const socials = [
@@ -52,6 +54,8 @@ const columns = [
 const linkClass = "text-b2 text-primary-50/70 hover:text-primary-200 transition-colors w-fit";
 
 const Footer = () => {
+  const still = useStill();
+
   return (
     <footer className="relative bg-background">
       <div className="max-w-[1360px] mx-auto px-6 md:px-14 py-14 flex flex-col gap-10">
@@ -102,7 +106,11 @@ const Footer = () => {
             </p>
             <p>Not affiliated with or endorsed by ppy Pty Ltd. “osu!” belongs to its owner.</p>
           </div>
-          <div className="flex gap-6 shrink-0 whitespace-nowrap">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 shrink-0 whitespace-nowrap">
+            <button type="button" onClick={() => setStill(!still)} className={`${linkClass} flex items-center gap-1.5`}>
+              {still ? <MdPlayArrow size={18} aria-hidden /> : <MdPause size={18} aria-hidden />}
+              {still ? "Play animations" : "Pause animations"}
+            </button>
             <Link href="/terms-of-service" className={linkClass}>
               Terms of Service
             </Link>

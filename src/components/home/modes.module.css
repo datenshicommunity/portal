@@ -99,7 +99,7 @@
   visibility: hidden;
   opacity: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-top: 18px;
   transform: translateY(16px);
@@ -262,7 +262,7 @@
   }
 
   .leaders {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 7px;
   }
 
@@ -283,13 +283,5 @@
     left: 4px;
     top: -7px;
     width: 28px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel,
-  .caption button,
-  .open .leaders {
-    transition: none;
   }
 }

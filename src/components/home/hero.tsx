@@ -6,7 +6,7 @@ import Halo from "@/components/sky/halo";
 import Mist from "@/components/sky/mist";
 import Moon from "@/components/sky/moon";
 import { Button } from "@/components/ui/button";
-import { prefersStill, subscribeInView } from "@/lib/scene";
+import { subscribeInView } from "@/lib/scene";
 import { beatmapUrl, coverStyle, MODES, type ServerData, STYLES } from "@/lib/server";
 import { cn } from "@/lib/uiUtils";
 import styles from "./hero.module.css";
@@ -20,7 +20,6 @@ export default function Hero({ server: { players, firsts } }: { server: ServerDa
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (prefersStill()) return;
     const root = ref.current!;
     const layers = [...root.querySelectorAll<HTMLElement>("[data-depth]")];
     return subscribeInView(root, ({ x, y }) => {

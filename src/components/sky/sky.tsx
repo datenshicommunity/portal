@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { prefersStill, struggling, subscribe } from "@/lib/scene";
-import { createShader, NOISE } from "@/lib/shader";
+import { struggling, subscribe } from "@/lib/scene";
+import { NOISE, runShader } from "@/lib/shader";
 
 const SKY = `precision highp float;uniform vec2 r,m;uniform float t,s;${NOISE}
 void main(){
@@ -53,8 +53,6 @@ export default function Sky({ calm }: { calm: boolean }) {
 
   useEffect(() => {
     const canvas = skyRef.current!;
-    const draw = createShader(canvas, SKY);
-    if (!draw) return;
     let next = 0;
     const size = () => {
       // Clouds are soft, so a small picture is enough. That keeps it light on integrated graphics.
@@ -65,11 +63,11 @@ export default function Sky({ calm }: { calm: boolean }) {
     };
     size();
     window.addEventListener("resize", size);
-    const stop = subscribe(({ time, scroll, x, y }) => {
-      if (time < next || (struggling && next)) return;
+    const stop = runShader(canvas, SKY, ({ time, scroll, x, y, still }) => {
+      if (!still && (time < next || (struggling && next))) return null;
       next = time + 1 / 31;
       const length = Math.max(1, document.body.scrollHeight - window.innerHeight);
-      draw({ r: [canvas.width, canvas.height], m: [x, -y], t: time, s: Math.min(1, scroll / length) });
+      return { r: [canvas.width, canvas.height], m: [x, -y], t: time, s: Math.min(1, scroll / length) };
     });
     return () => {
       stop();
@@ -78,7 +76,7 @@ export default function Sky({ calm }: { calm: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (calm || prefersStill()) return;
+    if (calm) return;
     const canvas = feathersRef.current!;
     const x = canvas.getContext("2d")!;
     // Phones have text over the whole width, so the large ones stay small and faint there.

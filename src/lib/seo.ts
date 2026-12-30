@@ -30,7 +30,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   "/about": {
     title: "About Datenshi | PT Datenshi Games Indonesia",
     description:
-      "PT Datenshi Games Indonesia runs Datenshi, an osu! private server from Indonesia with over 2000 registered players.",
+      "PT Datenshi Games Indonesia runs Datenshi, an osu! private server from Indonesia with over 3000 registered players.",
   },
   "/contact": {
     title: "Contact | Datenshi",

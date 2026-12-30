@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
-import { subscribeInView } from "@/lib/scene";
-import { createShader } from "@/lib/shader";
+import { runShader } from "@/lib/shader";
 
 // A golden ring in 3D. It leans towards the mouse.
 const HALO = `precision highp float;uniform vec2 r,m;uniform float t;
@@ -25,9 +24,7 @@ export default function Halo({ className }: { className?: string }) {
 
   useEffect(() => {
     const canvas = ref.current!;
-    const draw = createShader(canvas, HALO);
-    if (!draw) return;
-    return subscribeInView(canvas, ({ time, x, y }) => draw({ r: [canvas.width, canvas.height], m: [x, y], t: time }));
+    return runShader(canvas, HALO, ({ time, x, y }) => ({ r: [canvas.width, canvas.height], m: [x, y], t: time }));
   }, []);
 
   return <canvas ref={ref} aria-hidden width={560} height={280} className={className} />;
