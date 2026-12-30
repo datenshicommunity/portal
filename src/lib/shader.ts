@@ -1,4 +1,4 @@
-import { type Frame, subscribeInView } from "./scene";
+import { type Frame, redraw, subscribeInView } from "./scene";
 
 type Uniforms = Record<string, number | [number, number]>;
 
@@ -45,13 +45,14 @@ function createShader(canvas: HTMLCanvasElement, source: string): ((uniforms: Un
 }
 
 /**
- * Draws a shader while its canvas is near the screen. `uniforms` is asked on every frame, and `null` keeps the last picture.
+ * Draws a shader while its canvas is near the screen. `uniforms` is asked on every frame, and `null` keeps the last picture,
+ * which does not exist yet when `fresh` is true.
  * The browser allows few WebGL contexts, so one is only made for a canvas somebody sees, and given back after that.
  */
 export function runShader(
   canvas: HTMLCanvasElement,
   source: string,
-  uniforms: (frame: Frame) => Uniforms | null,
+  uniforms: (frame: Frame, fresh: boolean) => Uniforms | null,
 ): () => void {
   let draw: ReturnType<typeof createShader> | undefined;
   const onLost = (e: Event) => {
@@ -60,12 +61,14 @@ export function runShader(
   };
   const onRestored = () => {
     draw = undefined;
+    redraw();
   };
   canvas.addEventListener("webglcontextlost", onLost);
   canvas.addEventListener("webglcontextrestored", onRestored);
   const stop = subscribeInView(canvas, (frame) => {
+    const fresh = draw === undefined;
     if (draw === undefined) draw = createShader(canvas, source);
-    const values = draw && uniforms(frame);
+    const values = draw && uniforms(frame, fresh);
     if (values) draw!(values);
   });
   return () => {

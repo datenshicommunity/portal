@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isStill } from "@/lib/motion";
 import { beatmapUrl, coverStyle, type FirstPlace, MODES, STYLES } from "@/lib/server";
 import { cn } from "@/lib/uiUtils";
 import styles from "./firstPlaces.module.css";
@@ -9,8 +10,13 @@ export default function FirstPlaces({ scores }: { scores: FirstPlace[] }) {
   const half = Math.ceil(6 / scores.length);
 
   return (
-    // Moving to a focused card scrolls the row. It goes back when the focus leaves.
-    <div className={styles.belt} onBlur={(e) => (e.currentTarget.scrollLeft = 0)}>
+    <div
+      className={styles.belt}
+      // Moving to a focused card scrolls the row. It goes back when the focus leaves, but a still row belongs to the visitor.
+      onBlur={(e) => {
+        if (!isStill() && !e.currentTarget.contains(e.relatedTarget)) e.currentTarget.scrollLeft = 0;
+      }}
+    >
       <ul className={styles.track} style={{ animationDuration: `${half * scores.length * 11}s` }}>
         {Array.from({ length: half * 2 }, (_, copy) =>
           scores.map((score, i) => (

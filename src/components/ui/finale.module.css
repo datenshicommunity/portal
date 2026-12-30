@@ -52,8 +52,9 @@
   filter: drop-shadow(0 0 20px rgb(255 190 60 / 0.8));
 }
 
+/* She gets smaller with the width of the window, and the clouds with her. */
 .mist {
-  height: 44%;
+  height: min(44%, 28vw);
 }
 
 .copy {

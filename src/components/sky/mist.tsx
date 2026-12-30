@@ -23,9 +23,9 @@ export default function Mist({ className }: { className?: string }) {
   useEffect(() => {
     const canvas = ref.current!;
     let next = 0;
-    return runShader(canvas, MIST, ({ time, still }) => {
-      if (!still && (time < next || (struggling && next))) return null;
-      next = time + 1 / 31;
+    return runShader(canvas, MIST, ({ time, still }, fresh) => {
+      if (!still && !fresh && (time < next || (struggling && next))) return null;
+      next = still ? 0 : time + 1 / 31;
       const width = Math.round(canvas.clientWidth * 0.4);
       const height = Math.round(canvas.clientHeight * 0.4);
       if (canvas.width !== width) canvas.width = width;

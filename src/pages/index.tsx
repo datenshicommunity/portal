@@ -133,8 +133,8 @@ export default function Home({ posts, server }: Props) {
 export const getStaticProps: GetStaticProps<Props> = async (context) => {
   const [posts, server] = await Promise.all([getPostSummaries(isOnDemand(context)), getServerData()]);
   const live = server.boards.length > 0 && server.firsts.length > 0;
-  // An error keeps the page that is online, and that one still has its data.
-  if (!live && context.revalidateReason === "stale") throw new Error("No live data, keeping the last page");
+  // An error in a timed update keeps the page that is online, with its data. A published post goes online in any case.
+  if (!live && context.revalidateReason === "stale" && process.env.NODE_ENV === "production") throw new Error("No live data, keeping the last page");
   return {
     props: { posts: posts.slice(0, 5), server },
     // Without live data, ask again soon.

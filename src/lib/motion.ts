@@ -8,6 +8,7 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
 export const MOTION_SCRIPT = `(function(){var m;try{m=localStorage.getItem("${KEY}")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("${REDUCED}").matches?"off":"on")})()`;
 
 const listeners = new Set<() => void>();
+let system: MediaQueryList | undefined;
 
 export const isStill = () => document.documentElement.dataset.motion === "off";
 
@@ -35,11 +36,12 @@ function followSystem({ matches }: MediaQueryListEvent) {
 }
 
 export function onMotionChange(listener: () => void) {
-  if (!listeners.size) window.matchMedia(REDUCED).addEventListener("change", followSystem);
+  system ??= window.matchMedia(REDUCED);
+  if (!listeners.size) system.addEventListener("change", followSystem);
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
-    if (!listeners.size) window.matchMedia(REDUCED).removeEventListener("change", followSystem);
+    if (!listeners.size) system?.removeEventListener("change", followSystem);
   };
 }
 

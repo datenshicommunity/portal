@@ -75,8 +75,8 @@ function run() {
   handle = requestAnimationFrame(tick);
 }
 
-/** A canvas is empty after its size changed. The loop fills it again by itself, a still picture has to be drawn. */
-function onResize() {
+/** For canvases that lost their picture, as after a new size. The loop fills them by itself, a still picture has to be drawn. */
+export function redraw() {
   if (!isStill()) return;
   cancelAnimationFrame(handle);
   handle = requestAnimationFrame(run);
@@ -87,14 +87,14 @@ export function subscribe(listener: Listener): () => void {
   listeners.add(listener);
   if (listeners.size === 1) {
     window.addEventListener("pointermove", onPointer);
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", redraw);
     stopWatching = onMotionChange(run);
     run();
   } else if (isStill()) listener(stillFrame());
   return () => {
     if (!listeners.delete(listener) || listeners.size) return;
     window.removeEventListener("pointermove", onPointer);
-    window.removeEventListener("resize", onResize);
+    window.removeEventListener("resize", redraw);
     stopWatching();
     cancelAnimationFrame(handle);
   };

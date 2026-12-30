@@ -71,7 +71,12 @@ const Navbar = () => {
           {menuOpen ? <MdClose size={24} /> : <MdMenu size={24} />}
         </button>
 
-        <Link href="/" aria-label="Datenshi" className="flex shrink-0 items-center gap-2.5 md:mr-4 lg:mr-8">
+        <Link
+          href="/"
+          aria-label="Datenshi"
+          onClick={() => setMenuOpen(false)}
+          className="flex shrink-0 items-center gap-2.5 md:mr-4 lg:mr-8"
+        >
           <Image
             alt=""
             src="https://raw.githubusercontent.com/datenshicommunity/assets/master/logo.png?v=2"
@@ -113,8 +118,9 @@ const Navbar = () => {
         </div>
       </div>
 
+      {/* Above the page, not in it: closing the menu on a press must not move what is under the finger. */}
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-background px-4 pb-4 pt-2 md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-y border-white/10 bg-background px-4 pb-4 pt-2 md:hidden">
           {[{ label: "Home", href: "/" }, ...LINKS, { label: "Discord", href: "/discord" }].map(({ label, href }) => (
             <Link
               key={href}

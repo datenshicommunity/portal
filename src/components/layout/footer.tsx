@@ -107,7 +107,15 @@ const Footer = () => {
             <p>Not affiliated with or endorsed by ppy Pty Ltd. “osu!” belongs to its owner.</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 shrink-0 whitespace-nowrap">
-            <button type="button" onClick={() => setStill(!still)} className={`${linkClass} flex items-center gap-1.5`}>
+            <button
+              type="button"
+              onClick={(e) => {
+                setStill(!still);
+                // The page is shorter without motion. Stay with the button.
+                e.currentTarget.scrollIntoView({ block: "nearest", behavior: "instant" });
+              }}
+              className={`${linkClass} flex scroll-my-24 items-center gap-1.5`}
+            >
               {still ? <MdPlayArrow size={18} aria-hidden /> : <MdPause size={18} aria-hidden />}
               {still ? "Play animations" : "Pause animations"}
             </button>

@@ -63,9 +63,9 @@ export default function Sky({ calm }: { calm: boolean }) {
     };
     size();
     window.addEventListener("resize", size);
-    const stop = runShader(canvas, SKY, ({ time, scroll, x, y, still }) => {
-      if (!still && (time < next || (struggling && next))) return null;
-      next = time + 1 / 31;
+    const stop = runShader(canvas, SKY, ({ time, scroll, x, y, still }, fresh) => {
+      if (!still && !fresh && (time < next || (struggling && next))) return null;
+      next = still ? 0 : time + 1 / 31;
       const length = Math.max(1, document.body.scrollHeight - window.innerHeight);
       return { r: [canvas.width, canvas.height], m: [x, -y], t: time, s: Math.min(1, scroll / length) };
     });
