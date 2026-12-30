@@ -79,7 +79,11 @@ export function runShader(
 
 /** Value noise and its fractal sum, shared by the sky and the mist. */
 export const NOISE = `
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+// Random numbers from whole numbers only, all small enough to be exact. The usual fract() tricks depend on how a graphics card
+// rounds, and then neighbouring cells disagree and the clouds get torn edges.
+float w(float x){return x-289.*floor((x+.5)/289.);}
+float o(float x){return w((34.*w(x)+1.)*w(x));}
+float h(vec2 p){p=floor(p+.5);return o(o(p.x)+p.y)/289.;}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
