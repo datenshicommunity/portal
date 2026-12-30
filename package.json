@@ -6,7 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
+    "predev": "node scripts/server-data.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/server-data.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

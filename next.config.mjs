@@ -19,7 +19,7 @@ const reportOnlyCsp = [
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.disquscdn.com",
   "img-src 'self' data: https:",
   "font-src 'self' data: https://cdn.jsdelivr.net",
-  "connect-src 'self' https://*.disqus.com",
+  "connect-src 'self' https://osu.datenshi.pw https://*.disqus.com",
   "frame-src https://www.youtube.com https://docs.google.com https://www.desmos.com https://disqus.com https://*.disqus.com",
   "object-src 'none'",
   "base-uri 'self'",
